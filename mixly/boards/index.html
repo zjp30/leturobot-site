@@ -4,7 +4,7 @@
 <head>
     <script>
     /* 只按「库版本号」决定加载哪一份积木：
-       - 每次打开先读 version.txt（不到 20 字节，no-store，几乎瞬间）
+       - 每次打开先读 version.txt（9 字节，no-store，几乎瞬间）
        - 统一把 boardIndex 规范成 index_v8.xml?t=<版本号>
        - 版本号不变 → URL 不变 → 浏览器/CDN 直接命中缓存，秒开
        - 版本号一变 → URL 换新 → 立刻拿到新积木，不需要强刷、不需要清缓存
@@ -17,12 +17,17 @@
             var bi = q.get('boardIndex') || '';
             var clean = bi.split('?')[0];
             if (!/micropython_esp32s3\/index[^\/]*\.xml$/.test(clean)) return;
+            /* base 是相对 mixly/ 根的写法（如 ./boards/default/micropython_esp32s3/），
+               而本页在 mixly/boards/，所以 fetch 前必须先补回 mixly/ 前缀 */
             var base = clean.replace(/index[^\/]*\.xml$/, '');
-            fetch(base + 'version.txt?r=' + Date.now(), { cache: 'no-store' })
-                .then(function (r) { return r.text(); })
+            var root = location.pathname.replace(/\/boards\/index\.html?$/, '/');
+            var abs = new URL(base, location.origin + root).href;
+            fetch(abs + 'version.txt?r=' + Date.now(), { cache: 'no-store' })
+                .then(function (r) { return r.ok ? r.text() : ''; })
                 .then(function (txt) {
                     var v = (txt || '').trim();
-                    if (!v) return;
+                    /* 只接受纯版本号；拿到的若不是（比如 404 页面）就直接放弃，绝不写进 URL */
+                    if (!/^[0-9A-Za-z._-]{1,32}$/.test(v)) return;
                     var want = base + 'index_v8.xml?t=' + v;
                     if (bi === want) return;
                     q.set('boardIndex', want);
