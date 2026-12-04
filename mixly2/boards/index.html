@@ -3,7 +3,7 @@
 
 <head>
     <script>
-    /* 强制切到新的板卡描述文件 index_v9.xml：新文件名不会命中浏览器缓存，
+    /* 强制切到新的板卡描述文件 index_v10.xml：新文件名不会命中浏览器缓存，
        连带它引用的 block/ 与 generator/ 积木脚本也一定是全新的。 */
     (function () {
         try {
@@ -12,7 +12,7 @@
             var bi = q.get('boardIndex') || '';
             if (!/micropython_esp32s3\/index[^\/]*\.xml$/.test(bi)) return;
             if (/index_v8\.xml$/.test(bi)) return;
-            q.set('boardIndex', bi.replace(/index[^\/]*\.xml$/, 'index_v9.xml'));
+            q.set('boardIndex', bi.replace(/index[^\/]*\.xml$/, 'index_v10.xml'));
             location.replace(location.pathname + '?' + q.toString());
         } catch (e) { }
     })();
@@ -43,7 +43,7 @@
     <script>
     /* 固件下拉里的版本名来自 config.json，而它的文件名是固定的，会吃 GitHub Pages
        的 max-age=600，换固件后常见“下拉里还是上一版”。index.xml 当初靠改文件名
-       (index_v9.xml) 绕过了缓存，config.json 没有这个办法，所以这里在页面最早期
+       (index_v10.xml) 绕过了缓存，config.json 没有这个办法，所以这里在页面最早期
        用 cache:'reload' 主动刷一次：请求直达服务器并更新本地缓存条目，
        Micily 随后读到的一定是最新配置。 */
     (function () {
