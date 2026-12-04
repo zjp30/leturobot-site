@@ -243,7 +243,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/dot.png", 20, 20, "*"))
-                .appendField("按键动作检测")
+                .appendField("按钮")
                 .appendField(new Blockly.FieldDropdown([
                     ["D48", "48"],
                     ["D46", "46"]
@@ -270,7 +270,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/dot.png", 20, 20, "*"))
-                .appendField("按键动作检测")
+                .appendField("按钮")
                 .appendField(new Blockly.FieldDropdown([
                     ["D48", "48"],
                     ["D46", "46"]
