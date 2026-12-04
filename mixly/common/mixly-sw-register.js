@@ -10,6 +10,8 @@
 
     var KEY = '__letu_sw_nuked__';
     try {
+        if (localStorage.getItem('__letu_sw_off__')) return;
+        localStorage.setItem('__letu_sw_off__', '1');
         var hadController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.getRegistrations().then(function (rs) {
             return Promise.all((rs || []).map(function (r) {

@@ -21,6 +21,7 @@ goog.require('Blockly.Python');
 // import 策略：整套 import + motor/encoder/mecanum 三个实例只由「开始」积木输出一次
 // （letu_prelude() 无参 = 全套），其它积木一律不再带 import，顶部永远是同一段，干净且不会漏。
 var LETU_IMPORT_MAP = {
+    letu: 'import letu',
     time: 'import time',
     machine: 'import machine',
     motorrun: 'import motorrun',
@@ -39,7 +40,7 @@ var LETU_IMPORT_MAP = {
     letu_ui: 'import letu_ui'
 };
 
-var LETU_ORDER = ['time', 'machine', 'motorrun', 'follower', 'encoder', 'mecanum',
+var LETU_ORDER = ['letu', 'time', 'machine', 'motorrun', 'follower', 'encoder', 'mecanum',
     'servo', 'zlservo', 'tcs34725', 'smd', 'codexpad', 'u8g2', 'menutask',
     'onebutton', 'letu4', 'letu_ui'];
 
@@ -280,93 +281,27 @@ var ONEBUTTON_MODE = {
     attachDuringLongPress: 'attachDuringLongPress'
 };
 
-// ---------- 按键动作检测（无阻塞轮询） ----------
-// 类定义只在第一次用到时输出一次（definitions_ 同 key 覆盖，不会重复）。
-// poll() 每次调用立即返回，绝不 sleep，所以放在 while 循环里跑电机也不会卡。
-var LETU_KEY_CLASS = [
-    'class _LetuKey:',
-    '    def __init__(self, pin, long_ms=600, double_ms=350, debounce_ms=20):',
-    '        self.pin = machine.Pin(pin, machine.Pin.IN, machine.Pin.PULL_UP)',
-    '        self.long_ms = long_ms',
-    '        self.double_ms = double_ms',
-    '        self.debounce_ms = debounce_ms',
-    '        self._raw = (self.pin.value() == 0)',
-    '        self._raw_t = time.ticks_ms()',
-    '        self._down_t = self._raw_t',
-    '        self._up_t = 0',
-    '        self._n = 0',
-    '        self._long_hit = False',
-    '        self._pending = {}',
-    '        self._step_t = 0',
-    '',
-    '    def _step(self, now):',
-    '        down = (self.pin.value() == 0)',
-    '        if down != self._raw and time.ticks_diff(now, self._raw_t) >= self.debounce_ms:',
-    '            self._raw_t = now',
-    '            self._raw = down',
-    '            if down:',
-    '                self._down_t = now',
-    '                self._long_hit = False',
-    '                self._n += 1',
-    '            else:',
-    '                self._up_t = now',
-    '                if self._long_hit:',
-    '                    self._n = 0',
-    '        if self._raw:',
-    '            if time.ticks_diff(now, self._down_t) >= self.long_ms:',
-    '                self._long_hit = True',
-    '                self._n = 0',
-    '                return "hold"',
-    '            return None',
-    '        if self._n >= 2:',
-    '            self._n = 0',
-    '            return "double"',
-    '        if self._n == 1 and time.ticks_diff(now, self._up_t) > self.double_ms:',
-    '            self._n = 0',
-    '            return "click"',
-    '        return None',
-    '',
-    '    def poll(self, kind="click"):',
-    '        """kind 取 "click" / "double" / "hold"，返回 True 或 False。',
-    '        每 16ms 才推进一次状态机；同一事件三种类型各有自己的待取标记，',
-    '        所以一个引脚上同时挂单击、双击两块也不会互相吃掉事件。"""',
-    '        now = time.ticks_ms()',
-    '        if time.ticks_diff(now, self._step_t) >= 16:',
-    '            self._step_t = now',
-    '            ev = self._step(now)',
-    '            if ev:',
-    '                self._pending[ev] = True',
-    '        if self._pending.get(kind):',
-    '            self._pending[kind] = False',
-    '            return True',
-    '        return False'
-].join('\n');
-
-Blockly.Python.forBlock['LetuKeyAction'] = function (block) {
-    letu_prelude(['time', 'machine']);
+// ---------- 按键动作检测（固件 C 层 letu.key） ----------
+// 去抖/单击/双击/长按全在固件 C 层做（letu_key 任务，5ms 轮询、只读电平、
+// 不打中断、不占 VM 时间片），Python 这里只查一次事件表，几个 us 就返回，
+// 所以放进 while 循环跑电机也不会卡，也不会和菜单抢键。
+function letu_key_code(block) {
+    letu_prelude(['letu']);
     var pin = letu_f(block, 'PIN', '48');
     var evt = letu_f(block, 'EVENT', 'click');
-    var vname = '_k' + pin;
     var g = Blockly.Python;
     try {
-        g.definitions_['letu_key_cls'] = LETU_KEY_CLASS;
-        g.definitions_['letu_key_' + pin] = vname + ' = _LetuKey(' + pin + ')';
+        var boot = 'import letu\nletu.key_reset()';
+        g.definitions_['letu_key_start'] = boot;
+        if (g.codeMapping && g.codeMapping.definitions_) {
+            g.codeMapping.definitions_['letu_key_start'] = boot;
+        }
     } catch (e) { }
-    return [vname + '.poll("' + evt + '")', g.ORDER_ATOMIC];
-};
+    return ['letu.key(' + pin + ', "' + evt + '")', g.ORDER_ATOMIC];
+}
 
-Blockly.Python.forBlock['OneButton_interrupt1'] = function (block) {
-    letu_prelude(['time', 'machine']);
-    var pin = letu_f(block, 'PIN', '48');
-    var evt = letu_f(block, 'EVENT', 'click');
-    var vname = '_k' + pin;
-    var g = Blockly.Python;
-    try {
-        g.definitions_['letu_key_cls'] = LETU_KEY_CLASS;
-        g.definitions_['letu_key_' + pin] = vname + ' = _LetuKey(' + pin + ')';
-    } catch (e) { }
-    return [vname + '.poll("' + evt + '")', g.ORDER_ATOMIC];
-};
+Blockly.Python.forBlock['LetuKeyAction'] = letu_key_code;
+Blockly.Python.forBlock['OneButton_interrupt1'] = letu_key_code;
 
 // ============================== OLED / 菜单任务 ==============================
 Blockly.Python.forBlock['MenuTask_Init'] = function () {

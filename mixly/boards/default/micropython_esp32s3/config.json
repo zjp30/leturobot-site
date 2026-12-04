@@ -34,7 +34,7 @@
         "type": "command",
         "portSelect": "all",
         "micropython:esp32s3:letu": {
-            "command": "\"{esptool}\" --chip esp32s3 --port {com} --baud {baudrate} --after=no_reset write_flash -e 0x0 \"{indexPath}/build/Letu_S3_lib_20261203.bin\" 0X3A0000 \"{indexPath}/../micropython/build/HZK12.bin\""
+            "command": "\"{esptool}\" --chip esp32s3 --port {com} --baud {baudrate} --after=no_reset write_flash -e 0x0 \"{indexPath}/build/Letu_S3_lib_20261204.bin\" 0X3A0000 \"{indexPath}/../micropython/build/HZK12.bin\""
         }
     },
     "upload": {
@@ -126,7 +126,7 @@
                     "binFile": [
                         {
                             "offset": "0x0000",
-                            "path": "./build/Letu_S3_lib_20261203.bin"
+                            "path": "./build/Letu_S3_lib_20261204.bin"
                         },
                         {
                             "offset": "0x3A0000",
@@ -152,7 +152,7 @@
                 "binFile": [
                     {
                         "offset": "0x0000",
-                        "path": "./build/Letu_S3_lib_20261203.bin"
+                        "path": "./build/Letu_S3_lib_20261204.bin"
                     },
                     {
                         "offset": "0x3A0000",

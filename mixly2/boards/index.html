@@ -24,6 +24,9 @@
     (function () {
         try {
             if (!navigator.serviceWorker) return;
+            /* 只清一次：之后每次打开不再删缓存，否则静态资源每回都要重下，页面很慢 */
+            if (localStorage.getItem('__letu_sw_off__')) return;
+            localStorage.setItem('__letu_sw_off__', '1');
             var had = !!navigator.serviceWorker.controller;
             navigator.serviceWorker.getRegistrations().then(function (rs) {
                 return Promise.all((rs || []).map(function (r) { return r.unregister(); }));
@@ -73,7 +76,7 @@
             if (window.parent && window.parent !== window) return;
         } catch (_e) { /* ignore */ }
         var s = document.createElement('script');
-        s.src = '../common/mixly-sw-register.js?v=20261130a';
+        s.src = '../common/mixly-sw-register.js?v=20261204b';
         document.head.appendChild(s);
     })();
     </script>
