@@ -184,10 +184,38 @@ Blockly.Python.forBlock['motorControl'] = function () {
     return 'motor.motorControl(' + id + ', ' + sp + ')\n';
 };
 
-Blockly.Python.forBlock['NanoSPEAKER'] = function () {
-    var times = letu_v(this, 'times', '1');
-    var rate = letu_v(this, 'speakerrate', '100');
-    return 'motor.MC_SPEAKER(' + rate + ', ' + times + ')\n';
+// 蜂鸣器：频率 / 响 / 间隔 / 次数
+// 不用 motor.MC_SPEAKER（底层是 letu.beep，只能给时长，间隔在 C 层写死 50ms，也没有频率），
+// 直接在 D45 上开 PWM 方波：无源蜂鸣器能听出音调，有源蜂鸣器照样能响。
+var LETU_BEEP_DEF = [
+    'def _letu_beep(freq=2000, on_ms=100, gap_ms=50, times=1):',
+    '    import machine, time',
+    '    p = machine.PWM(machine.Pin(45))',
+    '    try:',
+    '        p.freq(int(freq))',
+    '        for _ in range(int(times)):',
+    '            p.duty_u16(32768)',
+    '            time.sleep_ms(int(on_ms))',
+    '            p.duty_u16(0)',
+    '            time.sleep_ms(int(gap_ms))',
+    '    finally:',
+    '        p.duty_u16(0)',
+    '        p.deinit()'
+].join('\n');
+
+Blockly.Python.forBlock['NanoSPEAKER'] = function (block, generator) {
+    var gen = generator || this;
+    var freq = block.getFieldValue('freq') || '2000';
+    var on = block.getFieldValue('speakerrate') || '200';
+    var gap = block.getFieldValue('gap') || '50';
+    var times = block.getFieldValue('times') || '1';
+    try { gen.definitions_['letu_beep'] = LETU_BEEP_DEF; } catch (e) { }
+    try {
+        if (gen.codeMapping && gen.codeMapping.definitions_) {
+            gen.codeMapping.definitions_['letu_beep'] = LETU_BEEP_DEF;
+        }
+    } catch (e) { }
+    return '_letu_beep(' + freq + ', ' + on + ', ' + gap + ', ' + times + ')\n';
 };
 
 Blockly.Python.forBlock['NanoLED'] = function () {

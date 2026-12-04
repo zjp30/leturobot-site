@@ -586,17 +586,47 @@ Blockly.Blocks.servo_move_slow = {
     Blockly.Blocks.NanoSPEAKER = {
         init: function () {
 
-            this.appendValueInput("speakerrate")
-                .setCheck(null)
-                .appendField("蜂鸣器   时间ms");
-            this.appendValueInput("times")
-                .setCheck(null)
-                .appendField("次数");
+            this.appendDummyInput()
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/speaker.png", 20, 20, "*"))
+                .appendField("蜂鸣器")
+                .appendField("频率")
+                .appendField(new Blockly.FieldDropdown([
+                    ["C3 (131Hz) Do", "131"],
+                    ["D3 (147Hz) Re", "147"],
+                    ["E3 (165Hz) Mi", "165"],
+                    ["F3 (175Hz) Fa", "175"],
+                    ["G3 (196Hz) So", "196"],
+                    ["A3 (220Hz) La", "220"],
+                    ["B3 (247Hz) Si", "247"],
+                    ["C4 (262Hz) Do", "262"],
+                    ["D4 (294Hz) Re", "294"],
+                    ["E4 (330Hz) Mi", "330"],
+                    ["F4 (349Hz) Fa", "349"],
+                    ["G4 (392Hz) So", "392"],
+                    ["A4 (440Hz) La", "440"],
+                    ["B4 (494Hz) Si", "494"],
+                    ["C5 (523Hz) Do", "523"],
+                    ["D5 (587Hz) Re", "587"],
+                    ["E5 (659Hz) Mi", "659"],
+                    ["G5 (784Hz) So", "784"],
+                    ["A5 (880Hz) La", "880"],
+                    ["C6 (1047Hz) Do", "1047"]
+                ]), "freq")
+                .appendField("时长")
+                .appendField(new Blockly.FieldNumber(200, 1, 10000, 1), "speakerrate")
+                .appendField("ms")
+                .appendField("循环次数")
+                .appendField(new Blockly.FieldNumber(1, 1, 100, 1), "times")
+                .appendField("间隔")
+                .appendField(new Blockly.FieldNumber(50, 0, 10000, 1), "gap")
+                .appendField("ms");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
-            this.setColour("#4572c7");
-            this.setTooltip("蜂鸣器(D45)发出声音，蜂鸣时间可调。间隔内置50ms");
+            this.setColour("#d99a2b");
+            this.setTooltip("蜂鸣器(GPIO45)：频率按音名挑，C3~C6 带唱名；" +
+                "\n时长 = 每次发声毫秒数；循环次数 = 重复几遍；间隔 = 两遍之间的静音毫秒。" +
+                "\n无源蜂鸣器能听出音调，有源蜂鸣器只响、音调固定。");
             this.setHelpUrl("");
         }
     };
