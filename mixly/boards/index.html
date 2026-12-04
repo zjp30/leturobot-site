@@ -3,19 +3,42 @@
 
 <head>
     <script>
-    /* 强制切到新的板卡描述文件 index_v8.xml：新文件名不会命中浏览器缓存，
-       连带它引用的 block/ 与 generator/ 积木脚本也一定是全新的。 */
+    /* 只按“库版本号”决定要不要强制刷新：
+       - 每次打开先读 version.txt（几十字节，no-store，几乎瞬间）
+       - 版本没变 → 用不带 ?t= 的 index_v8.xml，直接吃浏览器/HTTP 缓存（通常 304，几乎不传数据）
+       - 版本变了 → 加 ?t= 换新 URL，绕过缓存立刻拿到新积木
+       改积木时把 version.txt 里的版本号改一下，仍然秒生效；平常打开不用每次重下 190KB。 */
     (function () {
         try {
             if (location.protocol === 'file:') return;
+            if (!window.fetch) return;
             var q = new URLSearchParams(location.search);
             var bi = q.get('boardIndex') || '';
             var _b = bi.split('?')[0];
             if (!/micropython_esp32s3\/index[^\/]*\.xml$/.test(_b)) return;
-            var _m = bi.match(/[?&]t=(\d+)/);
-            if (_m && Date.now() - Number(_m[1]) < 60000) return;
-            q.set('boardIndex', _b.replace(/index[^\/]*\.xml$/, 'index_v8.xml') + '?t=' + Date.now());
-            location.replace(location.pathname + '?' + q.toString());
+            var base = _b.replace(/index[^\/]*\.xml$/, '');
+            var target = base + 'index_v8.xml';
+            var hasT = /[?&]t=\d+/.test(bi);
+            fetch(base + 'version.txt?r=' + Date.now(), { cache: 'no-store' })
+                .then(function (r) { return r.text(); })
+                .then(function (txt) {
+                    var v = (txt || '').trim();
+                    if (!v) return;
+                    var last = '';
+                    try { last = localStorage.getItem('__letu_libv__') || ''; } catch (e) { }
+                    if (v === last) {
+                        /* 版本一致：如果 URL 上还挂着 ?t=，去掉它，让 XML 回到缓存路径 */
+                        if (hasT) {
+                            q.set('boardIndex', target);
+                            location.replace(location.pathname + '?' + q.toString());
+                        }
+                        return;
+                    }
+                    try { localStorage.setItem('__letu_libv__', v); } catch (e) { }
+                    q.set('boardIndex', target + '?t=' + Date.now());
+                    location.replace(location.pathname + '?' + q.toString());
+                })
+                .catch(function () { /* 读不到版本号就沿用当前 URL，不跳转，避免来回抖 */ });
         } catch (e) { }
     })();
     </script>

@@ -146,7 +146,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
                 };
             } catch (e) { }
             this.appendDummyInput()
-                .appendField(new Blockly.FieldImage(mediaDirPath + "ACT.png", 20, 20, "*"))
+                .appendField(new Blockly.FieldImage(mediaDirPath + "start.png", 20, 20, "*"))
                 .appendField("开始")
                 .appendField(new Blockly.FieldDropdown(TASK_LIST), "TASK")
                 .appendField(noteField, "LABEL");
