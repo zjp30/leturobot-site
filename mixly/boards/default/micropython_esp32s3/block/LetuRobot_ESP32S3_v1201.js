@@ -245,23 +245,20 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/ACT.png", 20, 20, "*"))
                 .appendField("按键动作检测")
                 .appendField(new Blockly.FieldDropdown([
-                    ["D46", "46"],
-                    ["D48", "48"]
+                    ["左键", "48"],
+                    ["右键", "46"]
                 ]), "PIN")
                 .appendField(new Blockly.FieldDropdown([
                     ["单击", "click"],
                     ["双击", "double"],
                     ["长按中", "hold"]
                 ]), "EVENT");
-            this.appendStatementInput("DO")
-                .appendField("执行");
+            this.setOutput(true, null);
             this.setInputsInline(true);
-            this.setPreviousStatement(true, null);
-            this.setNextStatement(true, null);
-            this.setTooltip("非阻塞：执行到这块只读一次引脚、比一次时间（几十微秒），不会耽误电机、编码器、巡线。" +
-                "\n必须放在「重复执行」循环里，每轮判断一次。" +
-                "\nD46 在菜单里是确定键（长按返回上一层），任务运行期间菜单不读键，可以放心用来检测；D48 是「下」键，同理。" +
-                "\n长按中：按住超过 600ms 起，每轮循环都满足，松手即停。");
+            this.setTooltip("布尔积木：插进「如果 …」的条件口，返回真/假。" +
+                "\n左键 = D48，右键 = D46。" +
+                "\n非阻塞：每判断一次只读一次引脚、比一次时间（几十微秒），不影响电机、编码器、巡线。" +
+                "\n必须放在「重复执行」里，每轮判断一次。");
             this.setHelpUrl("");
         }
     };

@@ -344,7 +344,7 @@ var LETU_KEY_CLASS = [
 
 Blockly.Python.forBlock['LetuKeyAction'] = function (block) {
     letu_prelude(['time', 'machine']);
-    var pin = letu_f(block, 'PIN', '46');
+    var pin = letu_f(block, 'PIN', '48');
     var evt = letu_f(block, 'EVENT', 'click');
     var vname = '_k' + pin;
     var g = Blockly.Python;
@@ -352,10 +352,7 @@ Blockly.Python.forBlock['LetuKeyAction'] = function (block) {
         g.definitions_['letu_key_cls'] = LETU_KEY_CLASS;
         g.definitions_['letu_key_' + pin] = vname + ' = _LetuKey(' + pin + ')';
     } catch (e) { }
-    var branch = Blockly.Python.statementToCode(block, 'DO');
-    var code = 'if ' + vname + '.poll("' + evt + '"):\n';
-    code += branch ? branch : '  pass\n';
-    return code;
+    return [vname + '.poll("' + evt + '")', g.ORDER_ATOMIC];
 };
 
 Blockly.Python.forBlock['OneButton_interrupt1'] = function (block) {
