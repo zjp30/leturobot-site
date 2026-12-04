@@ -802,8 +802,8 @@ Blockly.Blocks.servo_move_slow = {
         init: function () {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField(new Blockly.FieldImage(mediaDirPath + "/letu_logo.png", 24, 24, "*"))
-                .appendField("LetuRobot_s3_v20261205b  作者微信：Letu_2022  QQ:245346191");
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/letu_logo.png", 28, 28, "*"))
+                .appendField("LetuRobot_s3_v20261205c  作者wx：Letu_2022  QQ:245346191");
             this.setColour('#A61B29');
             this.setTooltip("");
             this.setHelpUrl("");
