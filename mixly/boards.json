@@ -1,7 +1,7 @@
 [
   {
     "boardImg": "./boards/default/micropython_esp32s3/media/letu_s3.png",
-    "boardType": "LetuRobot ESP32-S3",
+    "boardType": "LetuRobot Esp32-S3",
     "boardIndex": "./boards/default/micropython_esp32s3/index_v3.xml",
     "env": {
       "electron": true,
