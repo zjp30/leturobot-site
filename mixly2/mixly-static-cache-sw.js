@@ -21,7 +21,7 @@
 'use strict';
 
 /** bump 此版本可在发版后丢弃整库旧缓存（与 ?v= 失效互补） */
-var CACHE_VERSION = 'mixly-static-v59';
+var CACHE_VERSION = 'mixly-static-v60';
 var CACHE_NAME = CACHE_VERSION;
 /** 壳层与 iframe 同时请求同一 pathname 时合并为一次网络 fetch */
 var _inflightFetch = Object.create(null);
