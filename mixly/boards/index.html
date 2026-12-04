@@ -27,8 +27,9 @@
                     var last = '';
                     try { last = localStorage.getItem('__letu_libv__') || ''; } catch (e) { }
                     if (v === last) {
-                        /* 版本一致：如果 URL 上还挂着 ?t=，去掉它，让 XML 回到缓存路径 */
-                        if (hasT) {
+                        /* 版本一致：回到什么都不带的 v8 路径走缓存；
+                           但如果 URL 上挂的是别的 xml（比如 index_v3.xml）或还带着 ?t=，都要纠正成 index_v8.xml */
+                        if (hasT || _b.indexOf('index_v8.xml') < 0) {
                             q.set('boardIndex', target);
                             location.replace(location.pathname + '?' + q.toString());
                         }
