@@ -761,7 +761,7 @@ Blockly.Blocks.servo_move_slow = {
         init: function () {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField("LetuRobot开源小车库  作者：张建平  微信：Letu-2022  QQ:245346191");
+                .appendField("LetuRobot开源小车库  作者微信：Letu-2022  QQ:245346191");
             this.setColour(165);
             this.setTooltip("");
             this.setHelpUrl("");
