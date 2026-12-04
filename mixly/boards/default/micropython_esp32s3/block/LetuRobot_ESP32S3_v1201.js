@@ -103,7 +103,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
     init: function () {
         this.appendDummyInput()
             .setAlign(Blockly.ALIGN_LEFT)
-            .appendField(new Blockly.FieldImage(mediaDirPath + "/xunxian1.png", 20, 20, "*"))
+            .appendField(new Blockly.FieldImage(mediaDirPath + "/lamp.png", 20, 20, "*"))
             .appendField("自动校准记忆光电值_A组");
         this.appendDummyInput()
             .setAlign(Blockly.ALIGN_LEFT)        
@@ -137,7 +137,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         init: function () {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField(new Blockly.FieldImage(mediaDirPath + "/xunxian1.png", 20, 20, "*"))
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/lamp.png", 20, 20, "*"))
             .appendField("打印测试光电校准值_A组");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
@@ -171,7 +171,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
     init: function () {
         this.appendDummyInput()
             .setAlign(Blockly.ALIGN_LEFT)
-            .appendField(new Blockly.FieldImage(mediaDirPath + "/xunxian1.png", 20, 20, "*"))
+            .appendField(new Blockly.FieldImage(mediaDirPath + "/lamp.png", 20, 20, "*"))
             .appendField("自动校准记忆光电值_B组");
         this.appendDummyInput()
             .setAlign(Blockly.ALIGN_LEFT)      
@@ -206,7 +206,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         init: function () {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField(new Blockly.FieldImage(mediaDirPath + "/xunxian1.png", 20, 20, "*"))
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/lamp.png", 20, 20, "*"))
             .appendField("打印测试光电校准值_B组");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
