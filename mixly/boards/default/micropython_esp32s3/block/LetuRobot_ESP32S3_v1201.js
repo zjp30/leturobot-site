@@ -269,24 +269,27 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
     //多功能按键（旧块，工具箱已隐藏，保留定义是为了老程序还能正常加载）
     Blockly.Blocks.OneButton_interrupt1 = {
         init: function () {
-
-            this.setColour("#b12d05");
+            this.setColour("#d2691e");
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField("如果   ")
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/ACT.png", 20, 20, "*"))
+                .appendField("按键动作检测")
                 .appendField(new Blockly.FieldDropdown([
                     ["左键", "48"],
                     ["右键", "46"]
-                ]), "PIN");
-            this.appendDummyInput("")
-                .appendField(new Blockly.FieldDropdown([[Blockly.Msg.MIXLY_CLICK, "attachClick"], [Blockly.Msg.MIXLY_DOUBLE_CLICK, "attachDoubleClick"], [Blockly.Msg.MIXLY_LONG_PRESS_START, "attachLongPressStart"], [Blockly.Msg.MIXLY_DURING_LONG_PRESS, "attachDuringLongPress"], [Blockly.Msg.MIXLY_LONG_PRESS_END, "attachLongPressStop"]]), "mode");
-
-            this.appendStatementInput('DO')
-                .appendField(Blockly.Msg.MIXLY_DO);
+                ]), "PIN")
+                .appendField(new Blockly.FieldDropdown([
+                    ["单击", "click"],
+                    ["双击", "double"],
+                    ["长按中", "hold"]
+                ]), "EVENT");
+            this.setOutput(true, null);
             this.setInputsInline(true);
-            this.setTooltip("左键48，右键46。");
-            this.setHelpUrl();
-
+            this.setTooltip("布尔积木：插进「如果 …」的条件口，返回真/假。" +
+                "\n左键 = D48，右键 = D46。" +
+                "\n非阻塞：每判断一次只读一次引脚、比一次时间（几十微秒），不影响电机、编码器、巡线。" +
+                "\n必须放在「重复执行」里，每轮判断一次。");
+            this.setHelpUrl("");
         }
     };
     //////////////////////////////////////////////////

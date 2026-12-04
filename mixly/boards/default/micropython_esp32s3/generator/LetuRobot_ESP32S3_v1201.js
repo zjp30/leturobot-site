@@ -358,17 +358,17 @@ Blockly.Python.forBlock['LetuKeyAction'] = function (block) {
     return code;
 };
 
-Blockly.Python.forBlock['OneButton_interrupt1'] = function () {
-    var pin = letu_f(this, 'PIN', '48');
-    var mode = letu_f(this, 'mode', 'attachClick');
-    var fn = mode + pin;
-    var branch = Blockly.Python.statementToCode(this, 'DO');
-    var code = 'button' + pin + ' = letu_btn.OneButton(' + pin + ')\n';
-    code += 'def ' + fn + '():\n';
-    code += branch ? branch : '  pass\n';
-    code += 'button' + pin + '.' + (ONEBUTTON_MODE[mode] || mode) + '(' + fn + ')\n';
-    code += 'button' + pin + '.tick()\n';
-    return code;
+Blockly.Python.forBlock['OneButton_interrupt1'] = function (block) {
+    letu_prelude(['time', 'machine']);
+    var pin = letu_f(block, 'PIN', '48');
+    var evt = letu_f(block, 'EVENT', 'click');
+    var vname = '_k' + pin;
+    var g = Blockly.Python;
+    try {
+        g.definitions_['letu_key_cls'] = LETU_KEY_CLASS;
+        g.definitions_['letu_key_' + pin] = vname + ' = _LetuKey(' + pin + ')';
+    } catch (e) { }
+    return [vname + '.poll("' + evt + '")', g.ORDER_ATOMIC];
 };
 
 // ============================== OLED / 菜单任务 ==============================
