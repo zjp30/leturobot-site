@@ -103,6 +103,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
     init: function () {
         this.appendDummyInput()
             .setAlign(Blockly.ALIGN_LEFT)
+            .appendField(new Blockly.FieldImage(mediaDirPath + "/xunxian1.png", 20, 20, "*"))
             .appendField("自动校准记忆光电值_A组");
         this.appendDummyInput()
             .setAlign(Blockly.ALIGN_LEFT)        
@@ -136,7 +137,8 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         init: function () {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField("打印测试光电校准值_A组");
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/xunxian1.png", 20, 20, "*"))
+            .appendField("打印测试光电校准值_A组");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -169,6 +171,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
     init: function () {
         this.appendDummyInput()
             .setAlign(Blockly.ALIGN_LEFT)
+            .appendField(new Blockly.FieldImage(mediaDirPath + "/xunxian1.png", 20, 20, "*"))
             .appendField("自动校准记忆光电值_B组");
         this.appendDummyInput()
             .setAlign(Blockly.ALIGN_LEFT)      
@@ -203,7 +206,8 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         init: function () {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField("打印测试光电校准值_B组");
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/xunxian1.png", 20, 20, "*"))
+            .appendField("打印测试光电校准值_B组");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -493,7 +497,8 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
             this.setColour("#5630df");
 
             this.appendDummyInput("")
-                .appendField(new Blockly.FieldDropdown([
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/servo.png", 20, 20, "*"))
+            .appendField(new Blockly.FieldDropdown([
                     ["180°", "1"],
                     ["270°", "0"]
                 ]), "dushu")
@@ -522,6 +527,7 @@ Blockly.Blocks.servo_move_slow = {
         this.setColour("#5630df");
 
         this.appendDummyInput("")
+            .appendField(new Blockly.FieldImage(mediaDirPath + "/servo.png", 20, 20, "*"))
             .appendField(new Blockly.FieldDropdown([
                 ["180°", "1"],
                 ["270°", "0"]
@@ -559,7 +565,8 @@ Blockly.Blocks.servo_move_slow = {
             this.setColour("#5630df");
 
             this.appendDummyInput("")
-                .appendField("360°")
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/servo.png", 20, 20, "*"))
+            .appendField("360°")
                 .appendField(Blockly.Msg.MIXLY_SERVO)
                 .appendField(Blockly.Msg.MIXLY_PIN)
                 .appendField(new Blockly.FieldDropdown([
@@ -636,7 +643,8 @@ Blockly.Blocks.servo_move_slow = {
         init: function () {
             this.appendValueInput("mLeftSpeed")
                 .setCheck(null)
-                .appendField("M1M2马达驱动 左速度");
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/motor.png", 20, 20, "*"))
+            .appendField("M1M2马达驱动 左速度");
             this.appendValueInput("mRightSpeed")
                 .setCheck(null)
                 .appendField("右速度");
@@ -745,7 +753,8 @@ Blockly.Blocks.servo_move_slow = {
         init: function () {
             // 正确写法：纯 dummy 输入，不加 setCheck
             this.appendDummyInput()
-                .appendField("单个马达控制 ")
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/motor.png", 20, 20, "*"))
+            .appendField("单个马达控制 ")
                 .appendField(getMotorDropdown(), "MOTOR_ID"); // 关键：字段名 MOTOR_ID
 
             // 速度输入（单独写，更规范）

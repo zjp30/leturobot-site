@@ -221,4 +221,179 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         }
     };
 
+
+    // ==================== 10.板载显示：绘图块 ====================
+    // 这些块绕开 letu_ui 的“整屏重绘”文字缓冲，直接往 sh1106 的画布上画，
+    // 画完立刻 show()，所以线条/矩形能和文字叠在一起。
+    const ICON_LIST = [["心形", "heart"], ["笑脸", "smile"], ["箭头", "arrow"]];
+    const FSIZE_LIST = [["12", "12"], ["14", "14"], ["16", "16"]];
+
+    // 屏幕显示字符串（x/y 定位）
+    Blockly.Blocks['letu_py_oled_str'] = {
+        init: function () {
+            this.appendDummyInput()
+                .appendField(new Blockly.FieldImage(mediaDirPath + "OLED.png", 20, 20, "*"))
+                .appendField("屏幕显示字符串");
+            this.appendValueInput("TEXT").setCheck(String).appendField("内容");
+            this.appendDummyInput()
+                .appendField("x").appendField(new Blockly.FieldNumber(0, 0, 127, 1), "X")
+                .appendField("y").appendField(new Blockly.FieldNumber(0, 0, 63, 1), "Y")
+                .appendField("字号").appendField(new Blockly.FieldDropdown(FSIZE_LIST), "SIZE");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true);
+            this.setNextStatement(true);
+            this.setColour(HUE_SCREEN);
+            this.setTooltip("在坐标 (x,y) 直接写字符串，不参与整屏重绘。x 是左边缘，y 是文字顶边；字号 12/14/16 只影响汉字点阵。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // 屏幕画线
+    Blockly.Blocks['letu_py_oled_line'] = {
+        init: function () {
+            this.appendDummyInput()
+                .appendField(new Blockly.FieldImage(mediaDirPath + "OLED.png", 20, 20, "*"))
+                .appendField("屏幕画线 从x")
+                .appendField(new Blockly.FieldNumber(0, 0, 127, 1), "X1")
+                .appendField("y")
+                .appendField(new Blockly.FieldNumber(0, 0, 63, 1), "Y1")
+                .appendField("到x")
+                .appendField(new Blockly.FieldNumber(50, 0, 127, 1), "X2")
+                .appendField("y")
+                .appendField(new Blockly.FieldNumber(50, 0, 63, 1), "Y2");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true);
+            this.setNextStatement(true);
+            this.setColour(HUE_SCREEN);
+            this.setTooltip("两点之间画一条直线。屏幕坐标：左上角 (0,0)，右下角 (127,63)。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // 屏幕画矩形
+    Blockly.Blocks['letu_py_oled_rect'] = {
+        init: function () {
+            this.appendDummyInput()
+                .appendField(new Blockly.FieldImage(mediaDirPath + "OLED.png", 20, 20, "*"))
+                .appendField("屏幕画")
+                .appendField(new Blockly.FieldDropdown([["空心", "0"], ["实心", "1"]]), "FILL")
+                .appendField("矩形 x")
+                .appendField(new Blockly.FieldNumber(0, 0, 127, 1), "X")
+                .appendField("y")
+                .appendField(new Blockly.FieldNumber(0, 0, 63, 1), "Y")
+                .appendField("宽")
+                .appendField(new Blockly.FieldNumber(20, 1, 128, 1), "W")
+                .appendField("高")
+                .appendField(new Blockly.FieldNumber(15, 1, 64, 1), "H");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true);
+            this.setNextStatement(true);
+            this.setColour(HUE_SCREEN);
+            this.setTooltip("画矩形：空心只画边框，实心整块填满。可用来做进度条底槽、菜单选框。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // 屏幕设置亮/灭
+    Blockly.Blocks['letu_py_oled_dot'] = {
+        init: function () {
+            this.appendDummyInput()
+                .appendField(new Blockly.FieldImage(mediaDirPath + "OLED.png", 20, 20, "*"))
+                .appendField("屏幕设置点 x")
+                .appendField(new Blockly.FieldNumber(0, 0, 127, 1), "X")
+                .appendField("y")
+                .appendField(new Blockly.FieldNumber(0, 0, 63, 1), "Y")
+                .appendField(new Blockly.FieldDropdown([["亮", "1"], ["灭", "0"]]), "ON");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true);
+            this.setNextStatement(true);
+            this.setColour(HUE_SCREEN);
+            this.setTooltip("点亮或熄灭一个像素。配合“画线/矩形”做小画板。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // 屏幕读点（布尔）
+    Blockly.Blocks['letu_py_oled_pix'] = {
+        init: function () {
+            this.appendDummyInput()
+                .appendField(new Blockly.FieldImage(mediaDirPath + "OLED.png", 20, 20, "*"))
+                .appendField("屏幕 x")
+                .appendField(new Blockly.FieldNumber(0, 0, 127, 1), "X")
+                .appendField("y")
+                .appendField(new Blockly.FieldNumber(0, 0, 63, 1), "Y")
+                .appendField("处是亮的吗");
+            this.setOutput(true, null);
+            this.setInputsInline(true);
+            this.setColour(HUE_SCREEN);
+            this.setTooltip("布尔积木：读某个像素当前是亮(真)还是灭(假)。可以插进「如果」条件口。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // 屏幕显示图标
+    Blockly.Blocks['letu_py_oled_icon'] = {
+        init: function () {
+            this.appendDummyInput()
+                .appendField(new Blockly.FieldImage(mediaDirPath + "OLED.png", 20, 20, "*"))
+                .appendField("屏幕显示图标")
+                .appendField(new Blockly.FieldDropdown(ICON_LIST), "ICON")
+                .appendField("x")
+                .appendField(new Blockly.FieldNumber(0, 0, 127, 1), "X")
+                .appendField("y")
+                .appendField(new Blockly.FieldNumber(0, 0, 63, 1), "Y")
+                .appendField("倍数")
+                .appendField(new Blockly.FieldNumber(1, 1, 4, 1), "SCALE");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true);
+            this.setNextStatement(true);
+            this.setColour(HUE_SCREEN);
+            this.setTooltip("贴一个 16x16 内置图标，倍数 1~4 放大（16/32/48/64 像素）。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // 屏幕滚动显示
+    Blockly.Blocks['letu_py_oled_marquee'] = {
+        init: function () {
+            this.appendDummyInput()
+                .appendField(new Blockly.FieldImage(mediaDirPath + "OLED.png", 20, 20, "*"))
+                .appendField("屏幕滚动显示");
+            this.appendValueInput("TEXT").setCheck(String).appendField("内容");
+            this.appendDummyInput()
+                .appendField("y").appendField(new Blockly.FieldNumber(50, 0, 63, 1), "Y")
+                .appendField("字号").appendField(new Blockly.FieldDropdown(FSIZE_LIST), "SIZE")
+                .appendField("间隔").appendField(new Blockly.FieldNumber(50, 10, 500, 1), "SPEED")
+                .appendField("ms");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true);
+            this.setNextStatement(true);
+            this.setColour(HUE_SCREEN);
+            this.setTooltip("从右往左滚动显示一段文字，滚完才往下执行。间隔越小越快。注意：滚动期间会占住程序。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // 屏幕逐字显示
+    Blockly.Blocks['letu_py_oled_type'] = {
+        init: function () {
+            this.appendDummyInput()
+                .appendField(new Blockly.FieldImage(mediaDirPath + "OLED.png", 20, 20, "*"))
+                .appendField("屏幕逐字显示");
+            this.appendValueInput("TEXT").setCheck(String).appendField("内容");
+            this.appendDummyInput()
+                .appendField("y").appendField(new Blockly.FieldNumber(20, 0, 63, 1), "Y")
+                .appendField("字号").appendField(new Blockly.FieldDropdown(FSIZE_LIST), "SIZE")
+                .appendField("间隔").appendField(new Blockly.FieldNumber(200, 10, 2000, 1), "GAP")
+                .appendField("ms");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true);
+            this.setNextStatement(true);
+            this.setColour(HUE_SCREEN);
+            this.setTooltip("一个字一个字地打出来，像打字机。间隔是每个字之间的毫秒数。");
+            this.setHelpUrl("");
+        }
+    };
+
+
 })();
