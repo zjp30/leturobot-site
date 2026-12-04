@@ -296,9 +296,10 @@ var LETU_KEY_CLASS = [
     '        self._up_t = 0',
     '        self._n = 0',
     '        self._long_hit = False',
+    '        self._pending = {}',
+    '        self._step_t = 0',
     '',
-    '    def poll(self):',
-    '        now = time.ticks_ms()',
+    '    def _step(self, now):',
     '        down = (self.pin.value() == 0)',
     '        if down != self._raw and time.ticks_diff(now, self._raw_t) >= self.debounce_ms:',
     '            self._raw_t = now',
@@ -323,7 +324,22 @@ var LETU_KEY_CLASS = [
     '        if self._n == 1 and time.ticks_diff(now, self._up_t) > self.double_ms:',
     '            self._n = 0',
     '            return "click"',
-    '        return None'
+    '        return None',
+    '',
+    '    def poll(self, kind="click"):',
+    '        """kind 取 "click" / "double" / "hold"，返回 True 或 False。',
+    '        每 16ms 才推进一次状态机；同一事件三种类型各有自己的待取标记，',
+    '        所以一个引脚上同时挂单击、双击两块也不会互相吃掉事件。"""',
+    '        now = time.ticks_ms()',
+    '        if time.ticks_diff(now, self._step_t) >= 16:',
+    '            self._step_t = now',
+    '            ev = self._step(now)',
+    '            if ev:',
+    '                self._pending[ev] = True',
+    '        if self._pending.get(kind):',
+    '            self._pending[kind] = False',
+    '            return True',
+    '        return False'
 ].join('\n');
 
 Blockly.Python.forBlock['LetuKeyAction'] = function (block) {
@@ -337,7 +353,7 @@ Blockly.Python.forBlock['LetuKeyAction'] = function (block) {
         g.definitions_['letu_key_' + pin] = vname + ' = _LetuKey(' + pin + ')';
     } catch (e) { }
     var branch = Blockly.Python.statementToCode(block, 'DO');
-    var code = 'if ' + vname + '.poll() == "' + evt + '":\n';
+    var code = 'if ' + vname + '.poll("' + evt + '"):\n';
     code += branch ? branch : '  pass\n';
     return code;
 };
