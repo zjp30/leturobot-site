@@ -10,9 +10,11 @@
             if (location.protocol === 'file:') return;
             var q = new URLSearchParams(location.search);
             var bi = q.get('boardIndex') || '';
-            if (!/micropython_esp32s3\/index[^\/]*\.xml$/.test(bi)) return;
-            if (/\?t=/.test(bi)) return;
-            q.set('boardIndex', bi.split('?')[0].replace(/index[^\/]*\.xml$/, 'index_v8.xml') + '?t=' + Date.now());
+            var _b = bi.split('?')[0];
+            if (!/micropython_esp32s3\/index[^\/]*\.xml$/.test(_b)) return;
+            var _m = bi.match(/[?&]t=(\d+)/);
+            if (_m && Date.now() - Number(_m[1]) < 60000) return;
+            q.set('boardIndex', _b.replace(/index[^\/]*\.xml$/, 'index_v8.xml') + '?t=' + Date.now());
             location.replace(location.pathname + '?' + q.toString());
         } catch (e) { }
     })();
