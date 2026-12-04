@@ -1,0 +1,367 @@
+<style>
+    div[m-id="{{d.mId}}"] {
+        --mp-radius: 3px;
+        --mp-progress-radius: 1px;
+        --mp-detail-progress-radius: 1px;
+        --mp-error: #c42b1c;
+        --mp-main-progress-height: 5px;
+        --mp-detail-progress-height: 5px;
+        --mp-accent: var(--theme-highlight-color);
+        font-family: "Lato", "Noto Sans SC";
+        width: 100%;
+        height: 100%;
+        min-width: 460px;
+        min-height: 0;
+        max-height: 400px;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+        padding: 10px;
+        font-size: 12px;
+        user-select: none;
+    }
+
+    html[data-bs-theme="light"] div[m-id="{{d.mId}}"] {
+        --mp-bg: #ffffff;
+        --mp-panel: #ffffff;
+        --mp-panel-2: #ffffff;
+        --mp-panel-3: #f3f3f3;
+        --mp-hover: #eef8f7;
+        --mp-border: #c9c9c9;
+        --mp-border-soft: #e1e1e1;
+        --mp-text: #1f1f1f;
+        --mp-muted: #616161;
+        --mp-faint: #8a8a8a;
+        --mp-track: #e6e8eb;
+        --mp-track-detail: #dfe3e7;
+        --mp-accent-soft: rgba(0, 150, 136, 0.12);
+        --mp-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    html[data-bs-theme="dark"] div[m-id="{{d.mId}}"] {
+        --mp-bg: #1e1e1e;
+        --mp-panel: #252526;
+        --mp-panel-2: #2d2d30;
+        --mp-panel-3: #333333;
+        --mp-hover: #2a2d2e;
+        --mp-border: rgba(128, 128, 128, 0.35);
+        --mp-border-soft: rgba(255, 255, 255, 0.08);
+        --mp-text: #d4d4d4;
+        --mp-muted: #969696;
+        --mp-faint: #737373;
+        --mp-track: #1b1b1b;
+        --mp-track-detail: #151515;
+        --mp-accent-soft: rgba(0, 122, 204, 0.18);
+        --mp-error: #f14c4c;
+        --mp-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+
+    div[m-id="{{d.mId}}"] *,
+    div[m-id="{{d.mId}}"] *::before,
+    div[m-id="{{d.mId}}"] *::after {
+        box-sizing: border-box;
+    }
+
+    div[m-id="{{d.mId}}"] button {
+        font: inherit;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-list {
+        width: 100%;
+        height: 100%;
+        flex: 1 1 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-right: 2px;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-empty {
+        display: none;
+        min-height: 0;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        color: var(--mp-muted);
+        background: var(--mp-panel);
+        border: 1px dashed var(--mp-border);
+        border-radius: var(--mp-radius);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-item {
+        position: relative;
+        width: 100%;
+        flex: 0 0 auto;
+        padding: 9px 10px 9px 12px;
+        border: 1px solid var(--mp-border-soft);
+        border-radius: var(--mp-radius);
+        color: var(--mp-text);
+        background: var(--mp-panel);
+        box-shadow: var(--mp-shadow);
+        overflow: hidden;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 7px;
+        bottom: 7px;
+        width: 3px;
+        border-radius: 0 2px 2px 0;
+        background: var(--mp-accent);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-item.is-error::before {
+        background: var(--mp-error);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: stretch;
+        width: 100%;
+        min-width: 0;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-left {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-head,
+    div[m-id="{{d.mId}}"] .progress-layer-detail-head {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-head {
+        min-height: 22px;
+        margin-bottom: 7px;
+        border-radius: 2px;
+        outline: none;
+        cursor: default;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-item.has-details .progress-layer-head {
+        cursor: pointer;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-item.has-details .progress-layer-head:focus-visible {
+        box-shadow: 0 0 0 2px var(--mp-accent-soft);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-toggle {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        color: var(--mp-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        line-height: 18px;
+        pointer-events: none;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-toggle[hidden] {
+        display: none !important;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-toggle > i {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1;
+        pointer-events: none;
+        transform: rotate(0deg);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-item.is-expanded .progress-layer-toggle > i {
+        transform: rotate(90deg);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-title,
+    div[m-id="{{d.mId}}"] .progress-layer-detail-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--mp-text);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-title {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-detail-title {
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-percent,
+    div[m-id="{{d.mId}}"] .progress-layer-detail-percent {
+        flex: 0 0 auto;
+        min-width: 42px;
+        text-align: right;
+        color: var(--mp-muted);
+        font-size: 11.5px;
+        font-family: Consolas, Monaco, monospace;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-track {
+        width: 100%;
+        height: var(--mp-main-progress-height);
+        overflow: hidden;
+        border-radius: var(--mp-progress-radius);
+        position: relative;
+        background: var(--mp-track);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-detail-track {
+        height: var(--mp-detail-progress-height);
+        margin-top: 5px;
+        border-radius: var(--mp-detail-progress-radius);
+        background: var(--mp-track-detail);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-bar {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--mp-accent);
+        transition: none !important;
+        animation: none !important;
+        will-change: width;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-item.is-error .progress-layer-bar,
+    div[m-id="{{d.mId}}"] .progress-layer-detail.is-error .progress-layer-bar {
+        background: var(--mp-error);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-item.is-indeterminate > .progress-layer-main .progress-layer-bar,
+    div[m-id="{{d.mId}}"] .progress-layer-detail.is-indeterminate .progress-layer-bar {
+        width: 100%;
+        opacity: 0.55;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-message,
+    div[m-id="{{d.mId}}"] .progress-layer-detail-message {
+        margin-top: 5px;
+        color: var(--mp-muted);
+        font-size: 12px;
+        line-height: 1.35;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-actions {
+        padding-left: 10px;
+        border-left: 1px solid var(--mp-border-soft);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        align-self: stretch;
+        gap: 6px;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-actions[hidden],
+    div[m-id="{{d.mId}}"] .progress-layer-action[hidden] {
+        display: none !important;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-details {
+        margin-top: 8px;
+        padding: 7px 8px;
+        border: 1px solid var(--mp-border-soft);
+        border-radius: var(--mp-radius);
+        background: var(--mp-panel-2);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-details[hidden] {
+        display: none !important;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-detail-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-detail {
+        position: relative;
+        min-width: 0;
+        padding-left: 8px;
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-detail::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 4px;
+        bottom: 4px;
+        width: 2px;
+        background: var(--mp-border);
+    }
+
+    div[m-id="{{d.mId}}"] .progress-layer-detail.is-error::before {
+        background: var(--mp-error);
+    }
+</style>
+<div m-id="{{d.mId}}" class="progress-layer mixly-scrollbar">
+    <div class="progress-layer-list"></div>
+    <div class="progress-layer-empty">{{d.emptyText}}</div>
+
+    <template class="progress-layer-item-template">
+        <div class="progress-layer-item">
+            <div class="progress-layer-main">
+                <div class="progress-layer-left">
+                    <div class="progress-layer-head" data-main-role="head" aria-expanded="false">
+                        <span class="progress-layer-toggle" hidden aria-hidden="true">
+                            <i class="angle right icon"></i>
+                        </span>
+                        <div class="progress-layer-title" data-main-role="title"></div>
+                        <div class="progress-layer-percent" data-main-role="percent"></div>
+                    </div>
+                    <div class="progress-layer-track" data-main-role="track" role="progressbar" aria-valuemin="0">
+                        <div class="progress-layer-bar" data-main-role="bar"></div>
+                    </div>
+                    <div class="progress-layer-message" data-main-role="message"></div>
+                </div>
+                <div class="progress-layer-actions" data-main-role="actions" hidden></div>
+            </div>
+            <div class="progress-layer-details" data-main-role="details" hidden>
+                <div class="progress-layer-detail-list" data-main-role="detail-list"></div>
+            </div>
+        </div>
+    </template>
+
+    <template class="progress-layer-button-template">
+        <button type="button" class="progress-layer-action"></button>
+    </template>
+
+    <template class="progress-layer-detail-template">
+        <div class="progress-layer-detail">
+            <div class="progress-layer-detail-head">
+                <div class="progress-layer-detail-title" data-detail-role="title"></div>
+                <div class="progress-layer-detail-percent" data-detail-role="percent"></div>
+            </div>
+            <div class="progress-layer-track progress-layer-detail-track" data-detail-role="track" role="progressbar" aria-valuemin="0">
+                <div class="progress-layer-bar" data-detail-role="bar"></div>
+            </div>
+            <div class="progress-layer-detail-message" data-detail-role="message"></div>
+        </div>
+    </template>
+</div>

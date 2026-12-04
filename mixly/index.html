@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+  <head>
+    <title>Mixly</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+    <script>
+      /* 首页缓存自愈（保守版）：只有检测到本目录真的残留 Service Worker 或 Cache Storage
+         时才清理并自动刷新一次；什么都没残留就直接正常加载，行为跟原版完全一致。
+         注意：这里只动 HTTP 资源缓存，不碰 localStorage / IndexedDB / OPFS，
+         用户导入的库和工程都存在后者里，不会被清掉。 */
+      (function () {
+        try {
+          if (window.location.protocol === 'file:') return;
+          var VER = '20261130-root-b';
+          if (sessionStorage.getItem('__letu_root_ver__') === VER) return;
+          var dirty = false;
+          var jobs = [];
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+            jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+              if (!rs || !rs.length) return;
+              dirty = true;
+              return Promise.all(rs.map(function (r) { return r.unregister(); }));
+            }).catch(function () {}));
+          }
+          if (window.caches && caches.keys) {
+            jobs.push(caches.keys().then(function (ks) {
+              if (!ks || !ks.length) return;
+              dirty = true;
+              return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+            }).catch(function () {}));
+          }
+          Promise.all(jobs).then(function () {
+            if (!dirty) return;
+            sessionStorage.setItem('__letu_root_ver__', VER);
+            window.location.reload();
+          }).catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      /* 只做一件事：把地址栏里历史遗留的 ?__v=xxx 参数清掉。
+         早期版本这里还做过 version.txt 比对跳转，但当 CDN 缓存的是旧 HTML 时会
+         「清参数 -> 比对不等 -> 又跳 ?__v=」无限循环，页面闪烁不止，已移除。 */
+      (function () {
+        try {
+          if (window.location.protocol === 'file:') return;
+          if (!/[?&]__v=/.test(window.location.search)) return;
+          var qs = window.location.search
+            .replace(/([?&])__v=[^&]*/g, '$1')
+            .replace(/[?&]$/, '')
+            .replace(/\?&/, '?');
+          history.replaceState(null, '', window.location.pathname + qs + window.location.hash);
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function() {
+        if (window.location.protocol === 'file:') return;
+        if (window.self !== window.top) return;
+        var base = window.location.href.split('?')[0].replace(/\/[^/]*$/, '/');
+        if (!/\/$/.test(base)) base += '/';
+        fetch(base + 'mixvm/index.html', { method: 'HEAD' })
+          .then(function(r) { if (r.ok) window.location.replace(base + 'mixvm/index.html'); })
+          .catch(function() {});
+      })();
+    </script>
+    <link rel="shortcut icon" type="image/ico" href="./files/mixly.ico">
+    <link rel="manifest" href="./manifest.json">
+    <script src="./common/css/icon-fallback/icon-fallback.js?v=2"></script>
+    <script type="text/javascript" src="./common/modules/web-modules/lazyload.js"></script>
+    <script type="text/javascript" src="./common/blockly-core/base.js"></script>
+    <script type="text/javascript" src="./common/mix-page-title.js?v=20261009-title3"></script>
+    <script type="text/javascript" src="./common/main.js?view=home"></script>
+    <script>
+      (function () {
+        function applyMixlyTitle() {
+          if (window.MixPageTitle) MixPageTitle.apply('Mixly');
+        }
+        applyMixlyTitle();
+        window.addEventListener('load', applyMixlyTitle);
+      })();
+    </script>
+    <link rel="stylesheet" type="text/css" href="./common/modules/web-modules/mixly/styles/home.min.css" />
+  <style id="letu-home-fix">
+/* 单板卡部署：隐藏空槽位、设置槽与轮播控件，只留一张板卡 */
+[carousel-item] .layui-this{--mixly-board-grid-columns:1 !important}
+.mixly-board-card:not(:has(.mixly-board-link)),
+.mixly-setting-link,
+.settings-items,
+.layui-carousel-arrow,
+.layui-carousel-ind{display:none !important}
+.mixly-board-grid:not(:has(.mixly-board-link)){min-height:0 !important;padding:0 !important}
+.board-container{height:auto !important;min-height:340px}
+</style>
+</head>
+  <body data-gr-c-s-loaded="true">
+    <div class="loading" id="loading"></div>
+    <a href="../download.html" style="position:fixed;right:18px;bottom:18px;z-index:99999;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:12px;background:#2f7cf6;color:#fff;text-decoration:none;font:600 14px/1.2 system-ui;box-shadow:0 6px 18px rgba(0,0,0,.35);">⬇ 下载程序（串口 / 蓝牙）</a>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<style>
+    div[m-id="{{d.mId}}"] {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    div[m-id="{{d.mId}}"] > .select2-container {
+        margin: 10px 10px 8px 10px;
+    }
+
+    div[m-id="{{d.mId}}"] .select2-container--open .select2-selection--single,
+    body > .select2-container > .select2-firmware {
+        outline: 1px solid var(--theme-highlight-color);
+    }
+
+    div[m-id="{{d.mId}}"] > .firmware-tip {
+        width: 360px;
+        margin: 0 10px 16px 10px;
+        padding: 8px 10px;
+        box-sizing: border-box;
+        border-radius: 6px;
+        background: rgba(61, 139, 253, 0.08);
+        color: var(--font-color-1, #555);
+        font-size: 12px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-break: break-word;
+        min-height: 1.5em;
+    }
+
+    div[m-id="{{d.mId}}"] > .firmware-tip:empty {
+        display: none;
+    }
+
+    div[m-id="{{d.mId}}"] > .mixly-btn-group {
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    div[m-id="{{d.mId}}"] > .mixly-btn-group > button {
+        gap: 0;
+    }
+</style>
+<div m-id="{{d.mId}}">
+    <select class="type"></select>
+    <div class="firmware-tip"></div>
+    <div class="mixly-btn-group">
+        <button type="button" class="cancel mixly-btn mixly-btn-lg mixly-btn-primary">
+            <i class="times icon"></i>{{d.cancel}}
+        </button>
+        <button type="button" class="burn mixly-btn mixly-btn-lg mixly-btn-primary">
+            <i class="check icon"></i>{{d.burn}}
+        </button>
+    </div>
+</div>

@@ -1,0 +1,89 @@
+{{# const item = d.item; const groupId = d.groupId; }}
+{{# if (item.type === 'text' || item.type === 'password' || item.type === 'number' || item.type === 'color') { }}
+    <input
+        class="software-config-control"
+        data-config-control
+        type="{{item.type}}"
+        placeholder="{{item.placeholder || ''}}"
+        {{item.min !== undefined ? 'min="' + item.min + '"' : ''}}
+        {{item.max !== undefined ? 'max="' + item.max + '"' : ''}}
+        {{item.step !== undefined ? 'step="' + item.step + '"' : ''}}
+        {{item.readonly ? 'readonly' : ''}}
+        {{item.disabled ? 'disabled' : ''}}
+    >
+{{# } else if (item.type === 'textarea') { }}
+    <textarea
+        class="software-config-control"
+        data-config-control
+        placeholder="{{item.placeholder || ''}}"
+        {{item.readonly ? 'readonly' : ''}}
+        {{item.disabled ? 'disabled' : ''}}
+    ></textarea>
+{{# } else if (item.type === 'select') { }}
+    <select
+        class="software-config-control"
+        data-config-control
+        {{item.multiple ? 'multiple' : ''}}
+        {{item.disabled ? 'disabled' : ''}}
+    >
+        {{# layui.each(item.options, function(optionIndex, option) { }}
+            <option value="{{option.value}}" {{option.disabled ? 'disabled' : ''}}>{{option.label}}</option>
+        {{# }); }}
+    </select>
+{{# } else if (item.type === 'radio' || item.type === 'checkbox') { }}
+    {{# if (item.options && item.options.length) { }}
+        <div class="software-config-options">
+            {{# layui.each(item.options, function(optionIndex, option) { }}
+                <label class="software-config-option">
+                    <input
+                        data-config-control
+                        type="{{item.type}}"
+                        {{item.type === 'radio' ? 'name="' + groupId + '-' + item.id + '"' : ''}}
+                        value="{{option.value}}"
+                        {{option.disabled || item.disabled ? 'disabled' : ''}}
+                    >
+                    <span class="software-config-option-body">
+                        <span class="software-config-option-title">{{option.label}}</span>
+                        {{# if (option.description) { }}
+                            <span class="software-config-option-description">{{option.description}}</span>
+                        {{# } }}
+                    </span>
+                </label>
+            {{# }); }}
+        </div>
+    {{# } else { }}
+        <label class="software-config-option">
+            <input data-config-control type="checkbox" {{item.disabled ? 'disabled' : ''}}>
+            <span class="software-config-option-body">
+                <span class="software-config-option-title">{{item.placeholder || item.label}}</span>
+            </span>
+        </label>
+    {{# } }}
+{{# } else if (item.type === 'switch') { }}
+    <label class="software-config-switch">
+        <input data-config-control type="checkbox" {{item.disabled ? 'disabled' : ''}}>
+        <span class="software-config-switch-slider"></span>
+    </label>
+{{# } else if (item.type === 'range') { }}
+    <div class="software-config-range-wrap">
+        <input
+            class="software-config-control"
+            data-config-control
+            type="range"
+            {{item.min !== undefined ? 'min="' + item.min + '"' : ''}}
+            {{item.max !== undefined ? 'max="' + item.max + '"' : ''}}
+            {{item.step !== undefined ? 'step="' + item.step + '"' : ''}}
+            {{item.disabled ? 'disabled' : ''}}
+        >
+        <div class="software-config-range-value"></div>
+    </div>
+{{# } else if (item.type === 'file') { }}
+    <input
+        class="software-config-control"
+        data-config-control
+        type="file"
+        accept="{{item.accept || ''}}"
+        {{item.multiple ? 'multiple' : ''}}
+        {{item.disabled ? 'disabled' : ''}}
+    >
+{{# } }}

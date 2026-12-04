@@ -1,0 +1,207 @@
+.jstree-node, .jstree-ocl {
+    background-image: unset !important;
+}
+
+.jstree-icon:before {
+    font: normal normal normal 16px/1 codicon;
+    font-style: normal;
+    font-weight: normal;
+    speak: never;
+    display: inline-block;
+    text-decoration: inherit;
+    width: 1em;
+    margin-right: 0.2em;
+    text-align: center;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1em;
+    margin-left: 0.2em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-shadow: 1px 1px 1px rgb(127 127 127 / 30%);
+    top: 5px;
+    position: relative;
+    font-size: 15px;
+}
+
+.jstree-ocl {
+    width: 15px !important;
+}
+
+.jstree-ocl:before {
+    top: 3px;
+}
+
+.jstree-closed > .jstree-ocl:before {
+    content: "\eab6";
+}
+
+.jstree-open > .jstree-ocl:before {
+    content: "\eab4";
+}
+
+.jstree-container-ul .jstree-node {
+    margin-left: 10px;
+}
+
+.jstree-container-ul > .jstree-node {
+    margin-left: 0px;
+}
+
+.jstree-anchor {
+    font-size: 13px !important;
+    font-family: Segoe WPC,Segoe UI,Microsoft YaHei,sans-serif;
+    opacity: 0.8;
+}
+
+html[data-bs-theme=light] .jstree-anchor {
+    color: rgb(50, 50, 50) !important;
+}
+
+html[data-bs-theme=dark] .jstree-anchor {
+    color: rgb(204, 204, 204) !important;
+}
+
+.jstree-clicked {
+    box-shadow: unset !important;
+}
+
+.jstree-default-dark {
+    background-color: #1e1e1e;
+}
+
+.jstree-default-dark .jstree-clicked {
+    background-color: #37373b;
+}
+
+.jstree-default-dark .jstree-wholerow-clicked {
+    background: #474748;
+}
+
+.jstree-default .jstree-wholerow-clicked {
+    background: #e4e6f1;
+}
+
+.jstree {
+    cursor: pointer;
+}
+
+.jstree .jstree-node > .jstree-anchor > input {
+    width: calc(100% - 30px) !important;
+}
+
+html[data-bs-theme=light] .jstree .jstree-node > .jstree-anchor > input {
+    border-color: var(--app-light-color) !important;
+}
+
+html[data-bs-theme=light] .jstree .jstree-node > .jstree-anchor > input::selection {
+    color: var(--app-light-color);
+}
+
+html[data-bs-theme=dark] .jstree .jstree-node > .jstree-anchor > input {
+    border-color: var(--app-dark-color) !important;
+}
+
+html[data-bs-theme=dark] .jstree .jstree-node > .jstree-anchor > input::selection {
+    color: var(--app-dark-color);
+}
+
+.jstree {
+    --jstree-fileinfo-status-modified: #895503;
+    --jstree-fileinfo-status-added: #388a34;
+    --jstree-fileinfo-status-deleted: #c72e0f;
+    --jstree-fileinfo-status-untracked: #388a34;
+    --jstree-fileinfo-status-ignored: #8e8e90;
+    --jstree-fileinfo-status-conflict: #c72e0f;
+    --jstree-fileinfo-status-renamed: #007100;
+}
+
+html[data-bs-theme=dark] .jstree {
+    --jstree-fileinfo-status-modified: #e2c08d;
+    --jstree-fileinfo-status-added: #81b88b;
+    --jstree-fileinfo-status-deleted: #c74e39;
+    --jstree-fileinfo-status-untracked: #73c991;
+    --jstree-fileinfo-status-ignored: #8c8c8c;
+    --jstree-fileinfo-status-conflict: #e4676b;
+    --jstree-fileinfo-status-renamed: #73c991;
+}
+
+.jstree .jstree-anchor {
+    width: calc(100% - 24px);
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding-right: 6px;
+}
+
+.jstree .jstree-anchor > .jstree-icon {
+    flex: none;
+}
+
+.jstree .jstree-fileinfo {
+    min-width: 0;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Segoe WPC,Segoe UI,Microsoft YaHei,sans-serif;
+    font-size: 12px;
+}
+
+.jstree .jstree-fileinfo-name {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.jstree .jstree-fileinfo-size,
+.jstree .jstree-fileinfo-status {
+    flex: none;
+    font-size: 11px;
+    line-height: 22px;
+    opacity: 0.72;
+}
+
+.jstree .jstree-fileinfo-status {
+    width: 14px;
+    text-align: right;
+    font-weight: 600;
+    opacity: 1;
+}
+
+.jstree .jstree-fileinfo-status-modified > .jstree-anchor .jstree-fileinfo-name,
+.jstree .jstree-fileinfo-status-modified > .jstree-anchor .jstree-fileinfo-status {
+    color: var(--jstree-fileinfo-status-modified);
+}
+
+.jstree .jstree-fileinfo-status-added > .jstree-anchor .jstree-fileinfo-name,
+.jstree .jstree-fileinfo-status-added > .jstree-anchor .jstree-fileinfo-status {
+    color: var(--jstree-fileinfo-status-added);
+}
+
+.jstree .jstree-fileinfo-status-deleted > .jstree-anchor .jstree-fileinfo-name,
+.jstree .jstree-fileinfo-status-deleted > .jstree-anchor .jstree-fileinfo-status {
+    color: var(--jstree-fileinfo-status-deleted);
+}
+
+.jstree .jstree-fileinfo-status-untracked > .jstree-anchor .jstree-fileinfo-name,
+.jstree .jstree-fileinfo-status-untracked > .jstree-anchor .jstree-fileinfo-status {
+    color: var(--jstree-fileinfo-status-untracked);
+}
+
+.jstree .jstree-fileinfo-status-ignored > .jstree-anchor .jstree-fileinfo-name,
+.jstree .jstree-fileinfo-status-ignored > .jstree-anchor .jstree-fileinfo-status {
+    color: var(--jstree-fileinfo-status-ignored);
+}
+
+.jstree .jstree-fileinfo-status-conflict > .jstree-anchor .jstree-fileinfo-name,
+.jstree .jstree-fileinfo-status-conflict > .jstree-anchor .jstree-fileinfo-status {
+    color: var(--jstree-fileinfo-status-conflict);
+}
+
+.jstree .jstree-fileinfo-status-renamed > .jstree-anchor .jstree-fileinfo-name,
+.jstree .jstree-fileinfo-status-renamed > .jstree-anchor .jstree-fileinfo-status {
+    color: var(--jstree-fileinfo-status-renamed);
+}

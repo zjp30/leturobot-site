@@ -1,0 +1,208 @@
+<style>
+    div[m-id="{{d.mId}}"] {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    div[m-id="{{d.mId}}"] > .form,
+    div[m-id="{{d.mId}}"] .field {
+        width: 100%;
+    }
+
+    div[m-id="{{d.mId}}"] .fields > .field > .fs-info {
+        font-family: "Lato", "Noto Sans SC";
+        font-size: 12px;
+    }
+
+    div[m-id="{{d.mId}}"] .fs-input {
+        height: 24px;
+    }
+
+    div[m-id="{{d.mId}}"] > .form > .fields.fs-message {
+        display: none;
+    }
+
+    div[m-id="{{d.mId}}"] > .form > .fields.fs-message i.icon {
+        font-size: 20px;
+    }
+
+    div[m-id="{{d.mId}}"] .fs-data-input {
+        height: 24px;
+        border-top-right-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+    }
+
+    div[m-id="{{d.mId}}"] .fs-data-size {
+        display: flex;
+        flex-direction: row;
+    }
+
+    div[m-id="{{d.mId}}"] .fs-data-size > select {
+        width: 60px;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .fields > .field > .fs-info {
+        color: #000;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .fs-input {
+        color: #000 !important;
+        background: #fff !important;
+        border: 1px solid #c9c9c9;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .fs-input::selection {
+        background: var(--app-light-color);
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .fs-input:focus {
+        border: 2px solid var(--app-light-color);
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .fields > .field > .fs-info {
+        color: #fff;
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .fs-input {
+        color: #fff !important;
+        background: #2a2a2b !important;
+        border: 1px solid #484646;
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .fs-input::selection {
+        background: var(--app-dark-color);
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .fs-input:focus {
+        border: 2px solid var(--app-dark-color);
+    }
+
+    div[m-id="{{d.mId}}"] > .select2-container {
+        margin: 10px 10px 20px 10px;
+    }
+
+    div[m-id="{{d.mId}}"] > .layui-btn-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+    }
+
+    div[m-id="{{d.mId}}"] > .layui-btn-container > button {
+        font-family: "Lato", "Noto Sans SC";
+        margin: 0;
+    }
+
+    div[m-id="{{d.mId}}"] > .layui-btn-container > button:first-child {
+        margin-right: 10px !important;
+    }
+
+    div[m-id="{{d.mId}}"] .select2-selection--single {
+        height: 24px;
+    }
+
+    div[m-id="{{d.mId}}"] .fs-data-size .select2-selection--single {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    div[m-id="{{d.mId}}"] .select2-selection--single > span {
+        line-height: 24px !important;
+        height: 24px !important;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .select2-container--open .select2-selection--single,
+    html[data-bs-theme=light] > body > .select2-container > .select2-create-fs {
+        outline: 1px solid var(--app-light-color);
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .select2-container--open .select2-selection--single,
+    html[data-bs-theme=dark] > body > .select2-container > .select2-create-fs {
+        outline: 1px solid var(--app-dark-color);
+    }
+</style>
+<div m-id="{{d.mId}}">
+    <div class="ui mini form">
+        <div class="fields fs-message">
+            <div class="field">
+                <div class="ui icon red message">
+                    <i class="bell outline icon"></i>
+                    <div class="content">
+                        <div class="header"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="fields fs-name">
+            <div class="field">
+                <label class="fs-info">{{d.name}}:</label>
+                <input placeholder="" type="text" class="fs-input">
+            </div>
+        </div>
+        <div class="fields">
+            <div class="field">
+                <label class="fs-info">{{d.type}}:</label>
+                <select class="fs-type">
+                    <option value="littlefs">LittleFS</option>
+                    <!-- <option value="spiffs">SPIFFS</option>
+                    <option value="fatfs">FatFS</option> -->
+                </select>
+            </div>
+        </div>
+        <div class="fields fs-capacity">
+            <div class="field">
+                <label class="fs-info">{{d.capacity}}:</label>
+                <div class="fs-data-size">
+                    <input placeholder="" type="text" class="fs-input fs-data-input">
+                    <select class="fs-capacity-type">
+                        <option value="gb">GB</option>
+                        <option value="mb" selected>MB</option>
+                        <option value="kb">KB</option>
+                        <option value="b">B</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="fields fs-page-size">
+            <div class="field">
+                <label class="fs-info">{{d.pageSize}}:</label>
+                <div class="fs-data-size">
+                    <input placeholder="e.g. 256B" type="text" class="fs-input fs-data-input">
+                    <select class="fs-page-size-type">
+                        <option value="b">B</option>
+                        <option value="kb">KB</option>
+                        <option value="mb">MB</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="fields fs-block-size">
+            <div class="field">
+                <label class="fs-info">{{d.blockSize}}:</label>
+                <div class="fs-data-size">
+                    <input placeholder="e.g. 4KB" type="text" class="fs-input fs-data-input">
+                    <select class="fs-block-size-type">
+                        <option value="b">B</option>
+                        <option value="kb">KB</option>
+                        <option value="mb">MB</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="fields fs-block-count">
+            <div class="field">
+                <label class="fs-info">{{d.blockCount}}:</label>
+                <input placeholder="e.g. 1024" type="text" class="fs-input">
+            </div>
+        </div>
+    </div>
+    <div class="layui-btn-container">
+        <button type="button" class="cancel layui-btn layui-btn-sm self-adaption-btn">{{d.cancel}}</button>
+        <button type="button" class="create layui-btn layui-btn-sm self-adaption-btn">{{d.create}}</button>
+    </div>
+</div>

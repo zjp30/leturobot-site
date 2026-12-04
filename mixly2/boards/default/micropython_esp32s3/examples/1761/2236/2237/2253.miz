@@ -1,0 +1,175 @@
+{
+  "version": "1.0",
+  "board": "sant_design",
+  "timestamp": "2026-08-14T04:21:31.498Z",
+  "code": "import mixiot\nimport machine\nfrom ubinascii import hexlify\nfrom mixgo_sant import onboard_bot\nfrom mixgo_sant import onboard_matrix\nimport servo\nfrom mixgo_sant import onboard_led\n\n\ndef method(client, topic, msg):\n    if 手动模式:\n        if msg == '1':\n            onboard_matrix.shows(onboard_matrix.HEART)\n            servo.servo180_angle(0, 90)\n        if msg == '0':\n            onboard_matrix.shows(onboard_matrix.NO)\n            servo.servo180_angle(0, 0)\n\ndef method2(client, topic, msg):\n    global 手动模式\n    print(msg)\n    if msg == '1':\n        手动模式 = True\n        onboard_led.setonoff(1,1)\n    if msg == '0':\n        手动模式 = False\n        onboard_led.setonoff(1,0)\n\n\n\nmixiot.wlan_connect('fuhua3', '12345678')\nMQTT_USR_PRJ = 'demo@mixly.org/demo/'\nmqtt_client = mixiot.init_MQTT_client('mixio.mixly.cn', 'demo@mixly.org', '048e66146b4937557366489cb10fe055', MQTT_USR_PRJ)\nmqtt_client.set_callback('开关窗户',method, MQTT_USR_PRJ)\nmqtt_client.subscribe(MQTT_USR_PRJ + '开关窗户')\nmqtt_client.set_callback('手动模式',method2, MQTT_USR_PRJ)\nmqtt_client.subscribe(MQTT_USR_PRJ + '手动模式')\n手动模式 = False\nwhile True:\n    mqtt_client.check_msg()\n    if not 手动模式:\n        if onboard_bot.touch_slide() > 60:\n            onboard_matrix.shows(onboard_matrix.HEART)\n            servo.servo180_angle(0, 90)\n        else:\n            onboard_matrix.shows(onboard_matrix.NO)\n            servo.servo180_angle(0, 0)",
+  "design": {
+    "devices": [
+      {
+        "id": "sant-main",
+        "type": "sant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "servo-180",
+        "type": "servo",
+        "x": -180,
+        "y": -96
+      },
+      {
+        "id": "servo360-1",
+        "type": "servo360",
+        "x": -90,
+        "y": -143
+      }
+    ],
+    "wires": [
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "5V0_L1"
+        },
+        "to": {
+          "deviceId": "servo-180",
+          "pin": "VCC"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 91,
+            "x2": -155.5,
+            "y2": 91
+          },
+          {
+            "x1": -155.5,
+            "y1": 91,
+            "x2": -155.5,
+            "y2": -30.360000610351562
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "5V0_L1"
+        },
+        "to": {
+          "deviceId": "servo360-1",
+          "pin": "VCC"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 91,
+            "x2": -65.5,
+            "y2": 91
+          },
+          {
+            "x1": -65.5,
+            "y1": 91,
+            "x2": -65.5,
+            "y2": -77.36000061035156
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "GND_L1"
+        },
+        "to": {
+          "deviceId": "servo-180",
+          "pin": "GND"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 121,
+            "x2": -104.5,
+            "y2": 121
+          },
+          {
+            "x1": -104.5,
+            "y1": 121,
+            "x2": -104.5,
+            "y2": -30.360000610351562
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "GND_L1"
+        },
+        "to": {
+          "deviceId": "servo360-1",
+          "pin": "GND"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 121,
+            "x2": -14.5,
+            "y2": 121
+          },
+          {
+            "x1": -14.5,
+            "y1": 121,
+            "x2": -14.5,
+            "y2": -77.36000061035156
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "P13"
+        },
+        "to": {
+          "deviceId": "servo-180",
+          "pin": "PWM"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 181,
+            "x2": -130,
+            "y2": 181
+          },
+          {
+            "x1": -130,
+            "y1": 181,
+            "x2": -130,
+            "y2": -30.360000610351562
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "P14"
+        },
+        "to": {
+          "deviceId": "servo360-1",
+          "pin": "PWM"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 151,
+            "x2": -40,
+            "y2": 151
+          },
+          {
+            "x1": -40,
+            "y1": 151,
+            "x2": -40,
+            "y2": -77.36000061035156
+          }
+        ]
+      }
+    ]
+  },
+  "mix": "<xml version=\"Mixly 3.0 rc0\" board=\"Python ESP32-S3@元控自强（SANT）\" shown=\"block\"><variables><variable id=\"S8,#8]h#;0]X#k:Tpv.+\">client</variable><variable id=\"LuPGBI{@M77`S_h9(HAV\">topic</variable><variable id=\"w7IamlgY4Pe$K/*|9}ZF\">msg</variable></variables><block type=\"iot_wifi_connect\" id=\"^Q62UZPTy*kYWlh/XOQB\" x=\"-1153\" y=\"-418\"><value name=\"WIFINAME\"><shadow type=\"text\" id=\"Qe;eKF2z5hxdu!BI3j^m\"><field name=\"TEXT\">fuhua3</field></shadow></value><value name=\"PASSWORD\"><shadow type=\"text\" id=\"(.Cm`!KqxwYKKxbuv/kL\"><field name=\"TEXT\">12345678</field></shadow></value><next><block type=\"iot_mixio_connect\" id=\"m@=w]+#Hcx~e@ywK1:er\" collapsed=\"true\"><value name=\"SERVER\"><shadow type=\"text\" id=\"d!GPEzqP-_6(p]x`@=(1\"><field name=\"TEXT\">mixio.mixly.cn</field></shadow></value><value name=\"USERNAME\"><shadow type=\"text\" id=\":zcMZ]~,c-M}:]RpM7y6\"><field name=\"TEXT\">demo@mixly.org</field></shadow></value><value name=\"PASSWORD\"><shadow type=\"text\" id=\"6TpYKb{y8OQ?2rMw{x:}\"><field name=\"TEXT\">048e66146b4937557366489cb10fe055</field></shadow></value><value name=\"PROJECT\"><shadow type=\"text\" id=\"X46!aw$F_q@J5ZTb9:p~\"><field name=\"TEXT\">demo</field></shadow></value><next><block type=\"IOT_MIXIO_SUBSCRIBE\" id=\"ZpxZ2;kFo7/8P3zaVk!$\"><value name=\"TOPIC\"><shadow type=\"text\" id=\"XD,jJh@LlZUd~,:C|So4\"><field name=\"TEXT\">开关窗户</field></shadow></value><value name=\"METHOD\"><shadow type=\"factory_block_return\" id=\"hifq?VE4s.VP`h]k2[!x\"><field name=\"VALUE\">method</field></shadow></value><next><block type=\"IOT_MIXIO_SUBSCRIBE\" id=\"VCP,pjsgy|]I)w=3~W1P\"><value name=\"TOPIC\"><shadow type=\"text\" id=\"xYp2e]NRDFgS^8AQmU{#\"><field name=\"TEXT\">手动模式</field></shadow></value><value name=\"METHOD\"><shadow type=\"factory_block_return\" id=\"O3!e*e@r#[9X$cbAuG{m\"><field name=\"VALUE\">method2</field></shadow></value><next><block type=\"variables_set\" id=\"tqYz}PgjL_*{{PtAS=bl\"><field name=\"VAR\">手动模式</field><value name=\"VALUE\"><block type=\"logic_boolean\" id=\"r:WQ3Ir[EVzx!$Y(yP``\"><field name=\"BOOL\">FALSE</field></block></value><next><block type=\"controls_whileUntil\" id=\"(Yj}Ekdp=v@dI5?@/mw2\"><field name=\"MODE\">WHILE</field><value name=\"BOOL\"><shadow type=\"logic_boolean\" id=\"w;(Za)B?u4tj?LRBXdDn\"><field name=\"BOOL\">TRUE</field></shadow></value><statement name=\"DO\"><block type=\"iot_mixio_check\" id=\"tjlndEUf+_G=v`LGkcE6\"><next><block type=\"controls_if\" id=\"KNcMZ[UCFLJEccxAkCyA\"><value name=\"IF0\"><block type=\"logic_negate\" id=\"JH6G{}*I:cQB+@@^uLAB\"><value name=\"BOOL\"><block type=\"variables_get\" id=\"B`zNfKUL6*ynI`J#B7YT\"><field name=\"VAR\">手动模式</field></block></value></block></value><statement name=\"DO0\"><block type=\"controls_if\" id=\"wB^?NTrHe;f_6u`63efO\"><mutation else=\"1\"></mutation><value name=\"IF0\"><block type=\"logic_compare\" id=\"8_,p_ePi//t,DdBnUQiw\"><field name=\"OP\">GT</field><value name=\"A\"><block type=\"sensor_mixgo_touch_slide\" id=\"t$o;yufV{J/}R=j;|-L-\"></block></value><value name=\"B\"><block type=\"math_number\" id=\"$?CY$[^(Kn~Lpc:xvKVy\"><field name=\"NUM\">60</field></block></value></block></value><statement name=\"DO0\"><block type=\"display_show_image\" id=\"E1wTH6#-.b/qbGV/PG9G\"><value name=\"data\"><shadow type=\"pins_builtinimg\" id=\"}DJgg^9F)Pfr+BPNsG=.\"><field name=\"PIN\">onboard_matrix.HEART</field></shadow></value><next><block type=\"servo_set_angle\" id=\"1M2go)ps1,,qJ_JY?zqa\"><value name=\"PIN\"><shadow type=\"pins_pwm_pin\" id=\"o|@G)ny`15P6]u6.x,:R\"><field name=\"PIN\">0</field></shadow></value><value name=\"NUM\"><shadow type=\"math_number\" id=\"Oh]v(Ma_[/tEmJWV!z(O\"><field name=\"NUM\">90</field></shadow></value></block></next></block></statement><statement name=\"ELSE\"><block type=\"display_show_image\" id=\"O-_v`@HEWEXYEm3N-}[D\"><value name=\"data\"><shadow type=\"pins_builtinimg\" id=\"#$J/DR+h.YrVSI9V9rFI\"><field name=\"PIN\">onboard_matrix.NO</field></shadow></value><next><block type=\"servo_set_angle\" id=\"k(@RIYP6N?gO*g21NPAo\"><value name=\"PIN\"><shadow type=\"pins_pwm_pin\" id=\"YC(}j#Xl~e5=S4^6)d|V\"><field name=\"PIN\">0</field></shadow></value><value name=\"NUM\"><shadow type=\"math_number\" id=\"u.d[T]7f|o96mIXyN8Vr\"><field name=\"NUM\">0</field></shadow></value></block></next></block></statement></block></statement></block></next></block></statement></block></next></block></next></block></next></block></next></block></next></block><block type=\"procedures_defnoreturn\" id=\"Ikx-(31$]{|[VNNQQh7[\" x=\"-602\" y=\"-411\"><mutation><arg name=\"client\" varid=\"S8,#8]h#;0]X#k:Tpv.+\"></arg><arg name=\"topic\" varid=\"LuPGBI{@M77`S_h9(HAV\"></arg><arg name=\"msg\" varid=\"w7IamlgY4Pe$K/*|9}ZF\"></arg></mutation><field name=\"NAME\">method</field><statement name=\"STACK\"><block type=\"controls_if\" id=\"0oZXfI{+qNp6fPh+|{VK\"><value name=\"IF0\"><block type=\"variables_get\" id=\"A,+P3+`VGw.P7f#!JOQ2\"><field name=\"VAR\">手动模式</field></block></value><statement name=\"DO0\"><block type=\"controls_if\" id=\"ubBdwlRJ@(,fxWzkF|K;\"><value name=\"IF0\"><block type=\"logic_compare\" id=\"fE?8i1gj(*IN~-L0o@_l\"><field name=\"OP\">EQ</field><value name=\"A\"><block type=\"variables_get\" id=\"3.bN$09Wpa9Da9UznNa;\"><field name=\"VAR\">msg</field></block></value><value name=\"B\"><block type=\"text\" id=\"C{sfMK:bU$?R@{HRejpi\"><field name=\"TEXT\">1</field></block></value></block></value><statement name=\"DO0\"><block type=\"display_show_image\" id=\"JR_0MXZ8L}_Z:8n[m3$V\"><value name=\"data\"><shadow type=\"pins_builtinimg\" id=\"l039)G469]|K1[w~Q#r|\"><field name=\"PIN\">onboard_matrix.HEART</field></shadow></value><next><block type=\"servo_set_angle\" id=\"zahWRKi`7DmL*CG-:E~^\"><value name=\"PIN\"><shadow type=\"pins_pwm_pin\" id=\";_B34-chACcq/O~}p9p#\"><field name=\"PIN\">0</field></shadow></value><value name=\"NUM\"><shadow type=\"math_number\" id=\"L@0hawRtAJa@}mpCPF2V\"><field name=\"NUM\">90</field></shadow></value></block></next></block></statement><next><block type=\"controls_if\" id=\"l,i2~3W}kL=u,pgy30~M\"><value name=\"IF0\"><block type=\"logic_compare\" id=\"0g=1(s6q8)1L`eCXJ[77\"><field name=\"OP\">EQ</field><value name=\"A\"><block type=\"variables_get\" id=\"rG?)swP*+wT$ImO44$r)\"><field name=\"VAR\">msg</field></block></value><value name=\"B\"><block type=\"text\" id=\"ARZ8XDDXt84QV7,L$=|B\"><field name=\"TEXT\">0</field></block></value></block></value><statement name=\"DO0\"><block type=\"display_show_image\" id=\"$T}rOyo0ql681BCQ[T$:\"><value name=\"data\"><shadow type=\"pins_builtinimg\" id=\"m}a!-.yBMicBS8*}.(J*\"><field name=\"PIN\">onboard_matrix.NO</field></shadow></value><next><block type=\"servo_set_angle\" id=\"D]|Lj3w^--zw1:9Z-HNB\"><value name=\"PIN\"><shadow type=\"pins_pwm_pin\" id=\"zMi!G#:a-H$Wb9SYc(Wj\"><field name=\"PIN\">0</field></shadow></value><value name=\"NUM\"><shadow type=\"math_number\" id=\":y)D?4cO-!tdW#WdTVPW\"><field name=\"NUM\">0</field></shadow></value></block></next></block></statement></block></next></block></statement></block></statement></block><block type=\"procedures_defnoreturn\" id=\"(={LtRdN7k$I]E2lp{v[\" x=\"-156\" y=\"-410\"><mutation><arg name=\"client\" varid=\"S8,#8]h#;0]X#k:Tpv.+\"></arg><arg name=\"topic\" varid=\"LuPGBI{@M77`S_h9(HAV\"></arg><arg name=\"msg\" varid=\"w7IamlgY4Pe$K/*|9}ZF\"></arg></mutation><field name=\"NAME\">method2</field><statement name=\"STACK\"><block type=\"variables_global\" id=\"JcBXlV{BrRG)=U{4;*Uk\"><value name=\"VAR\"><block type=\"variables_get\" id=\"${;piheuJWG2up;8vW4:\"><field name=\"VAR\">手动模式</field></block></value><next><block type=\"system_print\" id=\".{B}sAFx90c53sP6Ti:$\"><value name=\"VAR\"><shadow type=\"text\" id=\"@RX@OtG.=|LWsbWVB:Zz\"><field name=\"TEXT\">Mixly</field></shadow><block type=\"variables_get\" id=\"O:hTR2MM}@yh::xn-yTJ\"><field name=\"VAR\">msg</field></block></value><next><block type=\"controls_if\" id=\"CLg.MbZQiiJ?fS+|UZcp\"><value name=\"IF0\"><block type=\"logic_compare\" id=\"`}zILH$XPZXMbQb0(~n_\"><field name=\"OP\">EQ</field><value name=\"A\"><block type=\"variables_get\" id=\"gva`(j-r/CE4=s2.!{-!\"><field name=\"VAR\">msg</field></block></value><value name=\"B\"><block type=\"text\" id=\";)X~RD04~-#tU0VI=~@6\"><field name=\"TEXT\">1</field></block></value></block></value><statement name=\"DO0\"><block type=\"variables_set\" id=\"!arf+?D#V9JdUQt1t94X\"><field name=\"VAR\">手动模式</field><value name=\"VALUE\"><block type=\"logic_boolean\" id=\"zaFUD?/3@SuFufch/:$K\"><field name=\"BOOL\">TRUE</field></block></value><next><block type=\"actuator_led_bright\" id=\"GdWC7o)6a$(5gjAbks1/\"><value name=\"led\"><shadow type=\"number\" id=\"3a:wB/tBJvVC=n|B$I:,\"><field name=\"op\">1</field></shadow></value><value name=\"bright\"><shadow type=\"ledswitch\" id=\"v({DZ`+UH/j6!$S1.V3`\"><field name=\"flag\">1</field></shadow></value></block></next></block></statement><next><block type=\"controls_if\" id=\"TaA{,Z+4I7YM3yD{-|_:\"><value name=\"IF0\"><block type=\"logic_compare\" id=\"NB#]z-Ch[#i_4U!Xv~{W\"><field name=\"OP\">EQ</field><value name=\"A\"><block type=\"variables_get\" id=\"i8]uVUFL36I8?/(I2rTU\"><field name=\"VAR\">msg</field></block></value><value name=\"B\"><block type=\"text\" id=\"N21e;s[ZA}Fiei78~A4Y\"><field name=\"TEXT\">0</field></block></value></block></value><statement name=\"DO0\"><block type=\"variables_set\" id=\"Z5}E-UnQEilMz-JZ5[]V\"><field name=\"VAR\">手动模式</field><value name=\"VALUE\"><block type=\"logic_boolean\" id=\"WJ63Z`vEn#N:6+pyM)2I\"><field name=\"BOOL\">FALSE</field></block></value><next><block type=\"actuator_led_bright\" id=\"Pqr=PG3~$h(^bc]8fr]A\"><value name=\"led\"><shadow type=\"number\" id=\"qpiESZmOPxKh@jb+L?jr\"><field name=\"op\">1</field></shadow></value><value name=\"bright\"><shadow type=\"ledswitch\" id=\"$pzg2h9!wO0H^F[+6{d1\"><field name=\"flag\">0</field></shadow></value></block></next></block></statement></block></next></block></next></block></next></block></statement></block></xml>"
+}

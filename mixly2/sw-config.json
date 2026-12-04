@@ -1,0 +1,16 @@
+{
+    "version": "Mixly 4.0 rc",
+    "webSocket": {
+        "url": "",
+        "enabled": false
+    },
+    "webCompiler": {
+        "url": "",
+        "enabled": false
+    },
+    "port": {
+        "http": 65234,
+        "https": 65235
+    },
+    "debug": false
+}

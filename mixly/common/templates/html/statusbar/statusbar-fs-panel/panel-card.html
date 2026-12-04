@@ -1,0 +1,344 @@
+<style>
+    div.ui.card.fs-card[m-id="{{d.mId}}"] {
+        width: 100%;
+        margin: 0;
+        border-radius: 6px;
+        border: 2px solid rgba(255, 255, 255, 0.08);
+        background: #252526;
+        box-shadow: none;
+        transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"]:hover {
+        transform: translateY(-1px);
+        border-color: var(--app-dark-color);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"]:active {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] > .content {
+        border-top: none !important;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] > .content:first-child {
+        padding: 12px 14px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-icon {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--app-dark-color);
+        font-size: 14px;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-icon > .icon {
+        margin: 0;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-title-group {
+        min-width: 0;
+        flex: 1;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-title {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: #d4d4d4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-subtitle {
+        margin-top: 3px;
+        font-size: 12px;
+        color: #8b949e;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-type {
+        margin: 0 !important;
+        border-radius: 999px !important;
+        padding: 4px 8px !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        background: color-mix(in srgb, var(--app-dark-color) 16%, transparent) !important;
+        color: var(--app-dark-color) !important;
+        border: 1px solid color-mix(in srgb, var(--app-dark-color) 32%, transparent) !important;
+        white-space: nowrap;
+        box-shadow: none !important;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-body {
+        padding: 12px 14px 8px !important;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-stat {
+        padding: 10px 8px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: border-color .16s ease, background .16s ease;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-stat-label {
+        font-size: 11px;
+        color: #8b949e;
+        margin-bottom: 4px;
+        white-space: nowrap;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-stat-value {
+        font-size: 13px;
+        font-weight: 600;
+        color: #e6edf3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-meta.ui.relaxed.list {
+        margin: 0;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-meta .item {
+        padding: 8px 0 !important;
+        border-top: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-meta .item:first-child {
+        border-top: none !important;
+        padding-top: 0 !important;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-meta-key {
+        font-size: 12px;
+        color: #8b949e;
+        white-space: nowrap;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-meta-value {
+        font-size: 12px;
+        color: #d4d4d4;
+        font-weight: 500;
+        text-align: right;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-progress {
+        margin: 12px 0;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-progress-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #8b949e;
+        margin-bottom: 6px;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-progress-bar {
+        height: 6px;
+        border-radius: 1px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-progress-value {
+        height: 100%;
+        width: 0%;
+        border-radius: 1px;
+        background: var(--app-dark-color);
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-actions {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        margin-top: 14px;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-actions .ui.button {
+        font-family: "Lato", "Noto Sans SC";
+        margin: 0;
+    }
+
+    div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-actions .ui.button:first-child {
+        margin-right: 10px !important;
+    }
+
+    /* light */
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] {
+        background: #ffffff;
+        border: 2px solid rgba(0, 0, 0, 0.10);
+    }
+
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"]:hover {
+        background: #ffffff;
+        border-color: var(--app-light-color);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] > .content:first-child {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-title,
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-stat-value,
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-meta-value {
+        color: #1f2328;
+    }
+
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-stat-label,
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-meta-key,
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-progress-label {
+        color: #667085;
+    }
+
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-icon {
+        background: rgba(0, 150, 136, 0.08);
+        color: var(--app-light-color);
+    }
+
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-type {
+        background: rgba(0, 150, 136, 0.10) !important;
+        color: var(--app-light-color) !important;
+        border: 1px solid rgba(0, 150, 136, 0.22) !important;
+    }
+
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-stat {
+        background: #fafafa;
+        border-color: #ececec;
+    }
+
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-meta .item {
+        border-top: 1px dashed rgba(0, 0, 0, 0.2);
+    }
+
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-progress-bar {
+        background: #e9edf3;
+    }
+
+    html[data-bs-theme="light"] div.ui.card.fs-card[m-id="{{d.mId}}"] .fs-progress-value {
+        background: var(--app-light-color);
+    }
+</style>
+<div m-id="{{d.mId}}" class="ui card fs-card">
+    <div class="content">
+        <div class="fs-header">
+            <div class="fs-header-left">
+                <div class="fs-icon">
+                    <i class="hdd icon"></i>
+                </div>
+                <div class="fs-title-group">
+                    <div class="fs-title" title="{{d.title}}">{{d.title}}</div>
+                    <div class="fs-subtitle">ID: {{d.id}}</div>
+                </div>
+            </div>
+            <div class="ui label fs-type">
+                <i class="microchip icon"></i>
+                {{d.type}}
+            </div>
+        </div>
+    </div>
+    <div class="content fs-body">
+        <div class="fs-stats">
+            <div class="fs-stat">
+                <div class="fs-stat-label">{{d.msg.capacity}}</div>
+                <div class="fs-stat-value fs-capacity">{{d.capacityBytes}}</div>
+            </div>
+            <div class="fs-stat">
+                <div class="fs-stat-label">{{d.msg.used}}</div>
+                <div class="fs-stat-value fs-capacity-used">{{d.usedBytes}}</div>
+            </div>
+            <div class="fs-stat">
+                <div class="fs-stat-label">{{d.msg.free}}</div>
+                <div class="fs-stat-value fs-capacity-free">{{d.freeBytes}}</div>
+            </div>
+        </div>
+
+        <div class="fs-progress">
+            <div class="fs-progress-label">
+                <span>{{d.msg.usageRatio}}</span>
+                <span class="fs-usage-ratio">{{d.usageRatio}}</span>
+            </div>
+            <div class="fs-progress-bar">
+                <div class="fs-progress-value fs-usage-ratio-progress"></div>
+            </div>
+        </div>
+
+        <div class="ui relaxed list fs-meta">
+            <div class="item fs-block-size">
+                <div class="fs-meta-row">
+                    <span class="fs-meta-key">{{d.msg.blockSize}}</span>
+                    <span class="fs-meta-value">{{d.blockSize}}</span>
+                </div>
+            </div>
+            <div class="item fs-page-size">
+                <div class="fs-meta-row">
+                    <span class="fs-meta-key">{{d.msg.pageSize}}</span>
+                    <span class="fs-meta-value">{{d.pageSize}}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="fs-actions">
+            <button type="button" class="fs-remove layui-btn layui-btn-sm self-adaption-btn" data-id="{{d.id}}">
+                <i class="trash alternate outline icon"></i>{{d.msg.remove}}
+            </button>
+            <button type="button" class="fs-format layui-btn layui-btn-sm self-adaption-btn" data-id="{{d.id}}">
+                <i class="eraser icon"></i>{{d.msg.format}}
+            </button>
+            <button type="button" class="fs-manage layui-btn layui-btn-sm self-adaption-btn" data-id="{{d.id}}">
+                <i class="folder open outline icon"></i>{{d.msg.manage}}
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>BLE 串口自检 · LetuRobot</title>
+<style>
+  body{margin:0;padding:24px 28px;font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif;background:#f5f7fa;color:#111827}
+  h1{font-size:19px;margin:0 0 6px}
+  .sub{color:#6b7280;font-size:13px;margin:0 0 18px}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin-bottom:14px;max-width:860px}
+  button{border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:8px 14px;font-size:13.5px;cursor:pointer;margin:0 8px 8px 0}
+  button:hover{border-color:#2f7cf6;background:#f4f8ff}
+  button.pri{background:#2f7cf6;border-color:#2f7cf6;color:#fff;font-weight:600}
+  button.pri:hover{background:#1f6ae0}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  #log{background:#0f172a;color:#d1e7ff;border-radius:10px;padding:12px 14px;height:300px;overflow:auto;
+       font:12.5px/1.55 Consolas,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+  #log .rx{color:#8ee6a1}
+  #log .tx{color:#ffd479}
+  #log .sys{color:#9aa8bd}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .k{font-size:12.5px;color:#6b7280;margin-right:4px}
+  #status{font-weight:600}
+</style>
+</head>
+<body>
+<h1>BLE 串口自检</h1>
+<p class="sub">不做上传，只验证「浏览器 → 小车」和「小车 → 浏览器」两个方向各自的字节流是否通。板子需处于蓝牙下载模式（按住 GPIO46 再上电，跑 ble_repl.run()）。</p>
+
+<div class="card">
+  <div class="row">
+    <button class="pri" id="btnConnect">连接蓝牙小车</button>
+    <button id="btnDisc" disabled>断开</button>
+    <span class="k">状态：</span><span id="status">未连接</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row" style="margin-bottom:10px">
+    <button id="btnB" disabled>发送 Ctrl-B (0x02)　应回欢迎语 + &gt;&gt;&gt;</button>
+    <button id="btnBw" disabled>发送 Ctrl-B（带响应写）</button>
+    <button id="btnC" disabled>发送 Ctrl-C (0x03)　应回 &gt;&gt;&gt;</button>
+    <button id="btnA" disabled>发送 Ctrl-A (0x01)　应回 raw REPL</button>
+    <button id="btnRaw" disabled>raw 模式下发 Ctrl-D 执行</button>
+  </div>
+  <div class="row">
+    <span class="k">自定义：</span>
+    <input id="txt" value="import sys; sys.implementation.name" style="flex:1;min-width:260px;padding:7px 10px;border:1px solid #d1d5db;border-radius:8px;font:13px Consolas,monospace">
+    <button id="btnSend" disabled>按普通 REPL 发送（回车提交）</button>
+  </div>
+</div>
+
+<div class="card" style="padding:0;border:0;background:transparent">
+  <div id="log"></div>
+</div>
+
+<script>
+var SVC = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+var RX  = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+var TX  = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+
+var dev = null, rx = null, tx = null;
+var logEl = document.getElementById('log');
+var stEl = document.getElementById('status');
+
+function stamp() {
+  var d = new Date();
+  function p(n){ return (n<10?'0':'')+n; }
+  return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+'.'+String(d.getMilliseconds()).padStart(3,'0');
+}
+function add(kind, txt) {
+  var line = document.createElement('div');
+  line.className = kind;
+  line.textContent = '[' + stamp() + '] ' + txt;
+  logEl.appendChild(line);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+function hex(u8) {
+  return Array.prototype.map.call(u8, function(b){ return (b<16?'0':'')+b.toString(16); }).join(' ');
+}
+function escapeTxt(u8) {
+  return Array.prototype.map.call(u8, function(b){
+    if (b === 13) return '\\r';
+    if (b === 10) return '\\n';
+    if (b === 1)  return '\\x01';
+    if (b === 2)  return '\\x02';
+    if (b === 3)  return '\\x03';
+    if (b === 4)  return '\\x04';
+    if (b < 32 || b > 126) return '\\x' + (b<16?'0':'') + b.toString(16);
+    return String.fromCharCode(b);
+  }).join('');
+}
+
+function enable(on) {
+  ['btnB','btnBw','btnC','btnA','btnRaw','btnSend'].forEach(function(id){
+    document.getElementById(id).disabled = !on;
+  });
+  document.getElementById('btnDisc').disabled = !on;
+  document.getElementById('btnConnect').disabled = on;
+}
+
+document.getElementById('btnConnect').onclick = function () {
+  if (!navigator.bluetooth) { add('sys', '这个浏览器没有蓝牙接口，请用 Chrome / Edge'); return; }
+  add('sys', '打开浏览器蓝牙选择框…');
+  navigator.bluetooth.requestDevice({
+    filters: [{ namePrefix: 'LETU' }, { namePrefix: 'Letu' }, { namePrefix: 'letu' }],
+    optionalServices: [SVC]
+  }).then(function (d) {
+    dev = d;
+    add('sys', '已选中：' + (d.name || '(无名)'));
+    return d.gatt.connect();
+  }).then(function (g) {
+    add('sys', 'GATT 已连接');
+    return g.getPrimaryService(SVC);
+  }).then(function (svc) {
+    return Promise.all([svc.getCharacteristic(RX), svc.getCharacteristic(TX)]);
+  }).then(function (chars) {
+    rx = chars[0]; tx = chars[1];
+    tx.addEventListener('characteristicvaluechanged', function (e) {
+      var dv = e.target.value;
+      if (!dv) { add('sys','通知里没有 value（异常）'); return; }
+      var u8 = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
+      add('rx', '收 ' + u8.length + 'B  ' + escapeTxt(u8));
+      add('rx', '   hex: ' + hex(u8));
+    });
+    return tx.startNotifications();
+  }).then(function () {
+    add('sys', '已订阅通知（' + TX.slice(0,8) + '…），现在可以发 Ctrl-B / Ctrl-C');
+    stEl.textContent = '已连接 ' + (dev.name || '');
+    stEl.style.color = '#16a34a';
+    enable(true);
+  }).catch(function (e) {
+    add('sys', '连接失败：' + (e && e.name) + ' ' + (e && e.message));
+    stEl.textContent = '未连接';
+    stEl.style.color = '#dc2626';
+  });
+};
+
+document.getElementById('btnDisc').onclick = function () {
+  try { dev && dev.gatt.disconnect(); } catch (e) {}
+  enable(false);
+  stEl.textContent = '已断开';
+  stEl.style.color = '#6b7280';
+  add('sys', '手动断开');
+};
+
+function send(u8, label, useResponse) {
+  if (!rx) { add('sys', '还没连上'); return; }
+  add('tx', '发 ' + label + '  ' + hex(u8) + (useResponse ? '  [带响应]' : '  [无响应]'));
+  var p;
+  if (useResponse) {
+    p = rx.writeValue(u8);
+  } else {
+    p = rx.writeValueWithoutResponse(u8).catch(function (e) {
+      add('sys', '无响应写失败，改带响应重试：' + (e && e.name));
+      return rx.writeValue(u8);
+    });
+  }
+  p.then(function () {
+    add('sys', '写入完成');
+  }).catch(function (e) {
+    add('sys', '写入彻底失败：' + (e && e.name) + ' ' + (e && e.message));
+  });
+}
+document.getElementById('btnB').onclick = function () { send(new Uint8Array([2]), 'Ctrl-B(0x02)'); };
+document.getElementById('btnBw').onclick = function () { send(new Uint8Array([2]), 'Ctrl-B(0x02)', true); };
+document.getElementById('btnC').onclick = function () { send(new Uint8Array([3]), 'Ctrl-C(0x03)'); };
+document.getElementById('btnA').onclick = function () { send(new Uint8Array([1]), 'Ctrl-A(0x01)'); };
+document.getElementById('btnRaw').onclick = function () {
+  var cmd = document.getElementById('txt').value;
+  send(new Uint8Array([1]), 'Ctrl-A 进 raw');
+  setTimeout(function () {
+    var enc = new TextEncoder().encode(cmd);
+    send(enc, '命令正文 ' + enc.length + 'B');
+    setTimeout(function () { send(new Uint8Array([4]), 'Ctrl-D 执行'); }, 250);
+  }, 250);
+};
+document.getElementById('btnSend').onclick = function () {
+  var cmd = document.getElementById('txt').value + '\r\n';
+  send(new TextEncoder().encode(cmd), '普通 REPL 命令');
+};
+
+if (dev) {
+  dev.addEventListener('gattserverdisconnected', function () {
+    add('sys', '蓝牙已断开（板子复位或走远）');
+    enable(false);
+    stEl.textContent = '已断开';
+    stEl.style.color = '#6b7280';
+  });
+}
+add('sys', '就绪。先点「连接蓝牙小车」。');
+</script>
+</body>
+</html>

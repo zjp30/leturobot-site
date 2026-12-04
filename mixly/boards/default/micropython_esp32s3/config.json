@@ -1,0 +1,168 @@
+{
+    "board": {
+        "LetuRobot_esp32s3": {
+            "key": "micropython:esp32s3:letu",
+            "config": [
+                {
+                    "key": "BurnSpeed",
+                    "label": "Burn Speed",
+                    "messageId": "MICROPYTHON_CONFIG_MESSAGE_BURN_SPEED",
+                    "options": [
+                        {
+                            "key": "921600",
+                            "label": "921600"
+                        },
+                        {
+                            "key": "460800",
+                            "label": "460800"
+                        },
+                        {
+                            "key": "230400",
+                            "label": "230400"
+                        },
+                        {
+                            "key": "115200",
+                            "label": "115200"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "language": "MicroPython",
+    "burn": {
+        "type": "command",
+        "portSelect": "all",
+        "micropython:esp32s3:letu": {
+            "command": "\"{esptool}\" --chip esp32s3 --port {com} --baud {baudrate} --after=no_reset write_flash -e 0x0 \"{indexPath}/build/Letu_S3_lib_20261203.bin\" 0X3A0000 \"{indexPath}/../micropython/build/HZK12.bin\""
+        }
+    },
+    "upload": {
+        "type": "command",
+        "portSelect": "all",
+        "libPath": [
+            "{indexPath}/build/lib",
+            "{indexPath}/../micropython/build/lib"
+        ],
+        "command": "py \"{indexPath}/letu_up.py\" {com} \"{indexPath}/build/upload\"",
+        "filePath": "{indexPath}/build/upload/main.py",
+        "copyLib": false,
+        "reset": []
+    },
+    "nav": {
+        "burn": true,
+        "upload": true,
+        "save": {
+            "py": true
+        },
+        "setting": {
+            "thirdPartyLibrary": true
+        }
+    },
+    "serial": {
+        "ctrlCBtn": true,
+        "ctrlDBtn": true,
+        "baudRates": 115200,
+        "yMax": 100,
+        "yMin": 0,
+        "pointNum": 100,
+        "rts": true,
+        "dtr": true
+    },
+    "plugins": {
+        "mixly": {
+            "urls": [
+                "https://download.mixlylibs.cloud/mixly4-packages-online/cloud-libs/boards/micropython_esp32s3/index.json"
+            ]
+        }
+    },
+    "pythonToBlockly": true,
+    "web": {
+        "devices": {
+            "serial": {
+                "filters": [
+                    {
+                        "usbVendorId": 12346,
+                        "usbProductId": 4097
+                    },
+                    {
+                        "usbVendorId": 12346,
+                        "usbProductId": 33020
+                    },
+                    {
+                        "usbVendorId": 12346
+                    },
+                    {
+                        "usbVendorId": 6790,
+                        "usbProductId": 65037
+                    },
+                    {
+                        "usbVendorId": 6790
+                    }
+                ]
+            },
+            "hid": {
+                "filters": [
+                    {
+                        "vendorId": 12346,
+                        "productId": 33020,
+                        "usagePage": 65280,
+                        "usage": 1
+                    },
+                    {
+                        "vendorId": 6790,
+                        "usagePage": 65280,
+                        "usage": 1
+                    }
+                ]
+            },
+            "usb": true
+        },
+        "burn": {
+            "erase": false,
+            "special": [
+                {
+                    "name": "LetuRobot 固件 1203（含 letu 模块）",
+                    "binFile": [
+                        {
+                            "offset": "0x0000",
+                            "path": "./build/Letu_S3_lib_20261203.bin"
+                        },
+                        {
+                            "offset": "0x3A0000",
+                            "path": "../micropython/build/HZK12.bin"
+                        }
+                    ]
+                },
+                {
+                    "name": "米思齐通用 Python ESP32-S3 固件",
+                    "binFile": [
+                        {
+                            "offset": "0x0000",
+                            "path": "./build/Generic_S3_lib.bin"
+                        },
+                        {
+                            "offset": "0x3A0000",
+                            "path": "../micropython/build/HZK12.bin"
+                        }
+                    ]
+                }
+            ],
+            "micropython:esp32s3:letu": {
+                "binFile": [
+                    {
+                        "offset": "0x0000",
+                        "path": "./build/Letu_S3_lib_20261203.bin"
+                    },
+                    {
+                        "offset": "0x3A0000",
+                        "path": "../micropython/build/HZK12.bin"
+                    }
+                ]
+            }
+        },
+        "upload": {
+            "reset": []
+        }
+    }
+}

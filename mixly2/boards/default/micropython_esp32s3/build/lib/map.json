@@ -1,0 +1,249 @@
+{
+    "camera": {
+        "__require__": [
+            "time",
+            "gc",
+            "urequests",
+            "base64",
+            "machine",
+            "jpeg",
+            "_camera",
+            "usb_uvc",
+            "mixgo_sant"
+        ],
+        "__file__": true,
+        "__size__": 5912,
+        "__name__": "camera.py"
+    },
+    "ci1302x": {
+        "__require__": [
+            "ci130x"
+        ],
+        "__file__": true,
+        "__size__": 907,
+        "__name__": "ci1302x.py"
+    },
+    "es8374": {
+        "__require__": [
+            "time",
+            "micropython"
+        ],
+        "__file__": true,
+        "__size__": 7871,
+        "__name__": "es8374.py"
+    },
+    "esp_dl": {
+        "__require__": [
+            "espdl",
+            "mixgo_sant"
+        ],
+        "__file__": true,
+        "__size__": 2698,
+        "__name__": "esp_dl.py"
+    },
+    "mixgo_nova": {
+        "__require__": [
+            "ws2812",
+            "machine",
+            "time",
+            "gc",
+            "st7735",
+            "math",
+            "button",
+            "_boot",
+            "mxc6655xa",
+            "ltr553als",
+            "ltr553als",
+            "rc522",
+            "mmc5603",
+            "hp203x",
+            "ahtx0",
+            "shtc3",
+            "machine"
+        ],
+        "__file__": true,
+        "__size__": 9023,
+        "__name__": "mixgo_nova.py"
+    },
+    "mixgo_nova_voice": {
+        "__require__": [
+            "es8374",
+            "ustruct",
+            "music_spk",
+            "machine",
+            "esp_i2s",
+            "esp_tts",
+            "mixgo_nova",
+            "urequests"
+        ],
+        "__file__": true,
+        "__size__": 2711,
+        "__name__": "mixgo_nova_voice.py"
+    },
+    "mixgo_sant": {
+        "__require__": [
+            "gc",
+            "time",
+            "math",
+            "machine",
+            "music",
+            "ws2812x",
+            "button",
+            "st7789_cf",
+            "sant_bot",
+            "sc7a20",
+            "ltr553als",
+            "shtc3",
+            "mmc5603",
+            "sant_audio",
+            "ci130x",
+            "ci1302c"
+        ],
+        "__file__": true,
+        "__size__": 6496,
+        "__name__": "mixgo_sant.py"
+    },
+    "mixgo_soar": {
+        "__require__": [
+            "ws2812",
+            "machine",
+            "time",
+            "gc",
+            "math",
+            "st7789_bf",
+            "button",
+            "soar_bot",
+            "spl06_001",
+            "qmi8658",
+            "ltr553als",
+            "mmc5603"
+        ],
+        "__file__": true,
+        "__size__": 5562,
+        "__name__": "mixgo_soar.py"
+    },
+    "mixgo_soar_voice": {
+        "__require__": [
+            "es8374",
+            "ustruct",
+            "music_spk",
+            "machine",
+            "esp_i2s",
+            "esp_tts",
+            "mixgo_soar",
+            "urequests"
+        ],
+        "__file__": true,
+        "__size__": 2711,
+        "__name__": "mixgo_soar_voice.py"
+    },
+    "music_spk": {
+        "__require__": [
+            "time",
+            "math",
+            "struct"
+        ],
+        "__file__": true,
+        "__size__": 7811,
+        "__name__": "music_spk.py"
+    },
+    "nova_g1": {
+        "__require__": [
+            "micropython",
+            "mixgo_nova"
+        ],
+        "__file__": true,
+        "__size__": 3748,
+        "__name__": "nova_g1.py"
+    },
+    "sant_audio": {
+        "__require__": [
+            "time",
+            "audio"
+        ],
+        "__file__": true,
+        "__size__": 2418,
+        "__name__": "sant_audio.py"
+    },
+    "sant_bot": {
+        "__require__": [
+            "time",
+            "micropython"
+        ],
+        "__file__": true,
+        "__size__": 4927,
+        "__name__": "sant_bot.py"
+    },
+    "sant_g2": {
+        "__require__": [
+            "gc",
+            "machine",
+            "rc522",
+            "cbr817"
+        ],
+        "__file__": true,
+        "__size__": 699,
+        "__name__": "sant_g2.py"
+    },
+    "sant_gx": {
+        "__require__": [
+            "gc",
+            "machine",
+            "rc522",
+            "cbr817"
+        ],
+        "__file__": true,
+        "__size__": 701,
+        "__name__": "sant_gx.py"
+    },
+    "sant_tts": {
+        "__require__": [
+            "gc",
+            "esp_tts",
+            "machine",
+            "pwm_audio",
+            "mixgo_sant"
+        ],
+        "__file__": true,
+        "__size__": 716,
+        "__name__": "sant_tts.py"
+    },
+    "soar_bot": {
+        "__require__": [
+            "time",
+            "micropython"
+        ],
+        "__file__": true,
+        "__size__": 3942,
+        "__name__": "soar_bot.py"
+    },
+    "st7789_bf": {
+        "__require__": [
+            "time",
+            "uframebuf",
+            "machine"
+        ],
+        "__file__": true,
+        "__size__": 3608,
+        "__name__": "st7789_bf.py"
+    },
+    "st7789_cf": {
+        "__require__": [
+            "time",
+            "uframebuf",
+            "machine",
+            "camera"
+        ],
+        "__file__": true,
+        "__size__": 3500,
+        "__name__": "st7789_cf.py"
+    },
+    "ws2812x": {
+        "__require__": [
+            "time"
+        ],
+        "__file__": true,
+        "__size__": 1890,
+        "__name__": "ws2812x.py"
+    }
+}

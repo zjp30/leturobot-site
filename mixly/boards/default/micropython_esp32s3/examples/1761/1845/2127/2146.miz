@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "board": "sant_design",
+  "timestamp": "2026-08-14T04:45:21.561Z",
+  "code": "import machine\nimport cbr817\nfrom mixgo_sant import onboard_led\n\ni2c_extend = machine.SoftI2C(scl = machine.Pin(1), sda=machine.Pin(2), freq=100000)\nxsensor = cbr817.CBR817(i2c_extend)\nxsensor.threshold(5000)\nxsensor.delay_ms(2000)\nwhile True:\n    if xsensor.result():\n        onboard_led.setonoff(1,1)\n        onboard_led.setonoff(2,1)\n    else:\n        onboard_led.setonoff(1,0)\n        onboard_led.setonoff(2,0)",
+  "design": {
+    "devices": [
+      {
+        "id": "sant-main",
+        "type": "sant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "microwave_radar_typec-1",
+        "type": "microwave_radar_typec",
+        "x": 141,
+        "y": -101
+      }
+    ],
+    "wires": [
+      {
+        "from": {
+          "deviceId": "microwave_radar_typec-1",
+          "pin": "TypeC"
+        },
+        "to": {
+          "deviceId": "sant-main",
+          "pin": "U2"
+        },
+        "path": [
+          {
+            "x1": 141,
+            "y1": -80,
+            "x2": -30,
+            "y2": -80
+          },
+          {
+            "x1": -30,
+            "y1": -80,
+            "x2": -30,
+            "y2": 368
+          },
+          {
+            "x1": -30,
+            "y1": 368,
+            "x2": 208,
+            "y2": 368
+          },
+          {
+            "x1": 208,
+            "y1": 368,
+            "x2": 208,
+            "y2": 324
+          }
+        ]
+      }
+    ]
+  },
+  "mix": "<xml version=\"Mixly 3.0 rc0\" board=\"Python ESP32-S3@元控自强（SANT）\" shown=\"block\"><comment id=\"iy}8.+GVZ^*}Fk=UzQMN\" x=\"-1398\" y=\"-1320\" w=\"213\" h=\"171\">微波雷达块\r\n连接到U1，IO1、IO2管脚，延时时间表示人走后依然保持返回为真多长时间</comment><block type=\"communicate_i2c_init\" id=\"dm6~nDd;Ae]1o(gdiG=K\" x=\"-1055\" y=\"-1238\"><value name=\"SUB\"><shadow type=\"variables_get\" id=\"T?sWgI2pVd3Lee#sGH~S\"><field name=\"VAR\">i2c_extend</field></shadow></value><value name=\"TX\"><shadow type=\"pins_digital_pin\" id=\"80xlF0qSwFzT:{QY7HOE\"><field name=\"PIN\">1</field></shadow></value><value name=\"RX\"><shadow type=\"pins_digital_pin\" id=\"n[JUcgB0r-=S}VW9)lg/\"><field name=\"PIN\">2</field></shadow></value><value name=\"freq\"><shadow type=\"math_number\" id=\"0B_3{1my!USb^u|BPsK?\"><field name=\"NUM\">100000</field></shadow></value><next><block type=\"sensor_use_i2c_init\" id=\"ps?XKcks#BEaa_0L4d^/\"><field name=\"key\">CBR817</field><value name=\"I2CSUB\"><shadow type=\"variables_get\" id=\"h[6ZreQ!#:!Mz`n2Whse\"><field name=\"VAR\">i2c_extend</field></shadow></value><value name=\"SUB\"><shadow type=\"variables_get\" id=\"kR=0oBGMj.TnGVzVat1P\"><field name=\"VAR\">xsensor</field></shadow></value><next><block type=\"radar_set_DETECTION_THRESHOLD\" id=\"6ljrRMS=QUs2`~]!IRsh\"><value name=\"SUB\"><shadow type=\"variables_get\" id=\"i9Y{CU8-P~Uh,/2k5g_A\"><field name=\"VAR\">xsensor</field></shadow></value><value name=\"VAR\"><shadow type=\"math_number\" id=\"aS6/0]Dlcn#S]Cf}2#5r\"><field name=\"NUM\">5000</field></shadow></value><value name=\"VAR2\"><shadow type=\"math_number\" id=\",aRD)~o$xovxNE6$Tjcs\"><field name=\"NUM\">2000</field></shadow></value><next><block type=\"controls_whileUntil\" id=\"hSs[qFCx1Bi.HDaXe1!@\"><field name=\"MODE\">WHILE</field><value name=\"BOOL\"><shadow type=\"logic_boolean\" id=\"CAbd72[J]-SE.@EvPtv9\"><field name=\"BOOL\">TRUE</field></shadow></value><statement name=\"DO\"><block type=\"controls_if\" id=\"ovC,cPPtcz}i#KN1{:w`\"><mutation else=\"1\"></mutation><value name=\"IF0\"><block type=\"interaction_whether_to_interaction\" id=\"OACeSJ::[UT;W8Q7/8Q2\"><value name=\"SUB\"><shadow type=\"variables_get\" id=\"M,]vG#maofsCOnQY*bAB\"><field name=\"VAR\">xsensor</field></shadow></value></block></value><statement name=\"DO0\"><block type=\"actuator_led_bright\" id=\"3]nrzl]v-!h?h^+lrek,\"><value name=\"led\"><shadow type=\"number\" id=\"Ruhcl}P})B{B`K9[ILIu\"><field name=\"op\">1</field></shadow></value><value name=\"bright\"><shadow type=\"ledswitch\" id=\"1{ta{LTmPZ8||zz64wj6\"><field name=\"flag\">1</field></shadow></value><next><block type=\"actuator_led_bright\" id=\".YW`TQutMo/rG6[8!A7*\"><value name=\"led\"><shadow type=\"number\" id=\"j-rT?4$ohkVfNnHecW-j\"><field name=\"op\">2</field></shadow></value><value name=\"bright\"><shadow type=\"ledswitch\" id=\"qaNZJj0(vg*yAqQ!bRgE\"><field name=\"flag\">1</field></shadow></value></block></next></block></statement><statement name=\"ELSE\"><block type=\"actuator_led_bright\" id=\"uh[7Qfd~AZdj_s*kL0Xy\"><value name=\"led\"><shadow type=\"number\" id=\"mk(J^z[|hT@6p9h57TqQ\"><field name=\"op\">1</field></shadow></value><value name=\"bright\"><shadow type=\"ledswitch\" id=\"9{29uP9JxkI^(P0j``.n\"><field name=\"flag\">0</field></shadow></value><next><block type=\"actuator_led_bright\" id=\"D@{,e4S5?3H!JzW6si2J\"><value name=\"led\"><shadow type=\"number\" id=\"`.DSPb3TA`~(;oQp9Vzu\"><field name=\"op\">2</field></shadow></value><value name=\"bright\"><shadow type=\"ledswitch\" id=\"2syFtXfviG#66{=?~zYt\"><field name=\"flag\">0</field></shadow></value></block></next></block></statement></block></statement></block></next></block></next></block></next></block></xml>"
+}

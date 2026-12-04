@@ -1,0 +1,65 @@
+#LetuRobot_cat1.blocklyTreeRow > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/Basc.png') no-repeat;
+    background-size: 100% auto;
+}
+#LetuRobot_cat1.blocklyTreeRow.blocklyTreeSelected > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/Basc2.png') no-repeat;
+    background-size: 100% auto;
+}
+
+#LetuRobot_cat2.blocklyTreeRow > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/encode.png') no-repeat;
+    background-size: 100% auto;
+   
+}
+
+
+#LetuRobot_cat3.blocklyTreeRow > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/xunxian1.png') no-repeat;
+    background-size: 100% auto;
+    
+}
+
+
+
+#LetuRobot_cat4.blocklyTreeRow > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/MPU6050.png') no-repeat;
+    background-size: 100% auto;
+   
+}
+#LetuRobot_cat4.blocklyTreeRow.blocklyTreeSelected > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/MPU6050.png') no-repeat;
+    background-size: 100% auto;
+    
+    
+}
+#LetuRobot_cat5.blocklyTreeRow > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/mec.png') no-repeat;
+    background-size: 100% auto;
+  
+}
+#LetuRobot_cat5.blocklyTreeRow.blocklyTreeSelected > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/mec.png') no-repeat;
+    background-size: 100% auto; 
+    
+}
+#LetuRobot_cat6.blocklyTreeRow > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/sensor2.png') no-repeat;
+    background-size: 100% auto;
+  
+}
+#LetuRobot_cat7.blocklyTreeRow > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/PS2_game.png') no-repeat;
+    background-size: 100% auto;
+  
+}
+#LetuRobot_cat8.blocklyTreeRow > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/bujin.png') no-repeat;
+    background-size: 100% auto;
+  
+}
+#LetuRobot_cat9.blocklyTreeRow > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/ACT.png') no-repeat;
+    background-size: 100% auto;
+  
+}

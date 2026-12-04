@@ -1,0 +1,144 @@
+<style>
+    div[m-id="{{d.mId}}"] {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    div[m-id="{{d.mId}}"] > .msp-detail-head {
+        flex: 0 0 100px;
+        width: 100%;
+    }
+
+    div[m-id="{{d.mId}}"] > .msp-detail-content {
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    div[m-id="{{d.mId}}"] .msp-detail-head {
+        min-width: 0;
+        padding: 20px 26px 16px;
+        background: rgb(from var(--theme-highlight-color) r g b / 0.10);
+    }
+
+    div[m-id="{{d.mId}}"] .msp-hero {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr) auto;
+        gap: 18px;
+        align-items: start;
+    }
+
+    div[m-id="{{d.mId}}"] .msp-hero-icon {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        color: #ffffff;
+        font-size: 34px;
+        font-weight: 900;
+        background: url('../common/css/svg/plugins/plugin-default.svg') no-repeat;
+        background-size: 100% auto;
+    }
+
+    div[m-id="{{d.mId}}"] .msp-hero-main {
+        min-width: 0;
+    }
+
+    div[m-id="{{d.mId}}"] .msp-hero-title {
+        margin: -2px 0 4px;
+        color: var(--msp-bright);
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.25;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    div[m-id="{{d.mId}}"] .msp-hero-subtitle {
+        min-width: 0;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 2px;
+        color: var(--msp-muted);
+        line-height: 1.4;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 600;
+    }
+
+    div[m-id="{{d.mId}}"] .msp-hero-subtitle > * {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    div[m-id="{{d.mId}}"] .msp-publisher {
+        color: var(--msp-accent);
+    }
+
+    div[m-id="{{d.mId}}"] .msp-hero-desc {
+        max-width: 940px;
+        margin: 5px 0 5px;
+        color: var(--msp-text);
+        line-height: 1.55;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    div[m-id="{{d.mId}}"] .msp-hero-actions {
+        min-width: 210px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    div[m-id="{{d.mId}}"] .msp-hero-actions button {
+        display: block;
+    }
+</style>
+<div m-id="{{d.mId}}" class="page-item">
+    <div class="msp-detail-head">
+        <div class="msp-hero">
+            <div class="msp-hero-icon"></div>
+            <div class="msp-hero-main">
+                <h1 class="msp-hero-title">{{d.name}}</h1>
+                <div class="msp-hero-subtitle">
+                    <span class="msp-publisher">{{d.author}}</span>
+                    <span>·</span>
+                    <span class="msp-hero-version">{{d.version}}</span>
+                    <span>·</span>
+                    <span class="msp-hero-category">{{d.category}}</span>
+                    <span>·</span>
+                    <span class="msp-badge {{d.badgeStatus}}">{{d.badgeName}}</span>
+                </div>
+                <div class="msp-hero-desc">{{d.description}}</div>
+            </div>
+            <div class="msp-hero-actions">
+                <button type="button" class="mixly-btn mixly-btn-primary mixly-btn-md" data-version="{{ d.latestVersion }}" data-action="install">
+                    <i class="cloud download alternate icon"></i>
+                    <span>安装</span>
+                </button>
+                <button type="button" class="mixly-btn mixly-btn-primary mixly-btn-md" data-version="{{ d.latestVersion }}" data-action="update">
+                    <i class="sync icon"></i>
+                    <span>更新</span>
+                </button>
+                <button type="button" class="mixly-btn mixly-btn-secondary mixly-btn-md" data-action="uninstall">
+                    <i class="trash alternate icon"></i>
+                    <span>卸载</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="msp-detail-content"></div>
+</div>

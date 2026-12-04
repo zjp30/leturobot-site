@@ -1,0 +1,117 @@
+{
+  "version": "1.0",
+  "board": "sant_design",
+  "timestamp": "2026-09-13T15:46:44.586Z",
+  "code": "import machine\nimport ms32006\nfrom mixpy import math_map\nimport math\n\n\nadc9 = machine.ADC(machine.Pin(9))\nadc9.atten(machine.ADC.ATTN_11DB)\ni2c_extend = machine.SoftI2C(scl = machine.Pin(13), sda=machine.Pin(14), freq=400000)\nMotor=ms32006.MS32006(i2c_extend, addr=ms32006.ADDRESS_B)\nwhile True:\n    角度 = int((math_map(adc9.read_u16(), 100, 65535, 0, 180)))\n    print(角度)\n    if 角度 > 90:\n        Motor.move(ms32006.MOT_B, ms32006.MOT_CW, math.ceil((角度 - 90) * 11), 1)\n    elif 角度 < 90:\n        Motor.move(ms32006.MOT_B, ms32006.MOT_CCW, math.ceil((90 - 角度) * 11), 1)",
+  "design": {
+    "devices": [
+      {
+        "id": "sant-main",
+        "type": "sant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "stepper_motor_typec-1",
+        "type": "stepper_motor_typec",
+        "x": 130,
+        "y": -128
+      },
+      {
+        "id": "potentiometer_typec-1",
+        "type": "potentiometer_typec",
+        "x": 170,
+        "y": -40
+      }
+    ],
+    "wires": [
+      {
+        "from": {
+          "deviceId": "stepper_motor_typec-1",
+          "pin": "TypeC"
+        },
+        "to": {
+          "deviceId": "sant-main",
+          "pin": "U4"
+        },
+        "path": [
+          {
+            "x1": 130,
+            "y1": -106,
+            "x2": -30,
+            "y2": -106
+          },
+          {
+            "x1": -30,
+            "y1": -106,
+            "x2": -30,
+            "y2": 368
+          },
+          {
+            "x1": -30,
+            "y1": 368,
+            "x2": 208,
+            "y2": 368
+          },
+          {
+            "x1": 208,
+            "y1": 368,
+            "x2": 208,
+            "y2": 324
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "potentiometer_typec-1",
+          "pin": "TypeC"
+        },
+        "to": {
+          "deviceId": "sant-main",
+          "pin": "U3"
+        },
+        "path": [
+          {
+            "x1": 141,
+            "y1": -48,
+            "x2": -30,
+            "y2": -48
+          },
+          {
+            "x1": -30,
+            "y1": -48,
+            "x2": -30,
+            "y2": 368
+          },
+          {
+            "x1": -30,
+            "y1": 368,
+            "x2": 208,
+            "y2": 368
+          },
+          {
+            "x1": 208,
+            "y1": 368,
+            "x2": 208,
+            "y2": 324
+          }
+        ]
+      }
+    ],
+    "ultrasonicTypecPins": {
+      "stepper_motor_typec-1": {
+        "trig": 13,
+        "echo": 14,
+        "scl": 13,
+        "sda": 14
+      },
+      "potentiometer_typec-1": {
+        "trig": 9,
+        "echo": 10,
+        "scl": 9,
+        "sda": 10
+      }
+    }
+  },
+  "mix": "<xml version=\"Mixly 3.0 rc0\" board=\"Python ESP32-S3@元控自强（SANT）\" shown=\"block\"><block type=\"inout_analog_read_init\" id=\"LrsIX^X]]AcT3Y}#A*1H\" x=\"-2081\" y=\"-1109\"><field name=\"PIN_OBJ\">adc#</field><value name=\"PIN\"><shadow type=\"pins_analog_pin\" id=\"GVo^upwKrAIN;K}ocZ1y\"><field name=\"PIN\">9</field></shadow></value><next><block type=\"inout_analog_atten\" id=\"6Snh~0tt_p2Lo92w1Coh\"><field name=\"atten\">machine.ADC.ATTN_11DB</field><value name=\"PIN\"><shadow type=\"pins_analog\" id=\"wVT9sCz5Cr]36mCWk}-e\"><field name=\"PIN\">adc9</field></shadow></value><next><block type=\"communicate_i2c_init\" id=\"mWjaD94qV^KW=G255(#F\"><value name=\"SUB\"><shadow type=\"variables_get\" id=\"8uYc4c4V|+*se9_VrPzW\"><field name=\"VAR\">i2c_extend</field></shadow></value><value name=\"TX\"><shadow type=\"pins_digital_pin\" id=\"//1tjH-q8#u^Y~SPr[;b\"><field name=\"PIN\">13</field></shadow></value><value name=\"RX\"><shadow type=\"pins_digital_pin\" id=\"am=NTPcM;2;ttD`AK[ey\"><field name=\"PIN\">14</field></shadow></value><value name=\"freq\"><shadow type=\"math_number\" id=\"sGkIiZa0v^ezSkVT4G23\"><field name=\"NUM\">400000</field></shadow></value><next><block type=\"actuator_ms32006_init\" id=\"s_O:~gh1@HD[[jPQ]k*K\"><field name=\"mode\">ms32006.ADDRESS_B</field><value name=\"SUB\"><shadow type=\"variables_get\" id=\"zQNM,43)s@{_iN+78lTn\"><field name=\"VAR\">Motor</field></shadow></value><value name=\"SUB1\"><shadow type=\"variables_get\" id=\"C_a.xiR.i5TE.3A{{nfj\"><field name=\"VAR\">i2c_extend</field></shadow></value><next><block type=\"controls_whileUntil\" id=\"@`5Q;]K1RdO*@YN=EzS.\"><field name=\"MODE\">WHILE</field><value name=\"BOOL\"><shadow type=\"logic_boolean\" id=\"0BLOATsMVl1W*OC39Wnj\"><field name=\"BOOL\">TRUE</field></shadow></value><statement name=\"DO\"><block type=\"variables_set\" id=\"+^XH-pCkR)adK]C/Ed5p\"><field name=\"VAR\">角度</field><value name=\"VALUE\"><block type=\"text_to_number\" id=\"CNkdE?9(So}HTJWSVZ.4\"><field name=\"TOWHAT\">int</field><value name=\"VAR\"><shadow type=\"variables_get\" id=\"^Q{N(/_EZze@iROg9vIA\"><field name=\"VAR\">x</field></shadow><block type=\"math_map\" id=\"ED=W^6A)?69nZ#iIM./h\"><value name=\"NUM\"><shadow type=\"math_number\" id=\"SwEj7S]35MYvUlfay?-N\"><field name=\"NUM\">50</field></shadow><block type=\"inout_analog_read\" id=\"kH7)x=QTO8R+~Z2):baz\"><value name=\"PIN\"><shadow type=\"pins_analog\" id=\"U44/A5o!r.w/Mv]E6;oR\"><field name=\"PIN\">adc9</field></shadow></value></block></value><value name=\"fromLow\"><shadow type=\"math_number\" id=\"Xpy1Ny3rU[5_@A7fjX}8\"><field name=\"NUM\">100</field></shadow></value><value name=\"fromHigh\"><shadow type=\"math_number\" id=\"|GCU3_pdv){S|pSp~/dt\"><field name=\"NUM\">65535</field></shadow></value><value name=\"toLow\"><shadow type=\"math_number\" id=\"?*~I{0f@rj9?]l0K4Loq\"><field name=\"NUM\">0</field></shadow></value><value name=\"toHigh\"><shadow type=\"math_number\" id=\"4y{.]*_jzb2@fS[FGn}s\"><field name=\"NUM\">180</field></shadow></value></block></value></block></value><next><block type=\"system_print\" id=\"JPC,:E4Nd*d!_)k*.NKL\"><value name=\"VAR\"><shadow type=\"text\" id=\"|fd2siebz8Fp2ARR(/SV\"><field name=\"TEXT\">Mixly</field></shadow><block type=\"variables_get\" id=\"_jdz/T0gKU5(!Q8|7-D(\"><field name=\"VAR\">角度</field></block></value><next><block type=\"controls_if\" id=\"]HF*7Dp=Ngm0HAnVk2h[\"><mutation elseif=\"1\"></mutation><value name=\"IF0\"><block type=\"logic_compare\" id=\")K(E5R;3:Yk19N-`oHn9\"><field name=\"OP\">GT</field><value name=\"A\"><block type=\"variables_get\" id=\"*Y[pbjfQ+.P[bOyQ}^~-\"><field name=\"VAR\">角度</field></block></value><value name=\"B\"><block type=\"math_number\" id=\"[@Ina0HpKelF4Z=o7h-3\"><field name=\"NUM\">90</field></block></value></block></value><statement name=\"DO0\"><block type=\"actuator_ms32006_stepper\" id=\"l_4=Db+$~BDfyTxHg]SH\"><field name=\"mode\">ms32006.MOT_B</field><field name=\"direction\">ms32006.MOT_CW</field><value name=\"SUB\"><shadow type=\"variables_get\" id=\"Hp!Ldazsb_6A+YNSFvKQ\"><field name=\"VAR\">Motor</field></shadow></value><value name=\"speed\"><shadow type=\"math_number\" id=\"`1}?]KhQQbIiz@XU:0g5\"><field name=\"NUM\">1024</field></shadow><block type=\"math_to_int\" id=\"0FCiXzG^hYN9fBvF0x6N\"><field name=\"OP\">ceil</field><value name=\"A\"><shadow type=\"math_number\" id=\"VNf@)fn5dH]MN2Ra3x`0\"><field name=\"NUM\">0.998</field></shadow><block type=\"math_arithmetic\" id=\"F:*}9;)-*STovu{JFsS+\"><field name=\"OP\">MULTIPLY</field><value name=\"A\"><shadow type=\"math_number\" id=\"_UBSlgTynM0[u7v1dn(G\"><field name=\"NUM\">1</field></shadow><block type=\"math_arithmetic\" id=\"9$^nB5zJ_0ql+)z,Bm#+\"><field name=\"OP\">MINUS</field><value name=\"A\"><shadow type=\"math_number\" id=\"Ka:Tp(:|G$)1gFV2?wSp\"><field name=\"NUM\">1</field></shadow><block type=\"variables_get\" id=\":GZzsb#?G:h,``ZVtntV\"><field name=\"VAR\">角度</field></block></value><value name=\"B\"><shadow type=\"math_number\" id=\"-QF(QD;3!vw;H/`.[qsd\"><field name=\"NUM\">90</field></shadow></value></block></value><value name=\"B\"><shadow type=\"math_number\" id=\"+Mbq:D4I-_6py..seXJc\"><field name=\"NUM\">11</field></shadow></value></block></value></block></value><value name=\"steps\"><shadow type=\"math_number\" id=\";Pdc{G]eiPuzoJ;!(w,4\"><field name=\"NUM\">1</field></shadow></value></block></statement><value name=\"IF1\"><block type=\"logic_compare\" id=\"P[U6=KpbYAcWu=d6$N{g\"><field name=\"OP\">LT</field><value name=\"A\"><block type=\"variables_get\" id=\"+o_NVrUZhn[[RJ-VtkPS\"><field name=\"VAR\">角度</field></block></value><value name=\"B\"><block type=\"math_number\" id=\"PQ-y}qvt!}W==|FGCcbw\"><field name=\"NUM\">90</field></block></value></block></value><statement name=\"DO1\"><block type=\"actuator_ms32006_stepper\" id=\"N0aRpMr#K!ab`cIaj^]t\"><field name=\"mode\">ms32006.MOT_B</field><field name=\"direction\">ms32006.MOT_CCW</field><value name=\"SUB\"><shadow type=\"variables_get\" id=\"G5qTJPrZF5M[Xy59k:k#\"><field name=\"VAR\">Motor</field></shadow></value><value name=\"speed\"><shadow type=\"math_number\" id=\"fto?5XCGB@=2rG0Wkqi(\"><field name=\"NUM\">1024</field></shadow><block type=\"math_to_int\" id=\"X|#jq!g)jAaV2kpfU#}O\"><field name=\"OP\">ceil</field><value name=\"A\"><shadow type=\"math_number\" id=\"VNf@)fn5dH]MN2Ra3x`0\"><field name=\"NUM\">0.998</field></shadow><block type=\"math_arithmetic\" id=\"k`cA{?/D}Jr{NK+hOY=O\"><field name=\"OP\">MULTIPLY</field><value name=\"A\"><shadow type=\"math_number\" id=\"_UBSlgTynM0[u7v1dn(G\"><field name=\"NUM\">1</field></shadow><block type=\"math_arithmetic\" id=\"5M]/o{{X$u!6c;8kFUDP\"><field name=\"OP\">MINUS</field><value name=\"A\"><shadow type=\"math_number\" id=\"Ka:Tp(:|G$)1gFV2?wSp\"><field name=\"NUM\">90</field></shadow></value><value name=\"B\"><shadow type=\"math_number\" id=\"|1@$ssb}ZLNx!g7rQ7v4\"><field name=\"NUM\">90</field></shadow><block type=\"variables_get\" id=\"tl^t=zgY9lbO+Jb;264Z\"><field name=\"VAR\">角度</field></block></value></block></value><value name=\"B\"><shadow type=\"math_number\" id=\"Y?d$.Lirf^iDpAl@Y6_w\"><field name=\"NUM\">11</field></shadow></value></block></value></block></value><value name=\"steps\"><shadow type=\"math_number\" id=\"Vh_XV+F;rd5YLBt!RU5N\"><field name=\"NUM\">1</field></shadow></value></block></statement></block></next></block></next></block></statement></block></next></block></next></block></next></block></next></block></xml>"
+}

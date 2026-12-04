@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "board": "sant_design",
+  "timestamp": "2026-09-13T15:46:44.589Z",
+  "code": "import machine\nimport ci130x\nfrom mixgo_sant import onboard_bot\nfrom mixgo_sant import onboard_tft\n\n\ni2c_extend = machine.SoftI2C(scl = machine.Pin(1), sda=machine.Pin(2), freq=100000)\nxsensor = ci130x.CI130X(i2c_extend)\nonboard_bot.usben(3, 0)\n亮度 = 20\nwhile True:\n    xsensor.cmd_id()\n    if xsensor.result(23):\n        onboard_bot.usben(3, 亮度)\n    if xsensor.result(25):\n        亮度 += 10\n        亮度 = min(亮度, 100)\n        onboard_bot.usben(3, 亮度)\n    if xsensor.result(26):\n        亮度 -= 10\n        亮度 = max(亮度, 0)\n        onboard_bot.usben(3, 亮度)\n    if xsensor.result(24):\n        onboard_bot.usben(3, 0)\n    onboard_tft.shows(亮度, space=0, center=True,sync=True)",
+  "design": {
+    "devices": [
+      {
+        "id": "sant-main",
+        "type": "sant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "voice_recognition_typec-1",
+        "type": "voice_recognition_typec",
+        "x": 141,
+        "y": -64
+      }
+    ],
+    "wires": [
+      {
+        "from": {
+          "deviceId": "voice_recognition_typec-1",
+          "pin": "TypeC"
+        },
+        "to": {
+          "deviceId": "sant-main",
+          "pin": "U1"
+        },
+        "path": [
+          {
+            "x1": 141,
+            "y1": -42,
+            "x2": -24,
+            "y2": -42
+          },
+          {
+            "x1": -24,
+            "y1": -42,
+            "x2": -24,
+            "y2": 364
+          },
+          {
+            "x1": -24,
+            "y1": 364,
+            "x2": 208,
+            "y2": 364
+          },
+          {
+            "x1": 208,
+            "y1": 364,
+            "x2": 208,
+            "y2": 324
+          }
+        ]
+      }
+    ],
+    "ultrasonicTypecPins": {
+      "voice_recognition_typec-1": {
+        "trig": 1,
+        "echo": 2,
+        "scl": 1,
+        "sda": 2
+      }
+    }
+  },
+  "mix": "<xml version=\"Mixly 3.0 rc0\" board=\"Python ESP32-S3@元控自强（SANT）\" shown=\"block\"><comment id=\"iy}8.+GVZ^*}Fk=UzQMN\" x=\"-1522\" y=\"-1783\" w=\"325\" h=\"173\">语音识别模块接到U1，USB 小夜灯接到U3</comment><block type=\"communicate_i2c_init\" id=\"gZuW8W#{euuCS;=lD2!^\" x=\"-1055\" y=\"-1885\"><value name=\"SUB\"><shadow type=\"variables_get\" id=\"y?VSo^w]ar4WWjcH|U~}\"><field name=\"VAR\">i2c_extend</field></shadow></value><value name=\"TX\"><shadow type=\"pins_digital_pin\" id=\"{O_v;AXV{GF8Yb$ML-f}\"><field name=\"PIN\">1</field></shadow></value><value name=\"RX\"><shadow type=\"pins_digital_pin\" id=\"cRW)yDgy[BujLEPKdQN2\"><field name=\"PIN\">2</field></shadow></value><value name=\"freq\"><shadow type=\"math_number\" id=\".^/4tIxy*l6?GcQHt9gC\"><field name=\"NUM\">100000</field></shadow></value><next><block type=\"sensor_use_i2c_init\" id=\"NJ_MQi*KI#:.5KXIRAzG\"><field name=\"key\">CI130X</field><value name=\"I2CSUB\"><shadow type=\"variables_get\" id=\"[2K`a}hWG-jZGm2ZD36Q\"><field name=\"VAR\">i2c_extend</field></shadow></value><value name=\"SUB\"><shadow type=\"variables_get\" id=\"`Dadk7g3yX2?fsmj[?)f\"><field name=\"VAR\">xsensor</field></shadow></value><next><block type=\"set_power_output\" id=\"*^k!78p1E2o3c$0(m1`9\"><field name=\"index\">3</field><value name=\"duty\"><shadow type=\"math_number\" id=\";16g1!b~C+mMu)nI(xmt\"><field name=\"NUM\">0</field></shadow></value><next><block type=\"variables_set\" id=\"AMpsdBE5uusiQBB-0h4X\"><field name=\"VAR\">亮度</field><value name=\"VALUE\"><block type=\"math_number\" id=\"mCrAyqK*1Y5E=9aa$BlW\"><field name=\"NUM\">20</field></block></value><next><block type=\"controls_whileUntil\" id=\"l|dW9=E$]7$aLQFNqe/r\"><field name=\"MODE\">WHILE</field><value name=\"BOOL\"><shadow type=\"logic_boolean\" id=\"0zg-p,=3GX2L~rCn/i-J\"><field name=\"BOOL\">TRUE</field></shadow></value><statement name=\"DO\"><block type=\"CI130X_IDENTIFY_AND_SAVE\" id=\"f0YX`!$nN]dfo^bWW6Qn\"><value name=\"SUB\"><shadow type=\"variables_get\" id=\"1NJGlE{e#u_7ycr#.}EM\"><field name=\"VAR\">xsensor</field></shadow></value><next><block type=\"controls_if\" id=\"MT3YH/{)EVpnZounlp3i\"><value name=\"IF0\"><block type=\"CI130X_GET_WHETHER_IDENTIFY\" id=\"OKNj0s;CNssbjuwno[;A\"><field name=\"cmd\">23</field><value name=\"SUB\"><shadow type=\"variables_get\" id=\"]mM?B37A^(vK6WfG(w5f\"><field name=\"VAR\">xsensor</field></shadow></value></block></value><statement name=\"DO0\"><block type=\"set_power_output\" id=\"vq]l_Qnrj[RdBa(}g?0)\"><field name=\"index\">3</field><value name=\"duty\"><shadow type=\"math_number\" id=\"xM#p8hd](35gH:_x.Ebm\"><field name=\"NUM\">20</field></shadow><block type=\"variables_get\" id=\"/VQ6gE`7zk6RHu7J+O::\"><field name=\"VAR\">亮度</field></block></value></block></statement><next><block type=\"controls_if\" id=\"kbB(VvgEb;T#b:TI1$Z,\"><value name=\"IF0\"><block type=\"CI130X_GET_WHETHER_IDENTIFY\" id=\"V1|iY0?mWh^GC/D!!$=8\"><field name=\"cmd\">25</field><value name=\"SUB\"><shadow type=\"variables_get\" id=\";`-5r@,kg!zJ9ZDg@=Co\"><field name=\"VAR\">xsensor</field></shadow></value></block></value><statement name=\"DO0\"><block type=\"math_selfcalcu\" id=\"n_=?15/G?r,A)P*[cU)g\"><field name=\"OP\">ADD</field><value name=\"A\"><shadow type=\"variables_get\" id=\"g5Nq@JOK5mDHS2d6-,J~\"><field name=\"VAR\">a</field></shadow><block type=\"variables_get\" id=\"iZB9NQ]Uj(JqPssBma@c\"><field name=\"VAR\">亮度</field></block></value><value name=\"B\"><shadow type=\"math_number\" id=\"xe_+|CZ^[_7sY(jL55*}\"><field name=\"NUM\">10</field></shadow></value><next><block type=\"variables_set\" id=\"7sxt*c|9`=1fzmK#2bwx\"><field name=\"VAR\">亮度</field><value name=\"VALUE\"><block type=\"math_max_min\" id=\":V#Oykx(h.!|.bn,mi:!\"><field name=\"OP\">min</field><value name=\"A\"><shadow type=\"math_number\" id=\"nel:,84|oc^}O{*Zl;O7\"><field name=\"NUM\">1</field></shadow><block type=\"variables_get\" id=\"(9oC.eqsih[P9cotF19E\"><field name=\"VAR\">亮度</field></block></value><value name=\"B\"><shadow type=\"math_number\" id=\"ZMO6Ui2:A!)IzL`[g;fh\"><field name=\"NUM\">100</field></shadow></value></block></value><next><block type=\"set_power_output\" id=\"@Y=dCd7zC`}H$VS2zdag\"><field name=\"index\">3</field><value name=\"duty\"><shadow type=\"math_number\" id=\"fSwa,|HE^K~/X7(z-s+Z\"><field name=\"NUM\">50</field></shadow><block type=\"variables_get\" id=\"ir`w]41d65p:UdBAV-2U\"><field name=\"VAR\">亮度</field></block></value></block></next></block></next></block></statement><next><block type=\"controls_if\" id=\"o#mxCz;QFqKph7Y[j?..\"><value name=\"IF0\"><block type=\"CI130X_GET_WHETHER_IDENTIFY\" id=\"X7Csfj`IM1/Y9FMB=^|F\"><field name=\"cmd\">26</field><value name=\"SUB\"><shadow type=\"variables_get\" id=\"iY}U_N3lO^G-zq1#bg,I\"><field name=\"VAR\">xsensor</field></shadow></value></block></value><statement name=\"DO0\"><block type=\"math_selfcalcu\" id=\"Mt]@4dj]b=4?#8h.0]3`\"><field name=\"OP\">MINUS</field><value name=\"A\"><shadow type=\"variables_get\" id=\"du?_SHu-+kgqpvGImDEC\"><field name=\"VAR\">a</field></shadow><block type=\"variables_get\" id=\"k66l@sw^RlA/26YsRjXZ\"><field name=\"VAR\">亮度</field></block></value><value name=\"B\"><shadow type=\"math_number\" id=\"NGvJ+@gXu.@mIC@Tgh?L\"><field name=\"NUM\">10</field></shadow></value><next><block type=\"variables_set\" id=\"t;02i_QhI_A(FD^LUO9?\"><field name=\"VAR\">亮度</field><value name=\"VALUE\"><block type=\"math_max_min\" id=\"]LtV66[-F5uD+0J1mB5U\"><field name=\"OP\">max</field><value name=\"A\"><shadow type=\"math_number\" id=\"-~|d41}ls2*2MTguN7Wb\"><field name=\"NUM\">1</field></shadow><block type=\"variables_get\" id=\"ibN7^bhokaeV5RSr4://\"><field name=\"VAR\">亮度</field></block></value><value name=\"B\"><shadow type=\"math_number\" id=\"ugGkKs-!9wckm8rx{{)j\"><field name=\"NUM\">0</field></shadow></value></block></value><next><block type=\"set_power_output\" id=\"wX0lb8$Olj7;w,3fUq:d\"><field name=\"index\">3</field><value name=\"duty\"><shadow type=\"math_number\" id=\"/AKM^v:rH2D_Kc7X2t?]\"><field name=\"NUM\">50</field></shadow><block type=\"variables_get\" id=\"NlaOjod,XvJWw;z_yoSp\"><field name=\"VAR\">亮度</field></block></value></block></next></block></next></block></statement><next><block type=\"controls_if\" id=\",1xubgGq~UH7Bw^Q_+bh\"><value name=\"IF0\"><block type=\"CI130X_GET_WHETHER_IDENTIFY\" id=\"~S^:4xq`?73HX/5gGp2P\"><field name=\"cmd\">24</field><value name=\"SUB\"><shadow type=\"variables_get\" id=\"`./]GMy_,g^;6wmxs)H}\"><field name=\"VAR\">xsensor</field></shadow></value></block></value><statement name=\"DO0\"><block type=\"set_power_output\" id=\"}|},vfsV5wpT0ASjH.;9\"><field name=\"index\">3</field><value name=\"duty\"><shadow type=\"math_number\" id=\"NU*C}N2++94}oE{oJ@=K\"><field name=\"NUM\">0</field></shadow></value></block></statement><next><block type=\"display_show_image_or_string_delay\" id=\"4M(!_/CEWj|![6Nc)j{s\"><field name=\"center\">True</field><value name=\"data\"><shadow type=\"text\" id=\"]uWqF_}uLH]Ol:SA3]*1\"><field name=\"TEXT\">Mixly</field></shadow><block type=\"variables_get\" id=\"/nPRZ4!P,57}Twp~aOgc\"><field name=\"VAR\">亮度</field></block></value><value name=\"space\"><shadow type=\"math_number\" id=\"V3p.+SCmza)=HMIG|3e3\"><field name=\"NUM\">0</field></shadow></value><value name=\"boolean\"><shadow type=\"logic_boolean\" id=\"XEHz|`y/Loi#xptwW?SR\"><field name=\"BOOL\">TRUE</field></shadow></value></block></next></block></next></block></next></block></next></block></next></block></statement></block></next></block></next></block></next></block></next></block></xml>"
+}

@@ -1,0 +1,175 @@
+{
+  "version": "1.0",
+  "board": "sant_design",
+  "timestamp": "2026-08-14T05:34:16.211Z",
+  "code": "import servo\nfrom mixgo_sant import onboard_tft\nimport mixgo_sant\nfrom mixgo_sant import onboard_asr\n\n\nservo.servo180_angle(15, 0)\nonboard_tft.shows('门已关闭', space=0, center=True,sync=True)\nwhile True:\n    if mixgo_sant.B1key.was_pressed():\n        servo.servo180_angle(15, 90)\n        onboard_tft.shows('门已打开', space=0, center=True,sync=True)\n        onboard_asr.play(None, None, 138)\n    if mixgo_sant.B2key.was_pressed():\n        servo.servo180_angle(15, 0)\n        onboard_tft.shows('门已关闭', space=0, center=True,sync=True)\n        onboard_asr.play(None, None, 139)",
+  "design": {
+    "devices": [
+      {
+        "id": "sant-main",
+        "type": "sant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "servo-180",
+        "type": "servo",
+        "x": -180,
+        "y": -96
+      },
+      {
+        "id": "servo360-1",
+        "type": "servo360",
+        "x": -90,
+        "y": -143
+      }
+    ],
+    "wires": [
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "5V0_L1"
+        },
+        "to": {
+          "deviceId": "servo-180",
+          "pin": "VCC"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 91,
+            "x2": -155.5,
+            "y2": 91
+          },
+          {
+            "x1": -155.5,
+            "y1": 91,
+            "x2": -155.5,
+            "y2": -30.360000610351562
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "5V0_L1"
+        },
+        "to": {
+          "deviceId": "servo360-1",
+          "pin": "VCC"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 91,
+            "x2": -65.5,
+            "y2": 91
+          },
+          {
+            "x1": -65.5,
+            "y1": 91,
+            "x2": -65.5,
+            "y2": -77.36000061035156
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "GND_L1"
+        },
+        "to": {
+          "deviceId": "servo-180",
+          "pin": "GND"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 121,
+            "x2": -104.5,
+            "y2": 121
+          },
+          {
+            "x1": -104.5,
+            "y1": 121,
+            "x2": -104.5,
+            "y2": -30.360000610351562
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "GND_L1"
+        },
+        "to": {
+          "deviceId": "servo360-1",
+          "pin": "GND"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 121,
+            "x2": -14.5,
+            "y2": 121
+          },
+          {
+            "x1": -14.5,
+            "y1": 121,
+            "x2": -14.5,
+            "y2": -77.36000061035156
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "P13"
+        },
+        "to": {
+          "deviceId": "servo-180",
+          "pin": "PWM"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 181,
+            "x2": -130,
+            "y2": 181
+          },
+          {
+            "x1": -130,
+            "y1": 181,
+            "x2": -130,
+            "y2": -30.360000610351562
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "P14"
+        },
+        "to": {
+          "deviceId": "servo360-1",
+          "pin": "PWM"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 151,
+            "x2": -40,
+            "y2": 151
+          },
+          {
+            "x1": -40,
+            "y1": 151,
+            "x2": -40,
+            "y2": -77.36000061035156
+          }
+        ]
+      }
+    ]
+  },
+  "mix": "<xml version=\"Mixly 3.0 rc0\" board=\"Python ESP32-S3@元控自强（SANT）\" shown=\"block\"><block type=\"servo_set_angle\" id=\"50{D|jxn!_3#^{]EpCBp\" x=\"-400\" y=\"-225\"><value name=\"PIN\"><shadow type=\"pins_pwm_pin\" id=\"5L-H^aHn+eE;rF.,*p;`\"><field name=\"PIN\">15</field></shadow></value><value name=\"NUM\"><shadow type=\"math_number\" id=\"U]C^=w8S_FLeQJl|0[=R\"><field name=\"NUM\">0</field></shadow></value><next><block type=\"display_show_image_or_string_delay\" id=\";ObT7hJUv_R`{v5{VcV4\"><field name=\"center\">True</field><value name=\"data\"><shadow type=\"text\" id=\"6T15#n0QpdpN`(t]ZlDW\"><field name=\"TEXT\">门已关闭</field></shadow></value><value name=\"space\"><shadow type=\"math_number\" id=\"q`gE0z_|Oi4W[2~5BpWj\"><field name=\"NUM\">0</field></shadow></value><value name=\"boolean\"><shadow type=\"logic_boolean\" id=\"*PVA(/^WG8-/,:zlJKeu\"><field name=\"BOOL\">TRUE</field></shadow></value><next><block type=\"controls_whileUntil\" id=\"e.ptm7Ln9|McDeqm_(Sf\"><field name=\"MODE\">WHILE</field><value name=\"BOOL\"><shadow type=\"logic_boolean\" id=\"(.M8G3-AN@AGf!97C~5S\"><field name=\"BOOL\">TRUE</field></shadow></value><statement name=\"DO\"><block type=\"controls_if\" id=\"cV6Xoi-iU0xF/8mC8v[s\"><value name=\"IF0\"><block type=\"sensor_mixgo_button_was_pressed\" id=\"$4vF?2H12.t[E}-~ItB@\"><value name=\"btn\"><shadow type=\"pins_button\" id=\"x[Wsu/.M1v3#ktCY98GH\"><field name=\"PIN\">B1key</field></shadow></value></block></value><statement name=\"DO0\"><block type=\"servo_set_angle\" id=\"gIA#8I=?jHB-]uNRZIT5\"><value name=\"PIN\"><shadow type=\"pins_pwm_pin\" id=\"TvKeXIs)W?3BL1B[^6x?\"><field name=\"PIN\">15</field></shadow></value><value name=\"NUM\"><shadow type=\"math_number\" id=\"kGzW!^6E,b7OPK2q~*DP\"><field name=\"NUM\">90</field></shadow></value><next><block type=\"display_show_image_or_string_delay\" id=\"BJ7X?kp.vq@BDb$T!cuK\"><field name=\"center\">True</field><value name=\"data\"><shadow type=\"text\" id=\"2$,pCeBUUp$BHk;g@V!R\"><field name=\"TEXT\">门已打开</field></shadow></value><value name=\"space\"><shadow type=\"math_number\" id=\"=?Mdc$E2|(`Sk4I@QP#e\"><field name=\"NUM\">0</field></shadow></value><value name=\"boolean\"><shadow type=\"logic_boolean\" id=\"3-knjBx9q[atQn+TjB9v\"><field name=\"BOOL\">TRUE</field></shadow></value><next><block type=\"CI130X_BROADCAST_SANT\" id=\"VeznP!,+#.E`rEyZy0[d\"><field name=\"star\">None</field><field name=\"end\">138</field><value name=\"NUM\"><block type=\"logic_null\" id=\"i64X3Fgd/h#/j*{{#+fc\"></block></value></block></next></block></next></block></statement><next><block type=\"controls_if\" id=\"1#FkJ[I-C4`cQ#U#ve|D\"><value name=\"IF0\"><block type=\"sensor_mixgo_button_was_pressed\" id=\"g,P!9xOqP+l/yP,N6G9u\"><value name=\"btn\"><shadow type=\"pins_button\" id=\"E3ej=Xtx8/,MTxJZk*(y\"><field name=\"PIN\">B2key</field></shadow></value></block></value><statement name=\"DO0\"><block type=\"servo_set_angle\" id=\"MpsZ2h^De!JNov,g_MI:\"><value name=\"PIN\"><shadow type=\"pins_pwm_pin\" id=\"]@U(Q^cVyOV:4p{mM{jr\"><field name=\"PIN\">15</field></shadow></value><value name=\"NUM\"><shadow type=\"math_number\" id=\"awZ0GS9+b76BCsaK0qAo\"><field name=\"NUM\">0</field></shadow></value><next><block type=\"display_show_image_or_string_delay\" id=\"Pk$maXs].+(ZEK7-hn7N\"><field name=\"center\">True</field><value name=\"data\"><shadow type=\"text\" id=\"GoyqqN81;U5(fz7~tSv|\"><field name=\"TEXT\">门已关闭</field></shadow></value><value name=\"space\"><shadow type=\"math_number\" id=\"69Efnd)FcJ{~AL^GA9;k\"><field name=\"NUM\">0</field></shadow></value><value name=\"boolean\"><shadow type=\"logic_boolean\" id=\"o=0I$DaF,HW.YZk_-s,j\"><field name=\"BOOL\">TRUE</field></shadow></value><next><block type=\"CI130X_BROADCAST_SANT\" id=\"U(*VGdY85QP9$9TU9#^3\"><field name=\"star\">None</field><field name=\"end\">139</field><value name=\"NUM\"><block type=\"logic_null\" id=\"{eCw#_Z$t[zkDP}*1Q:E\"></block></value></block></next></block></next></block></statement></block></next></block></statement></block></next></block></next></block></xml>"
+}

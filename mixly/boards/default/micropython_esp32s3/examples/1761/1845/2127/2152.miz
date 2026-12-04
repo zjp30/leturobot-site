@@ -1,0 +1,121 @@
+{
+  "version": "1.0",
+  "board": "sant_design",
+  "timestamp": "2026-09-13T15:46:44.590Z",
+  "code": "import machine\nimport pm2_5\nfrom mixgo_sant import onboard_tft\nimport time\n\n\nuart1=machine.UART(1, tx=14, rx=13, baudrate=115200)\nzsensor= pm2_5.PM2_5(uart1)\nwhile True:\n    onboard_tft.shows('2.5:{} 10:{}'.format(zsensor.concentration()[0], zsensor.concentration()[1]), space=0, center=True,sync=True)\n    time.sleep(2)",
+  "design": {
+    "devices": [
+      {
+        "id": "sant-main",
+        "type": "sant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "pm2_5-1",
+        "type": "pm2_5",
+        "x": -207,
+        "y": -122
+      }
+    ],
+    "wires": [
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "5V0_L1"
+        },
+        "to": {
+          "deviceId": "pm2_5-1",
+          "pin": "VCC"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 91,
+            "x2": -172.43222045898438,
+            "y2": 91
+          },
+          {
+            "x1": -172.43222045898438,
+            "y1": 91,
+            "x2": -172.43240356445312,
+            "y2": 39.62745666503906
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "GND_L1"
+        },
+        "to": {
+          "deviceId": "pm2_5-1",
+          "pin": "GND"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 121,
+            "x2": -105.56777954101562,
+            "y2": 121
+          },
+          {
+            "x1": -105.56777954101562,
+            "y1": 121,
+            "x2": -105.56759643554688,
+            "y2": 39.62745666503906
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "P14"
+        },
+        "to": {
+          "deviceId": "pm2_5-1",
+          "pin": "TX"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 151,
+            "x2": -150.14407348632812,
+            "y2": 151
+          },
+          {
+            "x1": -150.14407348632812,
+            "y1": 151,
+            "x2": -150.14413452148438,
+            "y2": 39.62745666503906
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "P13"
+        },
+        "to": {
+          "deviceId": "pm2_5-1",
+          "pin": "RX"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 181,
+            "x2": -127.85592651367188,
+            "y2": 181
+          },
+          {
+            "x1": -127.85592651367188,
+            "y1": 181,
+            "x2": -127.85586547851562,
+            "y2": 39.62745666503906
+          }
+        ]
+      }
+    ]
+  },
+  "mix": "<xml version=\"Mixly 3.0 rc0\" board=\"Python ESP32-S3@元控自强（SANT）\" shown=\"block\"><block type=\"serial_softserial_new\" id=\"hn22eR)hxVhWxo834Qvg\" x=\"-1621\" y=\"-1944\"><field name=\"mode\">1</field><field name=\"baudrate\">115200</field><value name=\"RX\"><shadow type=\"pins_digital_pin\" id=\"i{*(WRoJEGCd2GP[}L]*\"><field name=\"PIN\">13</field></shadow></value><value name=\"TX\"><shadow type=\"pins_digital_pin\" id=\"Mg!oRITQy8rumG2CVo#,\"><field name=\"PIN\">14</field></shadow></value><next><block type=\"sensor_use_uart_init\" id=\"HrYAW9id]P+BcM5$bIh3\"><field name=\"key\">uart1</field><field name=\"sensor\">PM</field><value name=\"SUB\"><shadow type=\"variables_get\" id=\"4_fR0PIVF_eyzoI(40J$\"><field name=\"VAR\">zsensor</field></shadow></value><next><block type=\"controls_whileUntil\" id=\"6wI66rJj3dAleI~Pe$;w\"><field name=\"MODE\">WHILE</field><value name=\"BOOL\"><shadow type=\"logic_boolean\" id=\"$Um((;]sOinx?@P)VSk5\"><field name=\"BOOL\">TRUE</field></shadow></value><statement name=\"DO\"><block type=\"display_show_image_or_string_delay\" id=\"a0u4?1KoHuSkGJC@8JTL\"><field name=\"center\">True</field><value name=\"data\"><shadow type=\"text\" id=\"3Z65.O_9`-QoW!.o?n^(\"><field name=\"TEXT\">Mixly</field></shadow><block type=\"text_format_noreturn\" id=\"t42/}y}tl)WTy*T0cFm1\" inline=\"false\"><mutation items=\"2\"></mutation><value name=\"VAR\"><shadow type=\"text\" id=\"+vj#bv5kBU+o3bP1xL|e\"><field name=\"TEXT\">2.5:{} 10:{}</field></shadow></value><value name=\"ADD0\"><block type=\"pm25_get_data\" id=\"RDZ6~v{f[Pi^wy`;|P+8\"><field name=\"pm\">[0]</field><value name=\"SUB\"><shadow type=\"variables_get\" id=\"}=|YAY{h0;RvZ]l^)P8W\"><field name=\"VAR\">zsensor</field></shadow></value></block></value><value name=\"ADD1\"><block type=\"pm25_get_data\" id=\"/-AdrgcS0QxUT:NckRjK\"><field name=\"pm\">[1]</field><value name=\"SUB\"><shadow type=\"variables_get\" id=\"Se|qQVc5c9?fy?5M!BVz\"><field name=\"VAR\">zsensor</field></shadow></value></block></value></block></value><value name=\"space\"><shadow type=\"math_number\" id=\"jp,Uj.mFEuKcDoGozRWr\"><field name=\"NUM\">0</field></shadow></value><value name=\"boolean\"><shadow type=\"logic_boolean\" id=\"g:.7_;vLbp/hXXtQj@W7\"><field name=\"BOOL\">TRUE</field></shadow></value><next><block type=\"controls_delay_new\" id=\"qF(~,C+1`bF*#ILfD1j3\"><field name=\"Time\">s</field><value name=\"DELAY_TIME\"><shadow type=\"math_number\" id=\"CiI,^K~;FwlUrp+Y4MKN\"><field name=\"NUM\">2</field></shadow></value></block></next></block></statement></block></next></block></next></block></xml>"
+}

@@ -1,0 +1,78 @@
+/* ================================
+ * Traceback file location highlight
+ * Light theme
+ * ================================ */
+
+html[data-bs-theme="light"] .ace_editor .ace_keyword.ace_traceback.ace_file {
+    color: #af00db !important;
+    background: transparent !important;
+}
+
+html[data-bs-theme="light"] .ace_editor .ace_string.ace_traceback.ace_filename {
+    color: #0451a5 !important;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    background: transparent !important;
+}
+
+html[data-bs-theme="light"] .ace_editor .ace_keyword.ace_traceback.ace_line,
+html[data-bs-theme="light"] .ace_editor .ace_keyword.ace_traceback.ace_in {
+    color: #0000ff !important;
+    background: transparent !important;
+}
+
+html[data-bs-theme="light"] .ace_editor .ace_constant.ace_numeric.ace_traceback.ace_line {
+    color: #098658 !important;
+    background: transparent !important;
+}
+
+html[data-bs-theme="light"] .ace_editor .ace_entity.ace_name.ace_function.ace_traceback.ace_scope {
+    color: #795e26 !important;
+    background: transparent !important;
+}
+
+html[data-bs-theme="light"] .ace_editor .ace_punctuation.ace_traceback.ace_quote {
+    color: #5f5f5f !important;
+    background: transparent !important;
+}
+
+
+/* ================================
+ * Traceback file location highlight
+ * Dark theme
+ * ================================ */
+
+html[data-bs-theme="dark"] .ace_editor .ace_keyword.ace_traceback.ace_file {
+    color: #c586c0 !important;
+    background: transparent !important;
+}
+
+html[data-bs-theme="dark"] .ace_editor .ace_string.ace_traceback.ace_filename {
+    color: #4daafc !important;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    background: transparent !important;
+}
+
+html[data-bs-theme="dark"] .ace_editor .ace_keyword.ace_traceback.ace_line,
+html[data-bs-theme="dark"] .ace_editor .ace_keyword.ace_traceback.ace_in {
+    color: #569cd6 !important;
+    background: transparent !important;
+}
+
+html[data-bs-theme="dark"] .ace_editor .ace_constant.ace_numeric.ace_traceback.ace_line {
+    color: #b5cea8 !important;
+    background: transparent !important;
+}
+
+html[data-bs-theme="dark"] .ace_editor .ace_entity.ace_name.ace_function.ace_traceback.ace_scope {
+    color: #dcdcaa !important;
+    background: transparent !important;
+}
+
+html[data-bs-theme="dark"] .ace_editor .ace_punctuation.ace_traceback.ace_quote {
+    color: #8a8a8a !important;
+    background: transparent !important;
+}

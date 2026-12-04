@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "board": "sant_design",
+  "timestamp": "2026-09-04T13:46:37.391Z",
+  "code": "import sonar\nfrom mixgo_sant import onboard_rgb\nfrom mixgo_sant import onboard_matrix\nfrom mixgo_sant import onboard_music\nimport time\n\n\nwhile True:\n    距离1 = sonar.Sonar(1, 2).checkdist()\n    距离2 = sonar.Sonar(3, 4).checkdist()\n    print(距离1, 距离2)\n    if 距离1 < 20 or 距离2 < 20:\n        onboard_rgb.fill((30, 0, 0))\n        onboard_rgb.write()\n        onboard_matrix.shows(onboard_matrix.NO)\n        onboard_music.pitch_time(659, 100)\n        time.sleep_ms(100)\n    else:\n        onboard_rgb.fill((0, 30, 0))\n        onboard_rgb.write()\n        onboard_matrix.shows(onboard_matrix.YES)",
+  "design": {
+    "devices": [
+      {
+        "id": "sant-main",
+        "type": "sant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "ultrasonic_typec-1",
+        "type": "ultrasonic_typec",
+        "x": 141,
+        "y": -101
+      }
+    ],
+    "wires": [
+      {
+        "from": {
+          "deviceId": "ultrasonic_typec-1",
+          "pin": "TypeC"
+        },
+        "to": {
+          "deviceId": "sant-main",
+          "pin": "U2"
+        },
+        "path": [
+          {
+            "x1": 141,
+            "y1": -80,
+            "x2": -30,
+            "y2": -80
+          },
+          {
+            "x1": -30,
+            "y1": -80,
+            "x2": -30,
+            "y2": 368
+          },
+          {
+            "x1": -30,
+            "y1": 368,
+            "x2": 208,
+            "y2": 368
+          },
+          {
+            "x1": 208,
+            "y1": 368,
+            "x2": 208,
+            "y2": 324
+          }
+        ]
+      }
+    ]
+  },
+  "mix": "<xml version=\"Mixly 3.0 rc0\" board=\"Python ESP32-S3@元控自强（SANT）\" shown=\"block\"><block type=\"controls_whileUntil\" id=\"Qfd2;NwJN*fXK4S/Brj$\" x=\"-2300\" y=\"21\"><field name=\"MODE\">WHILE</field><value name=\"BOOL\"><shadow type=\"logic_boolean\" id=\"A7si6Gb4$c0O+_jJuaaQ\"><field name=\"BOOL\">TRUE</field></shadow></value><statement name=\"DO\"><block type=\"variables_set\" id=\"W;{#Z/D#yh!8rch2BDDb\"><field name=\"VAR\">距离1</field><value name=\"VALUE\"><block type=\"HCSR04\" id=\"t-*`/]`+m[!Y=irTQ{S/\"><value name=\"PIN1\"><shadow type=\"pins_digital_pin\" id=\"Gmrj3FRi6C?M##]ah}|z\"><field name=\"PIN\">1</field></shadow></value><value name=\"PIN2\"><shadow type=\"pins_digital_pin\" id=\"g}Qnke?UR(F1YVJeMY}~\"><field name=\"PIN\">2</field></shadow></value></block></value><next><block type=\"variables_set\" id=\"Nm]sEr`dIFgbU|5.wFM}\"><field name=\"VAR\">距离2</field><value name=\"VALUE\"><block type=\"HCSR04\" id=\"2u1s4Y@J(uuBoeJsATXm\"><value name=\"PIN1\"><shadow type=\"pins_digital_pin\" id=\"w*H=rc$v_W`0?K(4o_1Y\"><field name=\"PIN\">3</field></shadow></value><value name=\"PIN2\"><shadow type=\"pins_digital_pin\" id=\"PE8S;6LO|gV*mVOZti]E\"><field name=\"PIN\">4</field></shadow></value></block></value><next><block type=\"system_print_many\" id=\"c7Ca=YsmhxXpEhy@lq`Z\"><mutation items=\"2\"></mutation><value name=\"ADD0\"><block type=\"variables_get\" id=\"HI]?b=h]KD?efi`!*Iz9\"><field name=\"VAR\">距离1</field></block></value><value name=\"ADD1\"><block type=\"variables_get\" id=\"_0w7Pno@S2Q:=QP!;0U7\"><field name=\"VAR\">距离2</field></block></value><next><block type=\"controls_if\" id=\"|;JT?:ziK5[)-Hp;OQ(u\"><mutation else=\"1\"></mutation><value name=\"IF0\"><block type=\"logic_operation\" id=\",9~E4KKMhOcrsI|g9zQu\"><field name=\"OP\">OR</field><value name=\"A\"><block type=\"logic_compare\" id=\"6ZIO4c^LN]f}[k4E8HEJ\"><field name=\"OP\">LT</field><value name=\"A\"><block type=\"variables_get\" id=\"{wz=-wK}fcJ}Al/xDjcf\"><field name=\"VAR\">距离1</field></block></value><value name=\"B\"><block type=\"math_number\" id=\"skR~)A[oAK3EnVPX?A!a\"><field name=\"NUM\">20</field></block></value></block></value><value name=\"B\"><block type=\"logic_compare\" id=\"SNP3H6(Smihz]#Bm[R|K\"><field name=\"OP\">LT</field><value name=\"A\"><block type=\"variables_get\" id=\"oKCMJwbR@/fkew$HiMX4\"><field name=\"VAR\">距离2</field></block></value><value name=\"B\"><block type=\"math_number\" id=\"y/l^N8#IP^^I0TuB=J+H\"><field name=\"NUM\">20</field></block></value></block></value></block></value><statement name=\"DO0\"><block type=\"actuator_onboard_neopixel_rgb_all\" id=\"OhqjmmF{#e{K7JZc-M,j\"><value name=\"RVALUE\"><shadow type=\"math_number\" id=\"R!^2HF(sd89D$:qH!o0j\"><field name=\"NUM\">30</field></shadow></value><value name=\"GVALUE\"><shadow type=\"math_number\" id=\"R64GK5Lv2+u1EnAb.Flk\"><field name=\"NUM\">0</field></shadow></value><value name=\"BVALUE\"><shadow type=\"math_number\" id=\",ke8T9;PXMgPQ!}~y+Qu\"><field name=\"NUM\">0</field></shadow></value><next><block type=\"actuator_onboard_neopixel_write\" id=\"!gQ$DaULrCKZ[mWQ-Ou0\"><next><block type=\"display_show_image\" id=\"@{SO3U~m{?B0(+hCg$s8\"><value name=\"data\"><shadow type=\"pins_builtinimg\" id=\"4kXdkD2O;HVK[+KrPnue\"><field name=\"PIN\">onboard_matrix.NO</field></shadow></value><next><block type=\"esp32_onboard_music_pitch_with_time\" id=\"R}D}8evx$+C8V4#DfJxC\"><value name=\"pitch\"><shadow type=\"pins_tone_notes\" id=\"-$^7I8)T0ruWe|?pm|q*\"><field name=\"PIN\">659</field></shadow></value><value name=\"time\"><shadow type=\"math_number\" id=\"P7~a@fTdda:t_^Io~a*f\"><field name=\"NUM\">100</field></shadow></value><next><block type=\"controls_delay_new\" id=\"3:/m|lfHmO31CO`/tVi}\"><field name=\"Time\">ms</field><value name=\"DELAY_TIME\"><shadow type=\"math_number\" id=\"ILQ,?JzxSeAQ(FDy6@^c\"><field name=\"NUM\">100</field></shadow></value></block></next></block></next></block></next></block></next></block></statement><statement name=\"ELSE\"><block type=\"actuator_onboard_neopixel_rgb_all\" id=\":R9j=D2b64n?rheFuZd$\"><value name=\"RVALUE\"><shadow type=\"math_number\" id=\"G|~U1Yj9Go:~;RPp+a]y\"><field name=\"NUM\">0</field></shadow></value><value name=\"GVALUE\"><shadow type=\"math_number\" id=\"(bWyhhA$6jy-]MqRYK_!\"><field name=\"NUM\">30</field></shadow></value><value name=\"BVALUE\"><shadow type=\"math_number\" id=\"ftxDVfVOSaCxn=yT:Ef]\"><field name=\"NUM\">0</field></shadow></value><next><block type=\"actuator_onboard_neopixel_write\" id=\"Y!*BLTcRIT{kW2}g9LX?\"><next><block type=\"display_show_image\" id=\"c:`$hQNUn0X-rFOLHe?O\"><value name=\"data\"><shadow type=\"pins_builtinimg\" id=\"g$ju|=bA4R.P=]UEM3(,\"><field name=\"PIN\">onboard_matrix.YES</field></shadow></value></block></next></block></next></block></statement></block></next></block></next></block></next></block></statement></block></xml>"
+}

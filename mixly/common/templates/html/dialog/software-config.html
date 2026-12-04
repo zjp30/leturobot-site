@@ -1,0 +1,570 @@
+<style>
+    div[m-id="{{d.mId}}"].software-config-layer {
+        --config-panel-bg: #ffffff;
+        --config-input-bg: #ffffff;
+        --config-border: #d8dee6;
+        --config-border-soft: #e8edf3;
+        --config-text: #1f2329;
+        --config-sub-text: #5f6b7a;
+        --config-muted: #8a96a6;
+        --config-danger: #e53935;
+        --config-radius: 3px;
+        --config-nav-bg: rgba(0, 150, 136, 0.12);
+        --config-range-track: #dfe6ee;
+        --config-switch-bg: #cfd7e2;
+        --config-switch-knob: #ffffff;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        overflow: hidden;
+        color: var(--config-text);
+        font-size: 13px;
+        container-name: software-config-layer;
+        container-type: inline-size;
+        isolation: isolate;
+        font-family: PingFang SC, sans-serif;
+    }
+
+    html[data-bs-theme="dark"] div[m-id="{{d.mId}}"].software-config-layer {
+        color-scheme: dark;
+        --config-panel-bg: #1e1e1e;
+        --config-input-bg: #252526;
+        --config-border: #3c3c3c;
+        --config-border-soft: #333333;
+        --config-text: #d4d4d4;
+        --config-sub-text: #a7adb7;
+        --config-muted: #858585;
+        --config-danger: #ff6b66;
+        --config-nav-bg: rgba(0, 122, 204, 0.18);
+        --config-range-track: #3a3d41;
+        --config-switch-bg: #3a3d41;
+        --config-switch-knob: #f2f5f8;
+    }
+
+    div[m-id="{{d.mId}}"] * {
+        box-sizing: border-box;
+    }
+
+    div[m-id="{{d.mId}}"] button,
+    div[m-id="{{d.mId}}"] input,
+    div[m-id="{{d.mId}}"] textarea,
+    div[m-id="{{d.mId}}"] select {
+        font: inherit;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid var(--config-border);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-nav {
+        flex: 1;
+        min-height: 0;
+        padding: 8px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-nav-item {
+        appearance: none;
+        -webkit-appearance: none;
+        position: relative;
+        width: 100%;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 10px 0 12px;
+        margin-bottom: 2px;
+        border: 2px solid transparent;
+        border-radius: var(--config-radius);
+        outline: none;
+        color: var(--config-sub-text);
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-nav-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        border-radius: 0 2px 2px 0;
+        background: transparent;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-nav-item:hover {
+        color: var(--config-text);
+        background: color-mix(in srgb, var(--theme-highlight-color) 8%, transparent);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-nav-item.is-active {
+        color: var(--config-text);
+        background: var(--config-nav-bg);
+        border-color: var(--theme-highlight-color);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-nav-item.is-active::before {
+        background: var(--theme-highlight-color);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-nav-icon {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--config-sub-text);
+        font-size: 13px;
+        opacity: 0.95;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-nav-item:hover .software-config-nav-icon,
+    div[m-id="{{d.mId}}"] .software-config-nav-item.is-active .software-config-nav-icon {
+        color: var(--config-text);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-nav-logo {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+        display: block;
+        background: currentColor;
+        pointer-events: none;
+        -webkit-mask: var(--config-nav-logo-src) center / contain no-repeat;
+        mask: var(--config-nav-logo-src) center / contain no-repeat;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-nav-title {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 600;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-nav-count {
+        flex: 0 0 auto;
+        color: var(--config-muted);
+        font-size: 11px;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-content {
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: var(--config-panel-bg);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        padding: 22px 32px 18px;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-panel {
+        display: none;
+        width: 100%;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-panel.is-active {
+        display: block;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-items {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-item {
+        display: grid;
+        grid-template-columns: minmax(240px, 1fr) minmax(260px, 340px);
+        gap: 22px;
+        align-items: start;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--config-border-soft);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-info {
+        min-width: 0;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-label {
+        display: block;
+        color: var(--config-text);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 19px;
+        user-select: none;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-label.is-required::after {
+        content: "*";
+        margin-left: 3px;
+        color: var(--config-danger);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-description {
+        margin-top: 6px;
+        color: var(--config-sub-text);
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-control-wrap {
+        min-width: 0;
+        margin: auto 0;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-control {
+        width: 100%;
+        min-width: 0;
+        height: 32px;
+        padding: 0 9px;
+        border: 1px solid var(--config-border);
+        border-radius: var(--config-radius);
+        outline: none;
+        color: var(--config-text);
+        background: var(--config-input-bg);
+        font-size: 13px;
+        transition: none;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-control:hover,
+    div[m-id="{{d.mId}}"] .software-config-option:hover,
+    div[m-id="{{d.mId}}"] .software-config-switch:hover .software-config-switch-slider {
+        border-color: color-mix(in srgb, var(--theme-highlight-color) 36%, var(--config-border));
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-control:focus {
+        border-color: var(--theme-highlight-color);
+        outline: 1px solid var(--theme-highlight-color);
+        box-shadow: none;
+    }
+
+    div[m-id="{{d.mId}}"] textarea.software-config-control {
+        min-height: 88px;
+        height: 88px;
+        padding: 8px 9px;
+        resize: vertical;
+        line-height: 18px;
+    }
+
+    div[m-id="{{d.mId}}"] input[type="color"].software-config-control {
+        width: 64px;
+        padding: 3px;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-range-wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 52px;
+        gap: 10px;
+        align-items: center;
+    }
+
+    div[m-id="{{d.mId}}"] input[type="range"].software-config-control {
+        --config-range-percent: 0%;
+        appearance: none;
+        -webkit-appearance: none;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        outline: none;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    div[m-id="{{d.mId}}"] input[type="range"].software-config-control::-webkit-slider-runnable-track {
+        height: 5px;
+        border-radius: 999px;
+        background: linear-gradient(
+            to right,
+            var(--theme-highlight-color) 0 var(--config-range-percent),
+            var(--config-range-track) var(--config-range-percent) 100%
+        );
+    }
+
+    div[m-id="{{d.mId}}"] input[type="range"].software-config-control::-moz-range-track {
+        height: 5px;
+        border-radius: 999px;
+        background: var(--config-range-track);
+    }
+
+    div[m-id="{{d.mId}}"] input[type="range"].software-config-control::-moz-range-progress {
+        height: 5px;
+        border-radius: 999px;
+        background: var(--theme-highlight-color);
+    }
+
+    div[m-id="{{d.mId}}"] input[type="range"].software-config-control::-webkit-slider-thumb {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 15px;
+        height: 15px;
+        margin-top: -5px;
+        border: 2px solid var(--config-panel-bg);
+        border-radius: 50%;
+        background: var(--theme-highlight-color);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
+
+    div[m-id="{{d.mId}}"] input[type="range"].software-config-control::-moz-range-thumb {
+        width: 13px;
+        height: 13px;
+        border: 2px solid var(--config-panel-bg);
+        border-radius: 50%;
+        background: var(--theme-highlight-color);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
+
+    div[m-id="{{d.mId}}"] input[type="range"].software-config-control:focus-visible::-webkit-slider-thumb {
+        outline: 2px solid color-mix(in srgb, var(--theme-highlight-color) 32%, transparent);
+        outline-offset: 2px;
+    }
+
+    div[m-id="{{d.mId}}"] input[type="range"].software-config-control:focus-visible::-moz-range-thumb {
+        outline: 2px solid color-mix(in srgb, var(--theme-highlight-color) 32%, transparent);
+        outline-offset: 2px;
+    }
+
+    div[m-id="{{d.mId}}"] input[type="range"].software-config-control:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-range-value {
+        height: 26px;
+        border: 1px solid color-mix(in srgb, var(--theme-highlight-color) 28%, var(--config-border));
+        border-radius: var(--config-radius);
+        color: var(--theme-highlight-color);
+        background: color-mix(in srgb, var(--theme-highlight-color) 8%, var(--config-input-bg));
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 24px;
+        text-align: center;
+        user-select: none;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-option {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 9px;
+        align-items: start;
+        padding: 8px 9px;
+        border: 1px solid var(--config-border);
+        border-radius: var(--config-radius);
+        background: var(--config-input-bg);
+        cursor: pointer;
+        user-select: none;
+        transition: none;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-option:has(input:checked) {
+        border-color: var(--theme-highlight-color);
+        outline: 1px solid var(--theme-highlight-color);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-option input {
+        margin: 2px 0 0;
+        accent-color: var(--theme-highlight-color);
+        inline-size: 15px;
+        block-size: 15px;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-option-body {
+        min-width: 0;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-option-title {
+        display: block;
+        color: var(--config-text);
+        line-height: 18px;
+        font-weight: 600;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-option-description {
+        display: block;
+        margin-top: 2px;
+        color: var(--config-sub-text);
+        font-size: 11.5px;
+        line-height: 17px;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-switch {
+        position: relative;
+        width: 48px;
+        height: 24px;
+        display: inline-block;
+        vertical-align: top;
+        cursor: pointer;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-switch input {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-switch-slider {
+        position: absolute;
+        inset: 0;
+        border: 1px solid color-mix(in srgb, var(--config-switch-bg) 70%, var(--config-border));
+        border-radius: 999px;
+        background: var(--config-switch-bg);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+        transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-switch-slider::before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--config-switch-knob);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-switch:hover .software-config-switch-slider::before {
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-switch input:checked + .software-config-switch-slider {
+        border-color: var(--theme-highlight-color);
+        background: var(--theme-highlight-color);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-switch input:checked + .software-config-switch-slider::before {
+        transform: translateX(24px);
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-switch input:focus-visible + .software-config-switch-slider {
+        outline: 2px solid color-mix(in srgb, var(--theme-highlight-color) 34%, transparent);
+        outline-offset: 2px;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-switch input:disabled,
+    div[m-id="{{d.mId}}"] .software-config-switch input:disabled + .software-config-switch-slider {
+        cursor: not-allowed;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-switch input:disabled + .software-config-switch-slider {
+        opacity: 0.55;
+    }
+
+    div[m-id="{{d.mId}}"] .software-config-item.is-invalid .software-config-control,
+    div[m-id="{{d.mId}}"] .software-config-item.is-invalid .software-config-option,
+    div[m-id="{{d.mId}}"] .software-config-item.is-invalid .software-config-switch-slider {
+        border-color: var(--config-danger) !important;
+        outline: 1px solid var(--config-danger);
+    }
+
+    div[m-id="{{d.mId}}"] > .select2-container {
+        margin: 10px 10px 20px 10px;
+    }
+
+    div[m-id="{{d.mId}}"] .select2-container--open .select2-selection--single,
+    body > .select2-container > .select2-software-config {
+        outline: 1px solid var(--theme-highlight-color);
+    }
+
+    @container software-config-layer (max-width: 800px) {
+        .software-config-nav-title {
+            display: none !important;
+        }
+
+        .software-config-body {
+            padding: 18px 18px 14px !important;
+        }
+
+        .software-config-item {
+            grid-template-columns: 1fr !important;
+            gap: 12px !important;
+        }
+    }
+</style>
+<div m-id="{{d.mId}}" class="software-config-layer">
+    <aside class="software-config-sidebar">
+        <div class="software-config-nav mixly-scrollbar">
+            {{# layui.each(d.groups, function(groupIndex, group) { }}
+                <button
+                    type="button"
+                    class="software-config-nav-item {{groupIndex === 0 ? 'is-active' : ''}}"
+                    data-group-id="{{group.id}}"
+                    data-group-index="{{group.index}}"
+                >
+                    <span class="software-config-nav-icon">
+                        {{# if (group.iconSrc) { }}
+                            <span
+                                class="software-config-nav-logo"
+                                style="--config-nav-logo-src: url('{{group.iconSrc}}')"
+                                role="img"
+                                aria-label="{{group.iconAlt}}"
+                            ></span>
+                        {{# } else { }}
+                            <i class="{{group.icon}}"></i>
+                        {{# } }}
+                    </span>
+                    <span class="software-config-nav-title">{{group.title}}</span>
+                    <!-- <span class="software-config-nav-count">{{group.items.length}}</span> -->
+                </button>
+            {{# }); }}
+        </div>
+    </aside>
+    <main class="software-config-content">
+        <div class="software-config-body mixly-scrollbar">
+            {{# layui.each(d.groups, function(groupIndex, group) { }}
+                <section class="software-config-panel {{groupIndex === 0 ? 'is-active' : ''}}" data-group-id="{{group.id}}">
+                    <div class="software-config-items">
+                        {{# layui.each(group.items, function(itemIndex, item) { }}
+                            <div class="software-config-item software-config-item-{{item.type}}" data-config-group-id="{{group.id}}" data-config-item-id="{{item.id}}" data-config-id="{{item.id}}">
+                                <div class="software-config-info">
+                                    <label class="software-config-label {{item.required ? 'is-required' : ''}}">{{item.label}}</label>
+                                    <div class="software-config-description">{{item.description}}</div>
+                                </div>
+                                <div class="software-config-control-wrap">{{-item.controlHtml}}</div>
+                            </div>
+                        {{# }); }}
+                    </div>
+                </section>
+            {{# }); }}
+        </div>
+    </main>
+</div>

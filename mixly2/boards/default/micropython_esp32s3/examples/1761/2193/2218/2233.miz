@@ -1,0 +1,170 @@
+{
+  "version": "1.0",
+  "board": "sant_design",
+  "timestamp": "2026-08-14T05:34:16.208Z",
+  "code": "import sonar\nfrom mixgo_sant import onboard_matrix\nfrom mixgo_sant import onboard_music\n\n\nwhile True:\n    距离 = sonar.Sonar(1, 2).checkdist()\n    if 距离 < 30:\n        onboard_matrix.shows(onboard_matrix.NO)\n        onboard_music.play(onboard_music.BA_DING)\n    else:\n        onboard_matrix.shows(onboard_matrix.YES)",
+  "design": {
+    "devices": [
+      {
+        "id": "sant-main",
+        "type": "sant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "ultrasonic-1",
+        "type": "ultrasonic",
+        "x": 141,
+        "y": -200
+      }
+    ],
+    "wires": [
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "GND_L2"
+        },
+        "to": {
+          "deviceId": "ultrasonic-1",
+          "pin": "GND"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 241,
+            "x2": -84,
+            "y2": 241
+          },
+          {
+            "x1": -84,
+            "y1": 241,
+            "x2": -84,
+            "y2": 7.265625
+          },
+          {
+            "x1": -84,
+            "y1": 7.265625,
+            "x2": 256.99578857421875,
+            "y2": 7.265625
+          },
+          {
+            "x1": 256.99578857421875,
+            "y1": 7.265625,
+            "x2": 256.99578857421875,
+            "y2": -60.37229919433594
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "5V_L2"
+        },
+        "to": {
+          "deviceId": "ultrasonic-1",
+          "pin": "VCC"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 211,
+            "x2": -74,
+            "y2": 211
+          },
+          {
+            "x1": -74,
+            "y1": 211,
+            "x2": -74,
+            "y2": -22.734375
+          },
+          {
+            "x1": -74,
+            "y1": -22.734375,
+            "x2": 161.00421142578125,
+            "y2": -22.734375
+          },
+          {
+            "x1": 161.00421142578125,
+            "y1": -22.734375,
+            "x2": 161.00421142578125,
+            "y2": -60.37229919433594
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "P14"
+        },
+        "to": {
+          "deviceId": "ultrasonic-1",
+          "pin": "TRIG"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 151,
+            "x2": -54,
+            "y2": 151
+          },
+          {
+            "x1": -54,
+            "y1": 151,
+            "x2": -54,
+            "y2": -12.734375
+          },
+          {
+            "x1": -54,
+            "y1": -12.734375,
+            "x2": 193.00140380859375,
+            "y2": -12.734375
+          },
+          {
+            "x1": 193.00140380859375,
+            "y1": -12.734375,
+            "x2": 193.00140380859375,
+            "y2": -60.37229919433594
+          }
+        ]
+      },
+      {
+        "from": {
+          "deviceId": "sant-main",
+          "pin": "P13"
+        },
+        "to": {
+          "deviceId": "ultrasonic-1",
+          "pin": "ECHO"
+        },
+        "path": [
+          {
+            "x1": 21,
+            "y1": 181,
+            "x2": -64,
+            "y2": 181
+          },
+          {
+            "x1": -64,
+            "y1": 181,
+            "x2": -64,
+            "y2": -2.734375
+          },
+          {
+            "x1": -64,
+            "y1": -2.734375,
+            "x2": 224.99859619140625,
+            "y2": -2.734375
+          },
+          {
+            "x1": 224.99859619140625,
+            "y1": -2.734375,
+            "x2": 224.99859619140625,
+            "y2": -60.37229919433594
+          }
+        ]
+      }
+    ],
+    "ultrasonicTypecPins": {}
+  },
+  "mix": "<xml version=\"Mixly 3.0 rc0\" board=\"Python ESP32-S3@元控自强（SANT）\" shown=\"block\"><block type=\"controls_whileUntil\" id=\"0_Cb(!5nYlc4C/an=1~X\" x=\"-1451\" y=\"-445\"><field name=\"MODE\">WHILE</field><value name=\"BOOL\"><shadow type=\"logic_boolean\" id=\"Ej/I:iCC/QZn@!IOuJGz\"><field name=\"BOOL\">TRUE</field></shadow></value><statement name=\"DO\"><block type=\"variables_set\" id=\"([L*#U:;ohPioXPMP=+6\"><field name=\"VAR\">距离</field><value name=\"VALUE\"><block type=\"HCSR04\" id=\"8F6Nh_VyW*M4ux#S(+$O\"><value name=\"PIN1\"><shadow type=\"pins_digital_pin\" id=\"QZl9=Wc?e2D2uEzVk]14\"><field name=\"PIN\">1</field></shadow></value><value name=\"PIN2\"><shadow type=\"pins_digital_pin\" id=\"A1|C#zP^993afH*djl:G\"><field name=\"PIN\">2</field></shadow></value></block></value><next><block type=\"controls_if\" id=\"s`LiNn@gb89`:$t.|=9D\"><mutation else=\"1\"></mutation><value name=\"IF0\"><block type=\"logic_compare\" id=\"G9eUo]A0E7qEY,x)9ws*\"><field name=\"OP\">LT</field><value name=\"A\"><block type=\"variables_get\" id=\"bldd8tb6QKb~NDsN`gTx\"><field name=\"VAR\">距离</field></block></value><value name=\"B\"><block type=\"math_number\" id=\"+NuQ+mD,:!GHntU^2r34\"><field name=\"NUM\">30</field></block></value></block></value><statement name=\"DO0\"><block type=\"display_show_image\" id=\"L;8=wAk?5JuVYq#`3OW)\"><value name=\"data\"><shadow type=\"pins_builtinimg\" id=\"hnk(twhD?SL+dkaMR/Cq\"><field name=\"PIN\">onboard_matrix.NO</field></shadow></value><next><block type=\"esp32_onboard_music_play_list\" id=\"j3phcjG74tv^p$Ud8@k7\"><value name=\"LIST\"><shadow type=\"pins_playlist\" id=\"~MbKEYNYQH(/xtcL*,8I\"><field name=\"PIN\">onboard_music.BA_DING</field></shadow></value></block></next></block></statement><statement name=\"ELSE\"><block type=\"display_show_image\" id=\";]I#V,cP`uvV4s(2vIs|\"><value name=\"data\"><shadow type=\"pins_builtinimg\" id=\"r:DA)Ln:1@#/p{hnT|Ao\"><field name=\"PIN\">onboard_matrix.YES</field></shadow></value></block></statement></block></next></block></statement></block></xml>"
+}

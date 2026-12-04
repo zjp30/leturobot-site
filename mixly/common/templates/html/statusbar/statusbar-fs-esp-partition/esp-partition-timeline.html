@@ -1,0 +1,327 @@
+<style>
+	div[m-id="{{d.mId}}"] .partition-timeline {
+        flex: 0 0 auto;
+        touch-action: none;
+    }
+
+    div[m-id="{{d.mId}}"] .partition-info {
+        padding: 8px 12px;
+        font-size: 12px;
+        border-top: 1px solid var(--bs-border-color);
+    }
+
+    div[m-id="{{d.mId}}"] .partition-info code {
+        color: #4fc3f7;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .partition-info code {
+        color: var(--app-light-color);
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .partition-info code {
+        color: var(--app-dark-color);
+    }
+
+    div[m-id="{{d.mId}}"] .partition-meta {
+        font-size: 11px;
+    }
+
+	div[m-id="{{d.mId}}"] .vis-timeline {
+        border: none;
+        background: transparent;
+    }
+
+    div[m-id="{{d.mId}}"] .vis-labelset .vis-label {
+        min-width: 130px;
+        font-size: 12px;
+    }
+
+    div[m-id="{{d.mId}}"] .group-label {
+        padding: 10px;
+        line-height: 1.25;
+    }
+
+    div[m-id="{{d.mId}}"] .group-label-name {
+        font-weight: 700;
+    }
+
+    div[m-id="{{d.mId}}"] .group-label-meta {
+        font-size: 11px;
+        opacity: 0.7;
+    }
+
+    div[m-id="{{d.mId}}"] .group-label-overlap {
+        color: #ff4d4f;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    div[m-id="{{d.mId}}"] .vis-item.seg-item {
+        color: #fff;
+        border-radius: 3px;
+        border-width: 2px;
+        min-height: 38px;
+        overflow: hidden;
+        cursor: grab;
+    }
+
+    div[m-id="{{d.mId}}"] .vis-item.seg-item.has-overlap {
+        border-color: #ff4d4f;
+        box-shadow: 0 0 0 1px rgba(255, 77, 79, 0.95), 0 0 14px rgba(255, 77, 79, 0.35);
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .seg-app {
+        background: #0e639c;
+        border-color: #4aa5d8;
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .seg-data {
+        background: #2d7d46;
+        border-color: #57b875;
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .seg-nvs {
+        background: #8a5a00;
+        border-color: #d19821;
+    }
+
+    div[m-id="{{d.mId}}"] .vis-item.seg-item .vis-item-content {
+        padding: 11px 12px;
+        font-size: 13px;
+        line-height: 18px;
+        white-space: nowrap;
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-item.seg-item.vis-selected {
+        border-color: #ffffff;
+        box-shadow:
+            0 0 0 1px #ffffff inset,
+            0 0 0 1px #007acc,
+            0 0 16px rgba(0, 122, 204, 0.45);
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .seg-app {
+        background: #c9ece8;
+        border-color: rgba(0, 150, 136, 0.48);
+        color: #005f57;
+        box-shadow: 0 1px 4px rgba(0, 150, 136, 0.16);
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .seg-data {
+        background: #d0ead8;
+        border-color: rgba(0, 150, 136, 0.42);
+        color: #245f3a;
+        box-shadow: 0 1px 4px rgba(0, 150, 136, 0.14);
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .seg-nvs {
+        background: #ffe8ad;
+        border-color: rgba(0, 150, 136, 0.36);
+        color: #765300;
+        box-shadow: 0 1px 4px rgba(0, 150, 136, 0.13);
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-item.seg-item.vis-selected {
+        border-color: var(--app-light-color);
+        box-shadow:
+            0 0 0 1px #ffffff inset,
+            0 0 0 2px rgba(0, 150, 136, 0.55),
+            0 4px 14px rgba(0, 150, 136, 0.26);
+    }
+
+    /* timeline base */
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .partition-body,
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .partition-timeline {
+        background: #1e1e1e;
+        color: #d4d4d4;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .partition-body,
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .partition-timeline {
+        background: #ffffff;
+        color: #1f1f1f;
+    }
+
+    /* vis timeline */
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-timeline {
+        background: #1e1e1e;
+        color: #d4d4d4;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-timeline {
+        background: #ffffff;
+        color: #1f1f1f;
+    }
+
+    /* axis text */
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-time-axis .vis-text {
+        color: #b8b8b8;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-time-axis .vis-text {
+        color: #4a4a4a;
+    }
+
+    /* major title: FLASH ADDRESS SPACE */
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-time-axis .vis-text.vis-major {
+        color: #e0e0e0;
+        font-weight: 600;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-time-axis .vis-text.vis-major {
+        color: #222222;
+        font-weight: 600;
+    }
+
+    /* grid lines */
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-time-axis .vis-grid.vis-minor,
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-background .vis-grid {
+        border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-time-axis .vis-grid.vis-major {
+        border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-time-axis .vis-grid.vis-minor,
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-background .vis-grid {
+        border-color: rgba(0, 0, 0, 0.12);
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-time-axis .vis-grid.vis-major {
+        border-color: rgba(0, 0, 0, 0.28);
+    }
+
+    /* panels / rows */
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-panel,
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-labelset .vis-label,
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-foreground .vis-group {
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-panel,
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-labelset .vis-label,
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-foreground .vis-group {
+        border-color: rgba(0, 0, 0, 0.16);
+    }
+
+    /* left group labels */
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-labelset .vis-label {
+        background: #181818;
+        color: #d4d4d4;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-labelset .vis-label {
+        background: #f7f7f7;
+        color: #222222;
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .group-label-name {
+        color: #eeeeee;
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .group-label-meta {
+        color: #a8adb7;
+        opacity: 1;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .group-label-name {
+        color: #1f1f1f;
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .group-label-meta {
+        color: #5f6368;
+        opacity: 1;
+    }
+
+    /* selected timeline item */
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-item.seg-item.vis-selected {
+        border-color: #ffffff;
+        box-shadow:
+            0 0 0 1px #ffffff inset,
+            0 0 0 1px var(--app-dark-color),
+            0 0 18px rgba(0, 122, 204, 0.55);
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .vis-item.seg-item.vis-selected {
+        border-color: #000000;
+        box-shadow:
+            0 0 0 1px #ffffff inset,
+            0 0 0 1px var(--app-light-color),
+            0 0 18px rgba(0, 150, 136, 0.45);
+    }
+
+    /* bottom info */
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .partition-info {
+        color: #d4d4d4;
+        border-top-color: rgba(255, 255, 255, 0.18);
+    }
+
+    html[data-bs-theme=light] div[m-id="{{d.mId}}"] .partition-info {
+        color: #1f1f1f;
+        border-top-color: rgba(0, 0, 0, 0.12);
+    }
+
+    div[m-id="{{d.mId}}"] .vis-item.partition-overlap-bg {
+        border: none;
+        background:
+            repeating-linear-gradient(
+                90deg,
+                rgba(255, 77, 79, 0.18) 0,
+                rgba(255, 77, 79, 0.18) 12px,
+                rgba(255, 77, 79, 0.32) 12px,
+                rgba(255, 77, 79, 0.32) 24px
+            );
+        box-shadow:
+            inset 0 0 0 1px rgba(255, 77, 79, 0.45),
+            inset 0 0 18px rgba(255, 77, 79, 0.18);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    html[data-bs-theme=dark] div[m-id="{{d.mId}}"] .vis-item.partition-overlap-bg {
+        background:
+            repeating-linear-gradient(
+                90deg,
+                rgba(255, 77, 79, 0.20) 0,
+                rgba(255, 77, 79, 0.20) 12px,
+                rgba(255, 77, 79, 0.38) 12px,
+                rgba(255, 77, 79, 0.38) 24px
+            );
+    }
+
+    div[m-id="{{d.mId}}"] .vis-custom-time.partition-time-marker {
+        background-color: #ff9800;
+        width: 2px;
+        cursor: ew-resize;
+        z-index: 20;
+    }
+
+    div[m-id="{{d.mId}}"] .vis-custom-time.partition-time-marker::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -5px;
+        width: 12px;
+        height: 100%;
+    }
+
+    div[m-id="{{d.mId}}"] .vis-custom-time.partition-time-marker::after {
+        content: attr(title);
+        position: absolute;
+        top: 4px;
+        left: 6px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: #ff9800;
+        color: #111111;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+</style>
+<div m-id="{{d.mId}}" class="page-item">
+    <div class="partition-timeline"></div>
+    <div class="partition-info"></div>
+</div>

@@ -1,0 +1,62 @@
+.menu-line {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    white-space: nowrap;
+    font-family: "Lato", "Noto Sans SC";
+}
+
+.menu-line > div {
+    width: 20px;
+}
+
+.menu-line > label {
+    cursor: inherit;
+}
+
+.menu-line > label.text:before {
+    margin-left: 0;
+}
+
+/* codicon 全局规则会把整段 label 文字改成图标字体；菜单项只让 :before 用图标字体 */
+.menu-line > label.text[class*="codicon-"] {
+    font: inherit;
+    font-family: inherit;
+    display: inherit;
+    text-align: inherit;
+    text-rendering: inherit;
+    -webkit-font-smoothing: inherit;
+    -moz-osx-font-smoothing: inherit;
+}
+
+.menu-line > label.text[class*="codicon-"]:before {
+    font: normal normal normal 14px/1 codicon;
+    display: inline-block;
+    text-decoration: none;
+    text-rendering: auto;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin-right: 0.2em;
+    width: 1em;
+}
+
+.mixly-dropdown-menu {
+    width: fit-content;
+}
+
+.mixly-dropdown-menu > .tippy-box {
+    width: fit-content;
+    border: none !important;
+}
+
+.mixly-dropdown-menu > .tippy-box > .tippy-content {
+    margin: 0;
+    border: none;
+}
+
+.mixly-dropdown-menu .context-menu-list {
+    width: fit-content !important;
+    min-width: 5em;
+}

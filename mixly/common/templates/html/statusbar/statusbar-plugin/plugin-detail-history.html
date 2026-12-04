@@ -1,0 +1,300 @@
+<style>
+    div[m-id="{{d.mId}}"] {
+        --muh-bg: #f5f7fb;
+        --muh-panel: #ffffff;
+        --muh-panel-2: #f8fafc;
+        --muh-text: #1f2937;
+        --muh-subtext: #64748b;
+        --muh-border: #c9c9c9;
+        --muh-success: #16a34a;
+        --muh-warning: #d97706;
+        --muh-danger: #dc2626;
+        --muh-info: #0891b2;
+        --muh-shadow: 0 12px 30px rgba(15, 23, 42, .08);
+        --muh-radius: 3px;
+        overflow: hidden;
+        padding: 20px 20px 6px 40px;
+        width: fit-content;
+        height: fit-content;
+        margin: auto;
+        position: relative;
+    }
+
+    html[data-bs-theme="dark"] div[m-id="{{d.mId}}"] {
+        --muh-bg: #111827;
+        --muh-panel: #252525;
+        --muh-panel-2: #1e1e1e;
+        --muh-text: #e5e7eb;
+        --muh-subtext: #9ca3af;
+        --muh-border: rgba(128, 128, 128, 0.35);
+        --muh-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+    }
+
+    div[m-id="{{d.mId}}"]::before {
+        content: "";
+        position: absolute;
+        left: 24px;
+        top: 4px;
+        bottom: 4px;
+        width: 2px;
+        background: var(--muh-border);
+        border-radius: 999px;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-item {
+        position: relative;
+        margin-bottom: 14px;
+        max-width: 1000px;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-dot {
+        position: absolute;
+        left: -23px;
+        top: 19px;
+        width: 16px;
+        height: 16px;
+        border: 3px solid var(--muh-bg);
+        border-radius: 50%;
+        background: var(--theme-highlight-color);
+        box-shadow: 0 0 0 1px var(--muh-border);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-card {
+        background: var(--muh-panel);
+        border: 1px solid var(--muh-border);
+        border-radius: var(--muh-radius);
+        box-shadow: var(--muh-shadow);
+        overflow: hidden;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-card.downloaded {
+        /*border-color: var(--theme-highlight-color);*/
+        outline: 2px solid var(--theme-highlight-color);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-card.downloading {
+        outline: 2px solid var(--muh-warning);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-action-row .mixly-btn.is-loading {
+        opacity: .9;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-card-main {
+        padding: 15px 16px 13px;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-card-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-card-title {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        font-size: 16px;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-version {
+        color: var(--theme-highlight-color);
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-card-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        min-width: 118px;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-date {
+        color: var(--muh-subtext);
+        font-size: 12px;
+        white-space: nowrap;
+        margin-top: 2px;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-action-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-downloaded-badge {
+        display: inline-flex;
+        align-items: center;
+        height: 24px;
+        border-radius: 999px;
+        background: rgba(22, 163, 74, .13);
+        color: var(--theme-highlight-color);
+        padding: 0 8px;
+        font-size: 12px;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-summary {
+        margin: 9px 0 0;
+        color: var(--muh-subtext);
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-tag,
+    div[m-id="{{d.mId}}"] .muh-type {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        line-height: 1;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-tag {
+        color: var(--muh-subtext);
+        background: var(--muh-panel-2);
+        border: 1px solid var(--muh-border);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-type.feature {
+        background: rgba(37, 99, 235, .13);
+        color: var(--theme-highlight-color);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-type.fix {
+        background: rgba(22, 163, 74, .13);
+        color: var(--muh-success);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-type.optimize {
+        background: rgba(8, 145, 178, .13);
+        color: var(--muh-info);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-type.breaking {
+        background: rgba(220, 38, 38, .13);
+        color: var(--muh-danger);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-type.deprecated {
+        background: rgba(217, 119, 6, .13);
+        color: var(--muh-warning);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-card-toggle {
+        width: 100%;
+        border: 0;
+        border-top: 1px solid var(--muh-border);
+        background: var(--muh-panel-2);
+        color: var(--muh-subtext);
+        padding: 9px 14px;
+        cursor: pointer;
+        text-align: left;
+        font-size: 13px;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-card-toggle:hover {
+        color: var(--theme-highlight-color);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-detail {
+        display: none;
+        padding: 12px 16px 16px;
+        border-top: 1px solid var(--muh-border);
+        background: var(--muh-panel);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-card.open .muh-detail {
+        display: block;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-change-list {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muh-text);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-change-list > li {
+        list-style: auto;
+    }
+
+    div[m-id="{{d.mId}}"] .muh-empty {
+        display: none;
+        padding: 34px 20px;
+        text-align: center;
+        color: var(--muh-subtext);
+        background: var(--muh-panel);
+        border: 1px dashed var(--muh-border);
+        border-radius: var(--muh-radius);
+    }
+
+    div[m-id="{{d.mId}}"] .muh-empty.show {
+        display: block;
+    }
+</style>
+<div m-id="{{d.mId}}" class="page-item">
+    {{# layui.each(d.items, function(index, item) { }}
+        <article class="muh-item">
+            <span class="muh-dot"></span>
+            <div class="muh-card {{# if (item.downloaded) { }}downloaded{{# } }} {{# if (item.actionLoading) { }}downloading{{# } }}">
+                <div class="muh-card-main">
+                    <div class="muh-card-top">
+                        <div>
+                            <h2 class="muh-card-title">
+                                <span>{{ item.module }}</span>
+                                <span class="muh-version">v{{ item.version }}</span>
+                                <span class="muh-type {{ item.type }}">{{ item.typeText }}</span>
+                                {{# if (item.downloaded) { }}
+                                    <span class="muh-downloaded-badge">当前已下载</span>
+                                {{# } }}
+                            </h2>
+                            <p class="muh-summary">{{ item.summary }}</p>
+                        </div>
+                        <div class="muh-card-actions">
+                            <div class="muh-date">{{ item.date }}</div>
+                            <div class="muh-action-row">
+                                {{# if (!item.downloaded) { }}
+                                    <button type="button" class="mixly-btn mixly-btn-primary mixly-btn-md {{# if (item.actionDisabled) { }}disabled{{# } }} {{# if (item.actionLoading) { }}is-loading{{# } }}" data-version="{{ item.version }}" data-action="{{ item.actionType }}" {{# if (item.actionDisabled) { }}disabled{{# } }}>
+                                        <i class="{{ item.iconClass }}"></i><span>{{ item.downloadText }}</span>
+                                    </button>
+                                {{# } }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="muh-tags">
+                        {{# layui.each(item.tags, function(tagIndex, tag) { }}
+                            <span class="muh-tag"># {{ tag.label }}</span>
+                        {{# }); }}
+                    </div>
+                </div>
+                <button class="muh-card-toggle">查看更新内容</button>
+                <div class="muh-detail">
+                    <ol class="muh-change-list">
+                        {{# layui.each(item.changes, function(changeIndex, change) { }}
+                            <li>{{ change.text }}</li>
+                        {{# }); }}
+                    </ol>
+                </div>
+            </div>
+        </article>
+    {{# }); }}
+</div>

@@ -1,0 +1,506 @@
+/* 一些按钮样式 */
+.m-btn:after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, #666 10%, transparent 10.01%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(10, 10);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.5s;
+}
+
+.m-btn:active:after {
+    transform: scale(0, 0);
+    opacity: 0.3;
+    transition: 0s;
+}
+
+.m-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.tab-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+html[data-bs-theme=light] .self-adaption-btn {
+    background-color: var(--app-light-color) !important;
+    border-color: var(--app-light-color) !important;
+}
+
+html[data-bs-theme=dark] .self-adaption-btn {
+    background-color: var(--app-dark-color) !important;
+    border-color: var(--app-dark-color) !important;
+}
+
+.statusbar-btn {
+    margin-left: 5px;
+    border-radius: 5px;
+}
+
+.statusbar-btn:hover {
+    background-color: rgba(90, 93, 94, 0.31) !important;
+}
+
+html[data-bs-theme=light] .statusbar-btn {
+    background-color: #f8f8f8;
+    color: #000;
+}
+
+html[data-bs-theme=dark] .statusbar-btn {
+    background-color: #252526;
+    color: #fff;
+}
+
+:root {
+    --mixly-btn-radius: 2px;
+    --mixly-btn-radius-compact: 2px;
+    --mixly-btn-border-width: 1px;
+    --mixly-btn-font-weight: 500;
+    --mixly-btn-transition: 80ms ease-out;
+
+    --mixly-btn-lg-height: 28px;
+    --mixly-btn-md-height: 26px;
+    --mixly-btn-sm-height: 22px;
+
+    --mixly-btn-lg-font-size: 13px;
+    --mixly-btn-md-font-size: 12px;
+    --mixly-btn-sm-font-size: 11px;
+
+    --mixly-btn-lg-padding-x: 12px;
+    --mixly-btn-md-padding-x: 10px;
+    --mixly-btn-sm-padding-x: 8px;
+
+    --mixly-btn-gap: 5px;
+}
+
+/* =========================
+ * Mixly Light
+ * ========================= */
+html[data-bs-theme=light]:root {
+    --mixly-btn-primary: #009688;
+    --mixly-btn-primary-hover: #00897b;
+    --mixly-btn-primary-active: #00796b;
+    --mixly-btn-primary-border: #00897b;
+
+    --mixly-btn-bg: #f3f3f3;
+    --mixly-btn-bg-hover: #e8e8e8;
+    --mixly-btn-bg-active: #dcdcdc;
+    --mixly-btn-border: #c8c8c8;
+    --mixly-btn-border-hover: #b6b6b6;
+
+    --mixly-btn-text: #333333;
+    --mixly-btn-text-muted: #6a6a6a;
+
+    --mixly-btn-ghost-hover: rgb(0 0 0 / 6%);
+    --mixly-btn-ghost-active: rgb(0 0 0 / 10%);
+
+    --mixly-btn-selected-bg: rgb(0 150 136 / 16%);
+    --mixly-btn-selected-border: rgb(0 150 136 / 50%);
+
+    --mixly-btn-disabled-bg: #e5e5e5;
+    --mixly-btn-disabled-border: #d0d0d0;
+    --mixly-btn-disabled-text: #9a9a9a;
+
+    --mixly-btn-success: #16825d;
+    --mixly-btn-success-hover: #13734f;
+    --mixly-btn-success-active: #0f6443;
+
+    --mixly-btn-danger: #c42b1c;
+    --mixly-btn-danger-hover: #a82518;
+    --mixly-btn-danger-active: #8f1f14;
+    --mixly-btn-danger-soft: rgb(196 43 28 / 9%);
+    --mixly-btn-danger-soft-hover: rgb(196 43 28 / 14%);
+
+    --mixly-btn-focus: 0 0 0 1px #ffffff, 0 0 0 3px rgb(0 150 136 / 38%);
+}
+
+/* ========================
+ * Mixly Dark
+ * ======================== */
+html[data-bs-theme=dark]:root {
+    --mixly-btn-primary: #007acc;
+    --mixly-btn-primary-hover: #1177bb;
+    --mixly-btn-primary-active: #005a9e;
+    --mixly-btn-primary-border: #007acc;
+
+    --mixly-btn-bg: #3a3d41;
+    --mixly-btn-bg-hover: #45494e;
+    --mixly-btn-bg-active: #2f3337;
+    --mixly-btn-border: #4a4d50;
+    --mixly-btn-border-hover: #5a5d60;
+
+    --mixly-btn-text: #cccccc;
+    --mixly-btn-text-muted: #9d9d9d;
+
+    --mixly-btn-ghost-hover: rgb(255 255 255 / 8%);
+    --mixly-btn-ghost-active: rgb(255 255 255 / 12%);
+
+    --mixly-btn-selected-bg: rgb(0 122 204 / 22%);
+    --mixly-btn-selected-border: rgb(0 122 204 / 60%);
+
+    --mixly-btn-disabled-bg: #2d2d2d;
+    --mixly-btn-disabled-border: #3a3a3a;
+    --mixly-btn-disabled-text: #6f6f6f;
+
+    --mixly-btn-success: #16825d;
+    --mixly-btn-success-hover: #1f946b;
+    --mixly-btn-success-active: #0f6d4d;
+
+    --mixly-btn-danger: #c42b1c;
+    --mixly-btn-danger-hover: #d13438;
+    --mixly-btn-danger-active: #a1260d;
+    --mixly-btn-danger-soft: rgb(196 43 28 / 15%);
+    --mixly-btn-danger-soft-hover: rgb(196 43 28 / 22%);
+
+    --mixly-btn-focus: 0 0 0 1px #1e1e1e, 0 0 0 3px rgb(0 122 204 / 55%);
+}
+
+/* ========================
+ * Base
+ * ======================== */
+.mixly-btn {
+    --mixly-btn-height: var(--mixly-btn-md-height);
+    --mixly-btn-font-size-current: var(--mixly-btn-md-font-size);
+    --mixly-btn-padding-x-current: var(--mixly-btn-md-padding-x);
+
+    --btn-fg: var(--mixly-btn-text);
+    --btn-bg: var(--mixly-btn-bg);
+    --btn-border: var(--mixly-btn-border);
+
+    --btn-hover-fg: var(--btn-fg);
+    --btn-hover-bg: var(--mixly-btn-bg-hover);
+    --btn-hover-border: var(--mixly-btn-border-hover);
+
+    --btn-active-fg: var(--btn-hover-fg);
+    --btn-active-bg: var(--mixly-btn-bg-active);
+    --btn-active-border: var(--btn-hover-border);
+
+    box-sizing: border-box;
+    appearance: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--mixly-btn-gap);
+
+    height: var(--mixly-btn-height);
+    min-width: var(--mixly-btn-height);
+    padding: 0 var(--mixly-btn-padding-x-current);
+
+    border: var(--mixly-btn-border-width) solid var(--btn-border);
+    border-radius: var(--mixly-btn-radius);
+
+    font-size: var(--mixly-btn-font-size-current);
+    font-weight: var(--mixly-btn-font-weight);
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+    text-decoration: none;
+
+    color: var(--btn-fg);
+    background-color: var(--btn-bg);
+    background-image: none;
+
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    box-shadow: none;
+    transform: none;
+
+    transition:
+        color var(--mixly-btn-transition),
+        background-color var(--mixly-btn-transition),
+        border-color var(--mixly-btn-transition),
+        opacity var(--mixly-btn-transition);
+}
+
+.mixly-btn:not(:disabled):not(.disabled):not(.is-disabled):hover {
+    color: var(--btn-hover-fg);
+    background-color: var(--btn-hover-bg);
+    border-color: var(--btn-hover-border);
+}
+
+.mixly-btn:not(:disabled):not(.disabled):not(.is-disabled):active,
+.mixly-btn:not(:disabled):not(.disabled):not(.is-disabled).is-active {
+    color: var(--btn-active-fg);
+    background-color: var(--btn-active-bg);
+    border-color: var(--btn-active-border);
+}
+
+.mixly-btn:focus-visible {
+    box-shadow: var(--mixly-btn-focus);
+}
+
+.mixly-btn:disabled,
+.mixly-btn.disabled,
+.mixly-btn.is-disabled {
+    color: var(--mixly-btn-disabled-text) !important;
+    background-color: var(--mixly-btn-disabled-bg) !important;
+    border-color: var(--mixly-btn-disabled-border) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    opacity: 1;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ========================
+ * Sizes
+ * ======================== */
+.mixly-btn-lg {
+    --mixly-btn-height: var(--mixly-btn-lg-height);
+    --mixly-btn-font-size-current: var(--mixly-btn-lg-font-size);
+    --mixly-btn-padding-x-current: var(--mixly-btn-lg-padding-x);
+}
+
+.mixly-btn-md {
+    --mixly-btn-height: var(--mixly-btn-md-height);
+    --mixly-btn-font-size-current: var(--mixly-btn-md-font-size);
+    --mixly-btn-padding-x-current: var(--mixly-btn-md-padding-x);
+}
+
+.mixly-btn-sm {
+    --mixly-btn-height: var(--mixly-btn-sm-height);
+    --mixly-btn-font-size-current: var(--mixly-btn-sm-font-size);
+    --mixly-btn-padding-x-current: var(--mixly-btn-sm-padding-x);
+}
+
+/* ========================
+ * Primary Button
+ * ======================== */
+.mixly-btn-primary {
+    --btn-fg: #ffffff;
+    --btn-bg: var(--mixly-btn-primary);
+    --btn-border: var(--mixly-btn-primary-border);
+
+    --btn-hover-fg: #ffffff;
+    --btn-hover-bg: var(--mixly-btn-primary-hover);
+    --btn-hover-border: var(--mixly-btn-primary-hover);
+
+    --btn-active-fg: #ffffff;
+    --btn-active-bg: var(--mixly-btn-primary-active);
+    --btn-active-border: var(--mixly-btn-primary-active);
+}
+
+/* ========================
+ * Secondary Button
+ * ======================== */
+.mixly-btn-secondary {
+    --btn-fg: var(--mixly-btn-text);
+    --btn-bg: var(--mixly-btn-bg);
+    --btn-border: var(--mixly-btn-border);
+
+    --btn-hover-fg: var(--mixly-btn-text);
+    --btn-hover-bg: var(--mixly-btn-bg-hover);
+    --btn-hover-border: var(--mixly-btn-border-hover);
+
+    --btn-active-fg: var(--mixly-btn-text);
+    --btn-active-bg: var(--mixly-btn-bg-active);
+    --btn-active-border: var(--mixly-btn-border-hover);
+}
+
+/* ========================
+ * Outline
+ * ======================== */
+.mixly-btn-outline {
+    --btn-fg: var(--mixly-btn-primary);
+    --btn-bg: transparent;
+    --btn-border: var(--mixly-btn-primary);
+
+    --btn-hover-fg: #ffffff;
+    --btn-hover-bg: var(--mixly-btn-primary);
+    --btn-hover-border: var(--mixly-btn-primary);
+
+    --btn-active-fg: #ffffff;
+    --btn-active-bg: var(--mixly-btn-primary-active);
+    --btn-active-border: var(--mixly-btn-primary-active);
+}
+
+/* ========================
+ * Ghost / Toolbar Button
+ * ======================== */
+.mixly-btn-ghost {
+    --btn-fg: var(--mixly-btn-text);
+    --btn-bg: transparent;
+    --btn-border: transparent;
+
+    --btn-hover-fg: var(--mixly-btn-text);
+    --btn-hover-bg: var(--mixly-btn-ghost-hover);
+    --btn-hover-border: transparent;
+
+    --btn-active-fg: var(--mixly-btn-text);
+    --btn-active-bg: var(--mixly-btn-ghost-active);
+    --btn-active-border: transparent;
+}
+
+/* ========================
+ * Success
+ * ======================== */
+.mixly-btn-success {
+    --btn-fg: #ffffff;
+    --btn-bg: var(--mixly-btn-success);
+    --btn-border: var(--mixly-btn-success);
+
+    --btn-hover-fg: #ffffff;
+    --btn-hover-bg: var(--mixly-btn-success-hover);
+    --btn-hover-border: var(--mixly-btn-success-hover);
+
+    --btn-active-fg: #ffffff;
+    --btn-active-bg: var(--mixly-btn-success-active);
+    --btn-active-border: var(--mixly-btn-success-active);
+}
+
+/* ========================
+ * Danger
+ * ======================== */
+.mixly-btn-danger {
+    --btn-fg: #ffffff;
+    --btn-bg: var(--mixly-btn-danger);
+    --btn-border: var(--mixly-btn-danger);
+
+    --btn-hover-fg: #ffffff;
+    --btn-hover-bg: var(--mixly-btn-danger-hover);
+    --btn-hover-border: var(--mixly-btn-danger-hover);
+
+    --btn-active-fg: #ffffff;
+    --btn-active-bg: var(--mixly-btn-danger-active);
+    --btn-active-border: var(--mixly-btn-danger-active);
+}
+
+/* ========================
+ * Danger Outline
+ * ======================== */
+.mixly-btn-danger-outline {
+    --btn-fg: var(--mixly-btn-danger);
+    --btn-bg: transparent;
+    --btn-border: var(--mixly-btn-danger);
+
+    --btn-hover-fg: var(--mixly-btn-danger-hover);
+    --btn-hover-bg: var(--mixly-btn-danger-soft-hover);
+    --btn-hover-border: var(--mixly-btn-danger-hover);
+
+    --btn-active-fg: var(--mixly-btn-danger-active);
+    --btn-active-bg: var(--mixly-btn-danger-soft);
+    --btn-active-border: var(--mixly-btn-danger-active);
+}
+
+/* ========================
+ * Selected / Pressed
+ * ======================== */
+.mixly-btn.is-selected,
+.mixly-btn[aria-pressed="true"] {
+    color: var(--mixly-btn-primary);
+    background-color: var(--mixly-btn-selected-bg);
+    border-color: var(--mixly-btn-selected-border);
+}
+
+.mixly-btn-primary.is-selected,
+.mixly-btn-primary[aria-pressed="true"] {
+    color: #ffffff;
+    background-color: var(--mixly-btn-primary-active);
+    border-color: var(--mixly-btn-primary-active);
+}
+
+/* ========================
+ * Icons
+ * ======================== */
+.mixly-btn > i,
+.mixly-btn > svg,
+.mixly-btn > .layui-icon,
+.mixly-btn > .fa,
+.mixly-btn > .mixly-btn-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 1em;
+    min-width: 1em;
+    height: 1em;
+
+    font-size: 1em;
+    line-height: 1;
+}
+
+.mixly-btn > svg {
+    pointer-events: none;
+}
+
+/* Icon Only */
+.mixly-btn-icon-only {
+    width: var(--mixly-btn-height);
+    min-width: var(--mixly-btn-height);
+    padding: 0;
+}
+
+.mixly-btn-icon-only.mixly-btn-lg {
+    width: var(--mixly-btn-lg-height);
+}
+
+.mixly-btn-icon-only.mixly-btn-md {
+    width: var(--mixly-btn-md-height);
+}
+
+.mixly-btn-icon-only.mixly-btn-sm {
+    width: var(--mixly-btn-sm-height);
+}
+
+/* ========================
+ * Button Group
+ * ======================== */
+.mixly-btn-group {
+    display: inline-flex;
+    align-items: center;
+}
+
+.mixly-btn-group > .mixly-btn {
+    position: relative;
+    border-radius: 0;
+    margin-left: -1px;
+}
+
+.mixly-btn-group > .mixly-btn:hover,
+.mixly-btn-group > .mixly-btn:focus-visible,
+.mixly-btn-group > .mixly-btn.is-active,
+.mixly-btn-group > .mixly-btn.is-selected,
+.mixly-btn-group > .mixly-btn[aria-pressed="true"] {
+    z-index: 1;
+}
+
+.mixly-btn-group > .mixly-btn:first-child {
+    margin-left: 0;
+    border-top-left-radius: var(--mixly-btn-radius);
+    border-bottom-left-radius: var(--mixly-btn-radius);
+}
+
+.mixly-btn-group > .mixly-btn:last-child {
+    border-top-right-radius: var(--mixly-btn-radius);
+    border-bottom-right-radius: var(--mixly-btn-radius);
+}
+
+/* ========================
+ * Utils
+ * ======================== */
+.mixly-btn-block {
+    width: 100%;
+}
+
+.mixly-btn-text-hide {
+    width: var(--mixly-btn-height);
+    padding-inline: 0;
+}
+
+.mixly-btn-text-hide .mixly-btn-label {
+    display: none;
+}

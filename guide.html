@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用指南 · LetuRobot</title>
+<style>
+  :root{--bg:#0b1220;--card:#141c2c;--line:#233043;--fg:#e8eef8;--mut:#8b9cb5;--acc:#2f7cf6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 24px 90px}
+  a{color:#6fa8ff}
+  h1{font-size:26px;margin:0 0 8px}
+  .sub{color:var(--mut);margin-bottom:32px}
+  h2{font-size:17px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--acc)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0}
+  code{background:#0a1424;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:Consolas,monospace;font-size:13px;color:#9fd0ff}
+  pre{background:#0a1424;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-family:Consolas,monospace;font-size:13px;color:#bfe0ff}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#182236;color:#a9c2e0;font-weight:600}
+  ol,ul{padding-left:22px}
+  li{margin:6px 0}
+  .q{font-weight:700;color:#ffd479;margin-top:18px}
+  .a{color:#c9d6e8}
+  .note{font-size:13px;color:#e8c27a;background:#221c10;border:1px solid #3d3218;border-radius:10px;padding:12px 14px;margin:14px 0}
+  .back{display:inline-block;margin-bottom:20px;color:var(--mut);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 返回首页</a>
+  <h1>使用指南</h1>
+  <div class="sub">LetuRobot ESP32-S3（N8R2：8MB Flash + 2MB PSRAM）· MicroPython v1.27.0</div>
+
+  <h2>1. 环境要求</h2>
+  <ul>
+    <li>浏览器：<b>Chrome / Edge</b>（Chromium 内核）。Safari 和多数国产浏览器不支持 WebSerial / Web Bluetooth</li>
+    <li>打开本站在线编程即可，<b>不需要安装任何软件</b>；但烧固件和下载程序要接 USB 数据线（能传数据的线，充电线不行）</li>
+    <li>电脑需要安装 CH343 串口驱动（多数 Windows 能自动识别，设备管理器里应出现 <code>USB-Enhanced-SERIAL CH343 (COMx)</code>）</li>
+  </ul>
+
+  <h2>2. 第一次使用：先烧固件</h2>
+  <div class="card">
+    <b>方法 A：在在线编程里烧（推荐）</b>
+    <ol>
+      <li>打开「在线编程」→ 右上角板卡确认是 <b>LetuRobot ESP32-S3</b></li>
+      <li>点工具栏 <b>初始化固件</b> → 选择串口（CH343 那个 COM 口）</li>
+      <li>等待走完：写入 <code>0x0</code> 固件 1.69MB + <code>0x3A0000</code> 字库 333KB，看到全绿即成功</li>
+      <li>烧完手动按一下板子的 RST 键（烧录配置是 <code>--after=no_reset</code>，不会自动重启）</li>
+    </ol>
+  </div>
+  <div class="card">
+    <b>方法 B：离线版米思齐</b> — 板卡下拉选 <code>LetuRobot_esp32s3</code>，点「初始化固件」，同样要按 RST。
+  </div>
+  <div class="note">
+    固件自带 <code>letu</code> 模块（C 实现），可以这样验证：串口 REPL 里敲
+    <code>import letu</code> → 无报错；<code>letu.motor(1,25)</code> → M1 轮子慢转。
+  </div>
+
+  <h2>3. 写程序并下载到板子</h2>
+  <ol>
+    <li>在「在线编程」里点「文本」模式，或直接用积木拼</li>
+    <li>写好以后，点编辑器右下角 <b>⬇ 下载程序</b>（或首页的「下载程序」卡片）</li>
+    <li>选 <b>① 串口上传</b> → 连接串口 → 选文件上传；或选 <b>② 蓝牙上传</b> 走无线</li>
+    <li>上传完成后板子会自动重启并执行 <code>main.py</code></li>
+  </ol>
+
+  <h2>4. 蓝牙下载模式怎么进</h2>
+  <div class="card">
+    <ol>
+      <li>板子<b>断电</b></li>
+      <li><b>按住「确定/返回」键（GPIO46）不放</b>，再上电</li>
+      <li>松手 —— 串口会打印「进入 BLE 下载模式」，蓝牙设备名是 <code>LETU-S3</code></li>
+      <li>网页点「连接蓝牙设备」→ 选 <code>LETU-S3</code> → 上传</li>
+    </ol>
+    也可以在 REPL 里手动执行 <code>import ble_dl; ble_dl.run()</code> 进入该模式。
+  </div>
+
+  <h2>5. 硬件引脚表</h2>
+  <table>
+    <tr><th>功能</th><th>引脚</th><th>说明</th></tr>
+    <tr><td>电机 M1</td><td>IN1=5, IN2=6</td><td>PWM 1kHz / 8bit，两路全高 = 刹车</td></tr>
+    <tr><td>电机 M2</td><td>IN1=7, IN2=38</td><td>同上</td></tr>
+    <tr><td>电机 M3</td><td>IN1=21, IN2=10</td><td>同上</td></tr>
+    <tr><td>电机 M4</td><td>IN1=11, IN2=12</td><td>同上</td></tr>
+    <tr><td>LED</td><td>42</td><td>高电平亮（<code>letu.blink(42,n,ms)</code>）</td></tr>
+    <tr><td>蜂鸣器</td><td>45</td><td>strapping 脚，不要在上电瞬间拉低</td></tr>
+    <tr><td>按键</td><td>48 / 46 / 0</td><td>上下 / 确定返回 / 上，INPUT_PULLUP，低电平有效</td></tr>
+    <tr><td>光电 A 组</td><td>1 / 2 / 3 / 4</td><td>ADC1</td></tr>
+    <tr><td>光电 B 组</td><td>17 / 18 / 19 / 20</td><td>19/20 与 USB 共用，占用后 USB 下载不可用</td></tr>
+    <tr><td>编码器</td><td>{13,14} {15,16} {36,35} {40,39}</td><td>PCNT 四路，AB 相可交换</td></tr>
+    <tr><td>串口</td><td>43 / 44</td><td>UART0，接 CH343</td></tr>
+  </table>
+
+  <h2>6. 常见问题</h2>
+
+  <div class="q">Q：点了「初始化固件」一直卡住或提示 Failed to connect</div>
+  <div class="a">A：CH343 的手动复位时机问题。做法：<b>按住 BOOT 键 → 点一下 RST → 松开 BOOT</b>，再立刻点烧录。另外先关掉所有占串口的程序（串口监视器、XCOM、Arduino IDE）。</div>
+
+  <div class="q">Q：烧完灯不闪、板子像没反应</div>
+  <div class="a">A：烧录带全片擦除（<code>-e</code>），<code>main.py</code> 会被一起擦掉，板子停在 <code>&gt;&gt;&gt;</code> 等你输入是正常现象。先手动敲 <code>letu.blink(42,5,1000)</code> 验证，再去「下载程序」写入 main.py。</div>
+
+  <div class="q">Q：打开在线编程一片白屏</div>
+  <div class="a">A：按 <code>Ctrl+Shift+R</code> 强制刷新（清掉旧 Service Worker 缓存）；仍不行就用无痕窗口打开，确认是浏览器缓存问题而不是站点问题。</div>
+
+  <div class="q">Q：蓝牙搜不到 LETU-S3</div>
+  <div class="a">A：三件事依次查：① 板子是否真进了下载模式（按 GPIO46 上电，串口能看到打印）；② 电脑蓝牙是否开启、是否支持 BLE（老式蓝牙适配器只支持经典蓝牙，扫不到）；③ 网页是否 https 打开 —— http 下浏览器直接禁用 Web Bluetooth。</div>
+
+  <div class="q">Q：串口上传失败，日志里 waiting 超时</div>
+  <div class="a">A：多半是板子不在 REPL 状态（比如正在跑死循环程序）。按一下 RST 让程序停下，重新点上传；仍失败就把日志发我。</div>
+
+  <div class="q">Q：能不能不用电脑、手机上打开？</div>
+  <div class="a">A：可以打开页面，但 WebSerial / Web Bluetooth 在手机浏览器基本都被禁（安卓 Chrome 也不支持 WebSerial）。下载程序这一步必须在电脑上做。</div>
+</div>
+</body>
+</html>
