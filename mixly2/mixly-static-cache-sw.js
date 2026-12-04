@@ -21,7 +21,7 @@
 'use strict';
 
 /** bump 此版本可在发版后丢弃整库旧缓存（与 ?v= 失效互补） */
-var CACHE_VERSION = 'mixly-static-v60';
+var CACHE_VERSION = 'mixly-static-v61';
 var CACHE_NAME = CACHE_VERSION;
 /** 壳层与 iframe 同时请求同一 pathname 时合并为一次网络 fetch */
 var _inflightFetch = Object.create(null);
@@ -60,6 +60,8 @@ var CACHE_FIRST_RULES = [
  * 且不写入 Cache Storage，避免旧版本被锁死。
  */
 var ALWAYS_NETWORK_RULES = [
+    /^\/index\.html$/,
+    /^\/$/,
     /^\/boards\/default\/[^/]+\/index\.xml$/,
     /^\/boards\/default\/[^/]+\/board\.json$/,
     /^\/boards\/default\/[^/]+\/block\/.+\.js$/,
