@@ -63,3 +63,11 @@
     background-size: 100% auto;
   
 }
+#LetuRobot_cat10.blocklyTreeRow > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/OLED.png') no-repeat;
+    background-size: 100% auto;
+}
+#LetuRobot_cat10.blocklyTreeRow.blocklyTreeSelected > div.blocklyTreeRowContentContainer > span.blocklyTreeIcon{
+    background:url('../media/OLED.png') no-repeat;
+    background-size: 100% auto;
+}
