@@ -280,6 +280,68 @@ var ONEBUTTON_MODE = {
     attachDuringLongPress: 'attachDuringLongPress'
 };
 
+// ---------- 按键动作检测（无阻塞轮询） ----------
+// 类定义只在第一次用到时输出一次（definitions_ 同 key 覆盖，不会重复）。
+// poll() 每次调用立即返回，绝不 sleep，所以放在 while 循环里跑电机也不会卡。
+var LETU_KEY_CLASS = [
+    'class _LetuKey:',
+    '    def __init__(self, pin, long_ms=600, double_ms=350, debounce_ms=20):',
+    '        self.pin = machine.Pin(pin, machine.Pin.IN, machine.Pin.PULL_UP)',
+    '        self.long_ms = long_ms',
+    '        self.double_ms = double_ms',
+    '        self.debounce_ms = debounce_ms',
+    '        self._raw = (self.pin.value() == 0)',
+    '        self._raw_t = time.ticks_ms()',
+    '        self._down_t = self._raw_t',
+    '        self._up_t = 0',
+    '        self._n = 0',
+    '        self._long_hit = False',
+    '',
+    '    def poll(self):',
+    '        now = time.ticks_ms()',
+    '        down = (self.pin.value() == 0)',
+    '        if down != self._raw and time.ticks_diff(now, self._raw_t) >= self.debounce_ms:',
+    '            self._raw_t = now',
+    '            self._raw = down',
+    '            if down:',
+    '                self._down_t = now',
+    '                self._long_hit = False',
+    '                self._n += 1',
+    '            else:',
+    '                self._up_t = now',
+    '                if self._long_hit:',
+    '                    self._n = 0',
+    '        if self._raw:',
+    '            if time.ticks_diff(now, self._down_t) >= self.long_ms:',
+    '                self._long_hit = True',
+    '                self._n = 0',
+    '                return "hold"',
+    '            return None',
+    '        if self._n >= 2:',
+    '            self._n = 0',
+    '            return "double"',
+    '        if self._n == 1 and time.ticks_diff(now, self._up_t) > self.double_ms:',
+    '            self._n = 0',
+    '            return "click"',
+    '        return None'
+].join('\n');
+
+Blockly.Python.forBlock['LetuKeyAction'] = function (block) {
+    letu_prelude(['time', 'machine']);
+    var pin = letu_f(block, 'PIN', '46');
+    var evt = letu_f(block, 'EVENT', 'click');
+    var vname = '_k' + pin;
+    var g = Blockly.Python;
+    try {
+        g.definitions_['letu_key_cls'] = LETU_KEY_CLASS;
+        g.definitions_['letu_key_' + pin] = vname + ' = _LetuKey(' + pin + ')';
+    } catch (e) { }
+    var branch = Blockly.Python.statementToCode(block, 'DO');
+    var code = 'if ' + vname + '.poll() == "' + evt + '":\n';
+    code += branch ? branch : '  pass\n';
+    return code;
+};
+
 Blockly.Python.forBlock['OneButton_interrupt1'] = function () {
     var pin = letu_f(this, 'PIN', '48');
     var mode = letu_f(this, 'mode', 'attachClick');

@@ -232,7 +232,41 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         }
     };
 
-    //多功能按键
+    // 按键动作检测（无阻塞轮询版）：D46/D48，单击 / 双击 / 长按中
+    // 为什么不用 onebutton.py：它的回调要靠主循环不停 tick，attachDuringLongPress
+    // 在按住期间每 tick 都触发一次，学生一放进循环就把屏幕刷爆；而且 tick 只在
+    // 积木所在位置调一次，不放循环里永远不响应。这里改成"执行到就查一次"，
+    // 只读一个引脚 + 比一次时间戳，几十微秒返回，不占电机/编码器/巡线。
+    Blockly.Blocks.LetuKeyAction = {
+        init: function () {
+            this.setColour("#d2691e");
+            this.appendDummyInput()
+                .setAlign(Blockly.ALIGN_LEFT)
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/ACT.png", 20, 20, "*"))
+                .appendField("按键动作检测")
+                .appendField(new Blockly.FieldDropdown([
+                    ["D46", "46"],
+                    ["D48", "48"]
+                ]), "PIN")
+                .appendField(new Blockly.FieldDropdown([
+                    ["单击", "click"],
+                    ["双击", "double"],
+                    ["长按中", "hold"]
+                ]), "EVENT");
+            this.appendStatementInput("DO")
+                .appendField("执行");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true, null);
+            this.setNextStatement(true, null);
+            this.setTooltip("非阻塞：执行到这块只读一次引脚、比一次时间（几十微秒），不会耽误电机、编码器、巡线。" +
+                "\n必须放在「重复执行」循环里，每轮判断一次。" +
+                "\nD46 在菜单里是确定键（长按返回上一层），任务运行期间菜单不读键，可以放心用来检测；D48 是「下」键，同理。" +
+                "\n长按中：按住超过 600ms 起，每轮循环都满足，松手即停。");
+            this.setHelpUrl("");
+        }
+    };
+
+    //多功能按键（旧块，工具箱已隐藏，保留定义是为了老程序还能正常加载）
     Blockly.Blocks.OneButton_interrupt1 = {
         init: function () {
 
