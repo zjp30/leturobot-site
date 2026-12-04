@@ -152,6 +152,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         init: function () {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/lamp.png", 20, 20, "*"))
                 .appendField("读取模拟光电值_A组  #")
                 .appendField(new Blockly.FieldDropdown([
                     ["1", "0"],
@@ -221,6 +222,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         init: function () {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/lamp.png", 20, 20, "*"))
                 .appendField("读取模拟光电值_B组  #")
                 .appendField(new Blockly.FieldDropdown([
                     ["17", "0"],
