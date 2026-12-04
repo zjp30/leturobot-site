@@ -17,7 +17,7 @@ jobs:
 
       - name: Clone source repo
         run: |
-          git clone --depth 1 https://github.com/zjp30/leturobot.git /tmp/src
+          git clone --depth 1 https://x-access-token:${{ secrets.SRC_TOKEN }}@github.com/zjp30/leturobot.git /tmp/src
 
       - name: Mirror files
         run: |
