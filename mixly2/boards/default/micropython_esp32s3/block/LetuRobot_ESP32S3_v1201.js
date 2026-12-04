@@ -242,7 +242,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
             this.setColour("#d2691e");
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField(new Blockly.FieldImage(mediaDirPath + "/ACT.png", 20, 20, "*"))
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/dot.png", 20, 20, "*"))
                 .appendField("按键动作检测")
                 .appendField(new Blockly.FieldDropdown([
                     ["D48", "48"],
@@ -269,7 +269,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
             this.setColour("#d2691e");
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField(new Blockly.FieldImage(mediaDirPath + "/ACT.png", 20, 20, "*"))
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/dot.png", 20, 20, "*"))
                 .appendField("按键动作检测")
                 .appendField(new Blockly.FieldDropdown([
                     ["D48", "48"],
@@ -3038,7 +3038,7 @@ Blockly.Blocks.mec_runDistanceLine = {
         init: function () {
             this.setColour("#795e05");
             this.appendDummyInput("")
-                .appendField(new Blockly.FieldImage(mediaDirPath + 'icon.svg', 32, 32, '*'))
+                .appendField(new Blockly.FieldImage(mediaDirPath + '/PS2_game.png', 20, 20, '*'))
             this.appendValueInput("gamepad_mac", String)
                 .appendField(Blockly.Msg.CODEXPAD_MAC_ADDRESS)
             this.setOutput(false);
@@ -3054,7 +3054,7 @@ Blockly.Blocks.mec_runDistanceLine = {
         init: function () {
             this.setColour("#886904");
             this.appendDummyInput("")
-                .appendField(new Blockly.FieldImage(mediaDirPath + 'icon.svg', 24, 24, '*'))
+                .appendField(new Blockly.FieldImage(mediaDirPath + '/PS2_game.png', 20, 20, '*'))
             this.appendDummyInput("")
                 .appendField(Blockly.Msg.CODEXPAD_BUTTON_GROUP)
                 .appendField(new Blockly.FieldDropdown([
@@ -3112,7 +3112,7 @@ Blockly.Blocks.mec_runDistanceLine = {
         init: function () {
             this.setColour("#94740a");
             this.appendDummyInput("")
-                .appendField(new Blockly.FieldImage(mediaDirPath + 'icon.svg', 24, 24, '*'))
+                .appendField(new Blockly.FieldImage(mediaDirPath + '/PS2_game.png', 20, 20, '*'))
             this.appendDummyInput("")
                 .appendField(Blockly.Msg.CODEXPAD_IS_CONNECTED)
             this.setOutput(true);
@@ -3127,7 +3127,7 @@ Blockly.Blocks.mec_runDistanceLine = {
         init: function () {
             this.setColour("#977810");
             this.appendDummyInput("")
-                .appendField(new Blockly.FieldImage(mediaDirPath + 'icon.svg', 24, 24, '*'))
+                .appendField(new Blockly.FieldImage(mediaDirPath + '/PS2_game.png', 20, 20, '*'))
             this.appendDummyInput("")
                 .appendField(Blockly.Msg.CODEXPAD_REFLUSH)
             this.setOutput(false);
@@ -3143,7 +3143,7 @@ Blockly.Blocks.mec_runDistanceLine = {
         init: function () {
             this.setColour("#997c1c");
             this.appendDummyInput("")
-                .appendField(new Blockly.FieldImage(mediaDirPath + 'icon.svg', 24, 24, '*'))
+                .appendField(new Blockly.FieldImage(mediaDirPath + '/PS2_game.png', 20, 20, '*'))
             this.appendDummyInput("")
                 .appendField(Blockly.Msg.CODEXPAD_BUTTON)
                 .appendField(new Blockly.FieldDropdown([
@@ -3183,7 +3183,7 @@ Blockly.Blocks.mec_runDistanceLine = {
         init: function () {
             this.setColour("#997e27");
             this.appendDummyInput("")
-                .appendField(new Blockly.FieldImage(mediaDirPath + 'icon.svg', 24, 24, '*'))
+                .appendField(new Blockly.FieldImage(mediaDirPath + '/PS2_game.png', 20, 20, '*'))
             this.appendDummyInput("")
                 .appendField(Blockly.Msg.CODEXPAD_GET)
                 .appendField(new Blockly.FieldDropdown([
@@ -3205,7 +3205,7 @@ Blockly.Blocks.mec_runDistanceLine = {
         init: function () {
             this.setColour("#9b8231");
             this.appendDummyInput("")
-                .appendField(new Blockly.FieldImage(mediaDirPath + 'icon.svg', 24, 24, '*'))
+                .appendField(new Blockly.FieldImage(mediaDirPath + '/PS2_game.png', 20, 20, '*'))
             this.appendDummyInput("")
                 .appendField(Blockly.Msg.CODEXPAD_SET_TX_POWER)
                 .appendField(new Blockly.FieldDropdown([
