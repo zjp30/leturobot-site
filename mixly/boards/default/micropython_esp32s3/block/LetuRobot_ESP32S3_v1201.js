@@ -830,7 +830,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/letu_logo.png", 28, 28, "*"))
-                .appendField("LetuRobot_s3_v20261205q  作者wx：Letu_2022  QQ:245346191");
+                .appendField("LetuRobot_s3_v20261205r  作者wx：Letu_2022  QQ:245346191");
             this.setColour('#A61B29');
             this.setTooltip("");
             this.setHelpUrl("");
@@ -882,9 +882,9 @@ Blockly.Blocks.servo_move_slow = {
                 .setCheck(null)
                 .appendField("速度");
 
-            this.appendValueInput("Count")
+            this.appendValueInput("Angle")
                 .setCheck(null)
-                .appendField("编码数");
+                .appendField("角度");
 
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
