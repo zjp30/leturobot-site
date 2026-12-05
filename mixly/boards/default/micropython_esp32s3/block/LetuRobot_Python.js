@@ -180,32 +180,29 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
             this.setPreviousStatement(true);
             this.setNextStatement(true);
             this.setColour(HUE_SCREEN);
-            this.setTooltip("在 OLED 屏幕上显示一段文字（字符串），可指定显示在第几行；已显示的其他行会保留。");
+            this.setTooltip("按行显示（letu_ui.text）：写进第 N 行（1~5），x 固定 0，y=(行-1)*12，字号固定 12，数字会自动转成字符串。\n它存在行缓冲里，每次改动都整屏重绘（清屏→图元→所有行），所以会覆盖之前的线条/图标。\n需要自由坐标、可选字号、并且要和线条图标叠着显示时，用第 3 条“屏幕显示字符串”（letu_ui.ctext）。");
             this.setHelpUrl("");
         }
     };
 
-    // 屏幕显示文字（坐标 + 字号）
+    // 屏幕居中显示文字（第 N 行）
     Blockly.Blocks['letu_py_screen_text_center'] = {
         init: function () {
             this.appendDummyInput()
                 .appendField(new Blockly.FieldImage(mediaDirPath + "OLED.png", 20, 20, "*"))
-                .appendField("屏幕显示文字");
+                .appendField("屏幕居中显示文字");
             this.appendValueInput("TEXT")
                 .setCheck(String)
                 .appendField("内容");
             this.appendDummyInput()
-                .appendField("x")
-                .appendField(new Blockly.FieldNumber(0, 0, 127, 1), "X")
-                .appendField("y")
-                .appendField(new Blockly.FieldNumber(0, 0, 63, 1), "Y")
-                .appendField("字号")
-                .appendField(new Blockly.FieldDropdown([["12", "12"], ["14", "14"], ["16", "16"]]), "SIZE");
+                .appendField("第")
+                .appendField(new Blockly.FieldDropdown(LINE_LIST), "LINE")
+                .appendField("行");
             this.setInputsInline(true);
             this.setPreviousStatement(true);
             this.setNextStatement(true);
             this.setColour(HUE_SCREEN);
-            this.setTooltip("在坐标 (x,y) 显示一段文字：x 是左边缘，y 是文字顶边；字号 12/14/16 只影响汉字点阵。可放在任意位置，也能和线条、图标叠着显示。");
+            this.setTooltip("按行居中显示（letu_ui.text_center）：行号决定 y，整行 128 像素内水平居中，字号固定 12。\n和“屏幕显示文字”一样写进行缓冲，整屏重绘；区别只是这一行居中而不是从 x=0 开始。\n要指定 x/y 和字号、或要和线条图标叠着显示，用第 3 条“屏幕显示字符串”（letu_ui.ctext）。");
             this.setHelpUrl("");
         }
     };
@@ -246,7 +243,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
             this.setPreviousStatement(true);
             this.setNextStatement(true);
             this.setColour(HUE_SCREEN);
-            this.setTooltip("在坐标 (x,y) 直接写字符串，不参与整屏重绘。x 是左边缘，y 是文字顶边；字号 12/14/16 只影响汉字点阵。");
+            this.setTooltip("按坐标显示（letu_ui.ctext）：x 是左边缘、y 是文字顶边，字号 12/14/16 只影响汉字点阵（ASCII 固定 8x8 点阵、宽 6px，放大不了）。\n它记录成图元，和线条/矩形/图标一起按顺序重放，所以能和图形叠着显示、不会被行文字擦掉。\n只想按行简单显示时，用上面第 1 条“屏幕显示文字”（letu_ui.text）或第 2 条居中（letu_ui.text_center）。");
             this.setHelpUrl("");
         }
     };

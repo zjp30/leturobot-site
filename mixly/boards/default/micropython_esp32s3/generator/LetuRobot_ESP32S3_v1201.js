@@ -495,9 +495,9 @@ Blockly.Python.forBlock['letuGyro_Init'] = function () {
         + "    _flip = open('/gyro_flip.txt').read().strip() == '1'\n"
         + '  except Exception:\n'
         + '    _flip = False\n'
-        + '  _r = letu_enc.InitGyro(not _flip)\n'
+        + '  _r = letu_enc.InitGyro(_flip)\n'
         + '  try:\n'
-        + '    letu_enc.letu.gyro_invert(0 if _flip else 1)\n'
+        + '    letu_enc.letu.gyro_invert(1 if _flip else 0)\n'
         + '    letu_enc.letu.yaw_reset(0.0)\n'
         + '  except Exception:\n'
         + '    pass\n'
@@ -507,12 +507,12 @@ Blockly.Python.forBlock['letuGyro_Init'] = function () {
 };
 
 Blockly.Python.forBlock['letuGyro_Flip'] = function () {
-    // 写 flash（屏幕读同一文件）+ 立即改方向。C 层 gyro_invert 的参数是“是否正装”，故取反。
+    // 写 flash（屏幕读同一文件）+ 立即改方向：勾选倒置 -> s_gz_inv=1（yaw=+raw），正装 -> 0（yaw=-raw）。
     var flipped = (letu_bool(this, 'FLIP') === 'True');   // 勾选 = 倒置
     return "_f = open('/gyro_flip.txt', 'w')\n"
         + "_f.write('" + (flipped ? '1' : '0') + "')\n"
         + '_f.close()\n'
-        + 'letu_enc.letu.gyro_invert(' + (flipped ? '0' : '1') + ')\n'
+        + 'letu_enc.letu.gyro_invert(' + (flipped ? '1' : '0') + ')\n'
         + 'letu_enc.letu.yaw_reset(0.0)\n';
 };
 
@@ -1408,10 +1408,8 @@ Blockly.Python.forBlock['letu_py_screen_text'] = function (block) {
 
 Blockly.Python.forBlock['letu_py_screen_text_center'] = function (block) {
     var txt = letu_v(block, 'TEXT', "''");
-    var x = block.getFieldValue('X') || '0';
-    var y = block.getFieldValue('Y') || '0';
-    var sz = block.getFieldValue('SIZE') || '12';
-    return 'letu_ui.ctext(' + txt + ', ' + x + ', ' + y + ', ' + sz + ')\n';
+    var line = letu_f(block, 'LINE', '1');
+    return 'letu_ui.text_center(' + txt + ', ' + line + ')\n';
 };
 
 Blockly.Python.forBlock['letu_py_screen_clear'] = function (block) {
