@@ -122,6 +122,15 @@ function letu_f(block, name, dflt) {
     return v;
 }
 
+// 引脚下拉的值在 profile 里是 "pin41" 这种写法，直接塞进代码就成了未定义变量。
+// 统一取末尾数字，拿不到就用默认值。
+function letu_pin_num(block, name, dflt) {
+    var v = block.getFieldValue(name);
+    if (v === null || v === undefined || v === '') return dflt;
+    var m = String(v).trim().match(/(\d+)\s*$/);
+    return m ? m[1] : dflt;
+}
+
 // 布尔字面量：积木里是 TRUE/FALSE 或 1/0
 function letu_bool(block, name) {
     var v = block.getFieldValue(name);
@@ -1097,8 +1106,8 @@ Blockly.Python.forBlock['codexpad_remote_update'] = function () {
 // 全部逻辑都在固件冻结的库里（letu_sensor / sr09），这里只输出一行调用，代码区不出现 def。
 Blockly.Python.forBlock['ultra_ping_dist'] = function (block) {
     var g = block.getFieldValue('UNIT') || 'cm';
-    var trig = block.getFieldValue('TRIG_PIN') || '4';
-    var echo = block.getFieldValue('ECHO_PIN') || '5';
+    var trig = letu_pin_num(block, 'TRIG_PIN', '4');
+    var echo = letu_pin_num(block, 'ECHO_PIN', '5');
     letu_prelude(['letu_sensor']);
     return ['letu_sensor.sonar_' + g + '(' + trig + ', ' + echo + ')', Blockly.Python.ORDER_ATOMIC];
 };
@@ -1113,8 +1122,8 @@ Blockly.Python.forBlock['ultra_sr09_dist'] = function (block) {
 // ============================== 超声波 ==============================
 // 和测距块用同一个库（letu_sensor.sonar_cnt），底层是固件 letu.sonar_cnt，代码区只有一行。
 Blockly.Python.forBlock['ultra_obstacle_cnt_reset'] = function () {
-    var trig = letu_f(this, 'TRIG_PIN', '4');
-    var echo = letu_f(this, 'ECHO_PIN', '5');
+    var trig = letu_pin_num(this, 'TRIG_PIN', '4');
+    var echo = letu_pin_num(this, 'ECHO_PIN', '5');
     var dist = letu_f(this, 'DIST_THRESH', '20');
     var interval = letu_f(this, 'INTERVAL_MS', '50');
     letu_prelude(['letu_sensor']);
