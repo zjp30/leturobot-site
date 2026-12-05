@@ -34,7 +34,7 @@
         "type": "command",
         "portSelect": "all",
         "micropython:esp32s3:letu": {
-            "command": "\"{esptool}\" --chip esp32s3 --port {com} --baud {baudrate} --after=no_reset write_flash -e 0x0 \"{indexPath}/build/LetuRobot_S3_lib_20261205ae.bin\" 0X3A0000 \"{indexPath}/../micropython/build/HZK12.bin\""
+            "command": "\"{esptool}\" --chip esp32s3 --port {com} --baud {baudrate} --after=no_reset write_flash -e 0x0 \"{indexPath}/build/LetuRobot_S3_lib_20261205af.bin\" 0X3A0000 \"{indexPath}/../micropython/build/HZK12.bin\""
         }
     },
     "upload": {
@@ -122,11 +122,11 @@
             "erase": false,
             "special": [
                 {
-                    "name": "LetuRobot_s3 固件_20261205ae",
+                    "name": "LetuRobot_s3 固件_20261205af",
                     "binFile": [
                         {
                             "offset": "0x0000",
-                            "path": "./build/LetuRobot_S3_lib_20261205ae.bin"
+                            "path": "./build/LetuRobot_S3_lib_20261205af.bin"
                         },
                         {
                             "offset": "0x3A0000",
@@ -152,7 +152,7 @@
                 "binFile": [
                     {
                         "offset": "0x0000",
-                        "path": "./build/LetuRobot_S3_lib_20261205ae.bin"
+                        "path": "./build/LetuRobot_S3_lib_20261205af.bin"
                     },
                     {
                         "offset": "0x3A0000",
