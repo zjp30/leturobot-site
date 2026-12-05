@@ -1111,18 +1111,19 @@ Blockly.Python.forBlock['ultra_sr09_dist'] = function (block) {
 };
 
 // ============================== 超声波 ==============================
+// 和测距块用同一个库（letu_sensor.sonar_cnt），底层是固件 letu.sonar_cnt，代码区只有一行。
 Blockly.Python.forBlock['ultra_obstacle_cnt_reset'] = function () {
     var trig = letu_f(this, 'TRIG_PIN', '4');
     var echo = letu_f(this, 'ECHO_PIN', '5');
     var dist = letu_f(this, 'DIST_THRESH', '20');
     var interval = letu_f(this, 'INTERVAL_MS', '50');
-    letu_prelude(['encoder']);
-    return 'encoder.ultraObstacleCnt(' + trig + ', ' + echo + ', ' + dist + ', ' + interval + ')\n';
+    letu_prelude(['letu_sensor']);
+    return 'letu_sensor.sonar_cnt(' + trig + ', ' + echo + ', ' + dist + ', ' + interval + ')\n';
 };
 
 Blockly.Python.forBlock['ultra_obstacle_cnt_read'] = function () {
-    letu_prelude(['encoder']);
-    return ['encoder.ultraObstacleCnt(0, 0, 0, 0)', Blockly.Python.ORDER_ATOMIC];
+    letu_prelude(['letu_sensor']);
+    return ['letu_sensor.sonar_cnt(0, 0, 0, 0)', Blockly.Python.ORDER_ATOMIC];
 };
 
 // ============================== 闭环步进（SMD） ==============================

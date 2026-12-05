@@ -3288,7 +3288,7 @@ Blockly.Blocks.mec_runDistanceLine = {
             this.setInputsInline(true);
             this.setOutput(true, "Number");
             this.setColour("#909b31");
-            this.setTooltip("HC-SR04 这类 Trig/Echo 引脚超声波，量程约 2~400cm，单次最多等 11ms，失败返回 -1。\n引脚复用：同一对 Trig/Echo 只建一次 Pin 对象。\nIIC 的 SR09 用下面那条「IIC超声波测距」。");
+            this.setTooltip("HC-SR04 这类 Trig/Echo 引脚超声波，量程约 2~400cm，单次最多等 30ms，超时返回 -1。\n时序在固件 letu.sonar() 里做，积木只生成一行 letu_sensor.sonar_cm(Trig, Echo)，代码区不会出现一堆 def。\n和下面的「重置超声波障碍物计数」共用同一个库。IIC 的 SR09 用下一条「IIC超声波测距」。");
             this.setHelpUrl("");
         }
     };
