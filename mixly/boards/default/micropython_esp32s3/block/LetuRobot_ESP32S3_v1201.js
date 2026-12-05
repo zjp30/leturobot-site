@@ -853,7 +853,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/letu_logo.png", 28, 28, "*"))
-                .appendField("LetuRobot_s3_v20261205ai  作者wx：Letu_2022  QQ:245346191");
+                .appendField("LetuRobot_s3_v20261205aj  作者wx：Letu_2022  QQ:245346191");
             this.setColour('#A61B29');
             this.setTooltip("");
             this.setHelpUrl("");
@@ -1733,7 +1733,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/MPU6050.png", 20, 20, "*"))
-                .appendField("LetuRobot 陀螺仪初始化");
+                .appendField("陀螺仪初始化");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1748,7 +1748,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/MPU6050.png", 20, 20, "*"))
-                .appendField("LetuRobot 陀螺仪倒置")
+                .appendField("陀螺仪倒置")
                 .appendField(new Blockly.FieldCheckbox("TRUE"), "FLIP");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
@@ -1764,7 +1764,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/MPU6050.png", 20, 20, "*"))
-                .appendField("LetuRobot 陀螺仪校准");
+                .appendField("陀螺仪校准");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1779,7 +1779,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/MPU6050.png", 20, 20, "*"))
-                .appendField("LetuRobot 偏航角归零");
+                .appendField("偏航角归零");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
