@@ -265,7 +265,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         }
     };
 
-    // 按键动作检测（无阻塞轮询版）：D46/D48，单击 / 双击 / 长按中
+    // 按键动作检测（无阻塞轮询版）：D46/D48，单击 / 双击 / 长按开始
     // 为什么不用 onebutton.py：它的回调要靠主循环不停 tick，attachDuringLongPress
     // 在按住期间每 tick 都触发一次，学生一放进循环就把屏幕刷爆；而且 tick 只在
     // 积木所在位置调一次，不放循环里永远不响应。这里改成"执行到就查一次"，
@@ -284,7 +284,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
                 .appendField(new Blockly.FieldDropdown([
                     ["单击", "click"],
                     ["双击", "double"],
-                    ["长按中", "hold"]
+                    ["长按开始", "hold"]
                 ]), "EVENT");
             this.setOutput(true, null);
             this.setInputsInline(true);
@@ -311,7 +311,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
                 .appendField(new Blockly.FieldDropdown([
                     ["单击", "click"],
                     ["双击", "double"],
-                    ["长按中", "hold"]
+                    ["长按开始", "hold"]
                 ]), "EVENT");
             this.setOutput(true, null);
             this.setInputsInline(true);
@@ -830,7 +830,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/letu_logo.png", 28, 28, "*"))
-                .appendField("LetuRobot_s3_v20261205r  作者wx：Letu_2022  QQ:245346191");
+                .appendField("LetuRobot_s3_v20261205t  作者wx：Letu_2022  QQ:245346191");
             this.setColour('#A61B29');
             this.setTooltip("");
             this.setHelpUrl("");
@@ -1915,9 +1915,9 @@ Blockly.Blocks.servo_move_slow = {
                 .setCheck(null)
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField("速度");
-            this.appendValueInput("Count")
+            this.appendValueInput("Angle")
                 .setCheck(null)
-                .appendField("编码数");
+                .appendField("角度");
 
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
@@ -1952,9 +1952,9 @@ Blockly.Blocks.servo_move_slow = {
                 .setCheck(null)
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField("速度");
-            this.appendValueInput("Count")
+            this.appendValueInput("Angle")
                 .setCheck(null)
-                .appendField("编码数");
+                .appendField("角度");
 
 
 

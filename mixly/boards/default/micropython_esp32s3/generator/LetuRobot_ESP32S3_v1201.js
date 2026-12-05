@@ -241,7 +241,7 @@ Blockly.Python.forBlock['author'] = function () {
 // ============================== 光电 ==============================
 Blockly.Python.forBlock['duzhi'] = function () {
     var mode = letu_f(this, 'MODE', '0');
-    var sp = letu_v(this, 'num', '30');
+    var sp = letu_v(this, 'num', '15');
     var tm = letu_v(this, 'time', '1000');
     return 'motor.CalLightSensor(' + mode + ', ' + sp + ', ' + tm + ')\n';
 };
@@ -257,7 +257,7 @@ Blockly.Python.forBlock['GetLightSensorValue'] = function () {
 
 Blockly.Python.forBlock['duzhi_B'] = function () {
     var mode = letu_f(this, 'MODE', '0');
-    var sp = letu_v(this, 'num', '30');
+    var sp = letu_v(this, 'num', '15');
     var tm = letu_v(this, 'time', '1000');
     return 'motor.CalLightSensor_B(' + mode + ', ' + sp + ', ' + tm + ')\n';
 };
@@ -448,8 +448,8 @@ Blockly.Python.forBlock['EncMotorRunAngle'] = function () {
 
 Blockly.Python.forBlock['EncoderPID_TurnAngle'] = function () {
     var kp = letu_v(this, 'Kp', '0.5');
-    var sp = letu_v(this, 'mspeed', '60');
-    var ang = letu_v(this, 'Count', '1040');
+    var sp = letu_v(this, 'mspeed', '45');
+    var ang = letu_v(this, 'Angle', '90');
     return 'encoder.EncoderPID_TurnAngle(' + kp + ', ' + sp + ', ' + ang + ')\n';
 };
 
@@ -764,7 +764,7 @@ Blockly.Python.forBlock['gyroPID_TurnAngle'] = function () {
     var ki = letu_v(this, 'Ki', '0');
     var kd = letu_v(this, 'Kd', '0');
     var rate = letu_v(this, 'maxTurnRate', '60');
-    var ang = letu_v(this, 'Count', '1040');
+    var ang = letu_v(this, 'Angle', '90');
     return 'encoder.gyroPID_TurnAngle(' + kp + ', ' + ki + ', ' + kd + ', ' + rate + ', ' + ang + ')\n';
 };
 
@@ -773,7 +773,7 @@ Blockly.Python.forBlock['gyroPID_TurnAngleWheel'] = function () {
     var ki = letu_v(this, 'Ki', '0');
     var kd = letu_v(this, 'Kd', '0');
     var rate = letu_v(this, 'maxTurnRate', '60');
-    var ang = letu_v(this, 'Count', '1040');
+    var ang = letu_v(this, 'Angle', '90');
     var side = letu_f(this, 'WHEEL_SIDE', '0');
     return 'encoder.gyroPID_TurnAngleWheel(' + kp + ', ' + ki + ', ' + kd + ', ' + rate + ', ' + ang + ', ' + side + ')\n';
 };
