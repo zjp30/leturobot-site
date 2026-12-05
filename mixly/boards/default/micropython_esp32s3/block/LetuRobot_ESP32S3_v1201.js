@@ -803,7 +803,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/letu_logo.png", 28, 28, "*"))
-                .appendField("LetuRobot_s3_v20261205p  作者wx：Letu_2022  QQ:245346191");
+                .appendField("LetuRobot_s3_v20261205q  作者wx：Letu_2022  QQ:245346191");
             this.setColour('#A61B29');
             this.setTooltip("");
             this.setHelpUrl("");
@@ -3288,7 +3288,7 @@ Blockly.Blocks.mec_runDistanceLine = {
             this.setInputsInline(true);
             this.setOutput(true, "Number");
             this.setColour("#909b31");
-            this.setTooltip("HC-SR04 这类 Trig/Echo 引脚超声波，量程约 2~400cm，单次最多等 30ms，超时返回 -1。\n时序在固件 letu.sonar() 里做，积木只生成一行 letu_sensor.sonar_cm(Trig, Echo)，代码区不会出现一堆 def。\n和下面的「重置超声波障碍物计数」共用同一个库。IIC 的 SR09 用下一条「IIC超声波测距」。");
+            this.setTooltip("HC-SR04 这类 Trig/Echo 引脚超声波，量程约 2~400cm，单次最多等 40ms。\n返回 -1 = 没有回波（查 5V 供电、Trig/Echo 是否接反、模块是否 3.3V 能触发）；返回 -2 = 固件里没有 letu.sonar，要刷 20261205j 及以后。\n时序在固件 letu.sonar() 里做，积木只生成一行 letu_sensor.sonar_cm(Trig, Echo)。\n和下面的「重置超声波障碍物计数」共用同一个库。IIC 的 SR09 用下一条「IIC超声波测距」。");
             this.setHelpUrl("");
         }
     };
