@@ -250,6 +250,12 @@ Blockly.Python.forBlock['initlight'] = function () {
     return 'motor.InitLightSensorCalib(1)\n';
 };
 
+Blockly.Python.forBlock['SetLightFilter'] = function () {
+    letu_prelude(['motorrun']);
+    var mode = letu_f(this, 'MODE', '1');
+    return 'motor.SetLightFilter(' + mode + ')\n';
+};
+
 Blockly.Python.forBlock['GetLightSensorValue'] = function () {
     var pin = letu_f(this, 'PIN', '0');
     return ['motor.GetLightVal(' + pin + ')', Blockly.Python.ORDER_ATOMIC];
