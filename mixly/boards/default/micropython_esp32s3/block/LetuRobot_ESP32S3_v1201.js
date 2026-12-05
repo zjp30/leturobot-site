@@ -190,9 +190,9 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
             this.setColour("#1149b3");
-            this.setTooltip("设定后面所有读光值积木的滤波方式，A/B 两组一起生效。\n" +
-                "中值滤波：7 点滑动取中值，抗噪、数值稳，延迟约 20ms（默认）。\n" +
-                "无滤波：直接给本拍瞬时值，延迟 0~5ms，数值会跳，适合高速巡线。\n" +
+            this.setTooltip("设定后面所有光电相关积木的滤波方式，A/B 两组一起生效。\n" +
+                "中值滤波：3 点滑动取中值，抗噪、数值稳；巡线内部走现采，延迟约 2ms（默认）。\n" +
+                "无滤波：直接给瞬时值，延迟最小（巡线 <0.2ms），数值会跳，适合高速巡线。\n" +
                 "放在程序开头、读光电积木之前。");
             this.setHelpUrl("");
         }
@@ -853,7 +853,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/letu_logo.png", 28, 28, "*"))
-                .appendField("LetuRobot_s3_v20261205y  作者wx：Letu_2022  QQ:245346191");
+                .appendField("LetuRobot_s3_v20261205z  作者wx：Letu_2022  QQ:245346191");
             this.setColour('#A61B29');
             this.setTooltip("");
             this.setHelpUrl("");
