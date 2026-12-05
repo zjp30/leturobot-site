@@ -844,7 +844,7 @@ Blockly.Blocks.servo_move_slow = {
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/encode.png", 20, 20, "*"))
 
                 .setAlign(Blockly.ALIGN_RIGHT)
-                .appendField("单个电机转角度 ")
+                .appendField("单个电机转编码数 ")
                 .appendField(getMotorDropdown(), "MOTOR_ID");
             this.appendValueInput("Kp")
                 .setCheck(null)
@@ -854,15 +854,15 @@ Blockly.Blocks.servo_move_slow = {
                 .setCheck(null)
                 .appendField("速度");
 
-            this.appendValueInput("Angle")
+            this.appendValueInput("Count")
                 .setCheck(null)
-                .appendField("角度");
+                .appendField("编码数");
 
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
             this.setColour("#129983");
-            this.setTooltip("角度正数顺时针转，负数逆时针转。此命令是为编码电机做机械臂使用。");
+            this.setTooltip("按编码器计数转到目标数：一轮 1040 编码，转半圈给 520；正数正向、负数反向。\n相比按角度转，这里直接用编码数，不用再算轮径和齿比。");
             this.setHelpUrl("");
         }
     };
@@ -882,9 +882,9 @@ Blockly.Blocks.servo_move_slow = {
                 .setCheck(null)
                 .appendField("速度");
 
-            this.appendValueInput("Angle")
+            this.appendValueInput("Count")
                 .setCheck(null)
-                .appendField("角度");
+                .appendField("编码数");
 
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
@@ -1915,9 +1915,9 @@ Blockly.Blocks.servo_move_slow = {
                 .setCheck(null)
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField("速度");
-            this.appendValueInput("Angle")
+            this.appendValueInput("Count")
                 .setCheck(null)
-                .appendField("角度");
+                .appendField("编码数");
 
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
@@ -1952,9 +1952,9 @@ Blockly.Blocks.servo_move_slow = {
                 .setCheck(null)
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField("速度");
-            this.appendValueInput("Angle")
+            this.appendValueInput("Count")
                 .setCheck(null)
-                .appendField("角度");
+                .appendField("编码数");
 
 
 

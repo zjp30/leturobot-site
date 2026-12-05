@@ -442,14 +442,14 @@ Blockly.Python.forBlock['EncMotorRunAngle'] = function () {
     var id = letu_f(this, 'MOTOR_ID', '1');
     var kp = letu_v(this, 'Kp', '0.5');
     var sp = letu_v(this, 'mspeed', '60');
-    var ang = letu_v(this, 'Angle', '90');
+    var ang = letu_v(this, 'Count', '1040');
     return 'encoder.EncMotorRunAngle(' + id + ', ' + kp + ', ' + sp + ', ' + ang + ')\n';
 };
 
 Blockly.Python.forBlock['EncoderPID_TurnAngle'] = function () {
     var kp = letu_v(this, 'Kp', '0.5');
     var sp = letu_v(this, 'mspeed', '60');
-    var ang = letu_v(this, 'Angle', '90');
+    var ang = letu_v(this, 'Count', '1040');
     return 'encoder.EncoderPID_TurnAngle(' + kp + ', ' + sp + ', ' + ang + ')\n';
 };
 
@@ -764,7 +764,7 @@ Blockly.Python.forBlock['gyroPID_TurnAngle'] = function () {
     var ki = letu_v(this, 'Ki', '0');
     var kd = letu_v(this, 'Kd', '0');
     var rate = letu_v(this, 'maxTurnRate', '60');
-    var ang = letu_v(this, 'Angle', '90');
+    var ang = letu_v(this, 'Count', '1040');
     return 'encoder.gyroPID_TurnAngle(' + kp + ', ' + ki + ', ' + kd + ', ' + rate + ', ' + ang + ')\n';
 };
 
@@ -773,7 +773,7 @@ Blockly.Python.forBlock['gyroPID_TurnAngleWheel'] = function () {
     var ki = letu_v(this, 'Ki', '0');
     var kd = letu_v(this, 'Kd', '0');
     var rate = letu_v(this, 'maxTurnRate', '60');
-    var ang = letu_v(this, 'Angle', '90');
+    var ang = letu_v(this, 'Count', '1040');
     var side = letu_f(this, 'WHEEL_SIDE', '0');
     return 'encoder.gyroPID_TurnAngleWheel(' + kp + ', ' + ki + ', ' + kd + ', ' + rate + ', ' + ang + ', ' + side + ')\n';
 };
