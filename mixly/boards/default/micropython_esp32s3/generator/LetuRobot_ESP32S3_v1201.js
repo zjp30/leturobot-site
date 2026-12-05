@@ -241,7 +241,7 @@ Blockly.Python.forBlock['author'] = function () {
 // ============================== 光电 ==============================
 Blockly.Python.forBlock['duzhi'] = function () {
     var mode = letu_f(this, 'MODE', '0');
-    var sp = letu_v(this, 'num', '15');
+    var sp = letu_v(this, 'num', '30');
     var tm = letu_v(this, 'time', '1000');
     return 'motor.CalLightSensor(' + mode + ', ' + sp + ', ' + tm + ')\n';
 };
@@ -257,7 +257,7 @@ Blockly.Python.forBlock['GetLightSensorValue'] = function () {
 
 Blockly.Python.forBlock['duzhi_B'] = function () {
     var mode = letu_f(this, 'MODE', '0');
-    var sp = letu_v(this, 'num', '15');
+    var sp = letu_v(this, 'num', '30');
     var tm = letu_v(this, 'time', '1000');
     return 'motor.CalLightSensor_B(' + mode + ', ' + sp + ', ' + tm + ')\n';
 };
