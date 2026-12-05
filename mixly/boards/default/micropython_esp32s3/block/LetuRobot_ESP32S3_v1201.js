@@ -38,31 +38,33 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         for (let i = 0; i <= 48; i++) { out.push([String(i), String(i)]); }
         return out;
     })();
-    // SR09 可用 I2C 地址（7 位）。出厂 0x74（手册 8 位 0xE8）。
-    // 0x70/0x71/0x73/0x74 是降噪指令，不放进地址下拉，避免选错。
+    // SR09 可用 I2C 地址，按手册第 6 页表格，用 8 位写法（默认 0xE8）。
+    // MicroPython 内部要 7 位，sr09 库里自动 >>1，0xE8 -> 0x74。
+    // 0x70/0x71/0x73/0x74 是电源降噪命令，不是地址，不放进来。
     const SR09_ADDRS = [
-        ["0x74(默认)", "0x74"],
-        ["0x68", "0x68"],
-        ["0x69", "0x69"],
-        ["0x6A", "0x6A"],
-        ["0x6B", "0x6B"],
-        ["0x6C", "0x6C"],
-        ["0x6D", "0x6D"],
-        ["0x6E", "0x6E"],
-        ["0x6F", "0x6F"],
-        ["0x75", "0x75"],
-        ["0x76", "0x76"],
-        ["0x77", "0x77"],
-        ["0x78", "0x78"],
-        ["0x79", "0x79"],
-        ["0x7A", "0x7A"],
-        ["0x7B", "0x7B"],
-        ["0x7C", "0x7C"],
-        ["0x7D", "0x7D"],
-        ["0x7E", "0x7E"],
-        ["0x7F", "0x7F"]
+        ["0xE8(默认)", "0xE8"],
+        ["0xD0", "0xD0"],
+        ["0xD2", "0xD2"],
+        ["0xD4", "0xD4"],
+        ["0xD6", "0xD6"],
+        ["0xD8", "0xD8"],
+        ["0xDA", "0xDA"],
+        ["0xDC", "0xDC"],
+        ["0xDE", "0xDE"],
+        ["0xE0", "0xE0"],
+        ["0xE2", "0xE2"],
+        ["0xE4", "0xE4"],
+        ["0xE6", "0xE6"],
+        ["0xEA", "0xEA"],
+        ["0xEC", "0xEC"],
+        ["0xEE", "0xEE"],
+        ["0xF8", "0xF8"],
+        ["0xFA", "0xFA"],
+        ["0xFC", "0xFC"],
+        ["0xFE", "0xFE"]
     ];
-
+    // 「改地址」块的目标地址默认给 0xD0
+    const SR09_NEW_ADDRS = SR09_ADDRS.slice(1).concat([["0xE8", "0xE8"]]);
     Blockly.Blocks.Esp32s3Main_A1 = {
         init: function () {
             this.appendDummyInput()
@@ -3427,12 +3429,12 @@ Blockly.Blocks.mec_runDistanceLine = {
                 .appendField("SR09 修改IIC地址 从")
                 .appendField(new Blockly.FieldDropdown(SR09_ADDRS), "OLD")
                 .appendField("到")
-                .appendField(new Blockly.FieldDropdown(SR09_ADDRS), "NEW");
+                .appendField(new Blockly.FieldDropdown(SR09_NEW_ADDRS), "NEW");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
             this.setColour("#909b31");
-            this.setTooltip("按手册序列 0x9A → 0x92 → 0x9E → 新地址 改写模块地址，改完要重新上电才生效。\n一条 I2C 总线最多挂 20 个 SR09，地址不能重复。改完记得把其它 SR09 积木的地址也换成新地址。");
+            this.setTooltip("按手册序列 0x9A → 0x92 → 0x9E → 新地址 改写模块地址，改完要重新上电才生效。\n这里的地址是手册的 8 位写法：出厂 0xE8，可改成 0xD0~0xFE（偶数），最多 20 个模块挂一条总线，地址不能重复。\n8 位 0xE8 等于 7 位 0x74，库里自动折算，不用自己算。");
             this.setHelpUrl("");
         }
     };
