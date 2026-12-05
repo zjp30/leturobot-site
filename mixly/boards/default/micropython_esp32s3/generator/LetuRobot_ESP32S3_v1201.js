@@ -494,10 +494,10 @@ Blockly.Python.forBlock['letuGyro_Init'] = function () {
         + '  try:\n'
         + "    _flip = open('/gyro_flip.txt').read().strip() == '1'\n"
         + '  except Exception:\n'
-        + '    _flip = True\n'
-        + '  _r = letu_enc.InitGyro(_flip)\n'
+        + '    _flip = False\n'
+        + '  _r = letu_enc.InitGyro(not _flip)\n'
         + '  try:\n'
-        + '    letu_enc.letu.gyro_invert(1 if _flip else 0)\n'
+        + '    letu_enc.letu.gyro_invert(0 if _flip else 1)\n'
         + '    letu_enc.letu.yaw_reset(0.0)\n'
         + '  except Exception:\n'
         + '    pass\n'
@@ -512,7 +512,7 @@ Blockly.Python.forBlock['letuGyro_Flip'] = function () {
     return "_f = open('/gyro_flip.txt', 'w')\n"
         + "_f.write('" + (flipped ? '1' : '0') + "')\n"
         + '_f.close()\n'
-        + 'letu_enc.letu.gyro_invert(' + (flipped ? '1' : '0') + ')\n'
+        + 'letu_enc.letu.gyro_invert(' + (flipped ? '0' : '1') + ')\n'
         + 'letu_enc.letu.yaw_reset(0.0)\n';
 };
 
