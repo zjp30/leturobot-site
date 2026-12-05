@@ -853,7 +853,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/letu_logo.png", 28, 28, "*"))
-                .appendField("LetuRobot_s3_v20261205ah  作者wx：Letu_2022  QQ:245346191");
+                .appendField("LetuRobot_s3_v20261205ai  作者wx：Letu_2022  QQ:245346191");
             this.setColour('#A61B29');
             this.setTooltip("");
             this.setHelpUrl("");
@@ -1749,12 +1749,12 @@ Blockly.Blocks.servo_move_slow = {
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/MPU6050.png", 20, 20, "*"))
                 .appendField("LetuRobot 陀螺仪倒置")
-                .appendField(new Blockly.FieldCheckbox("FALSE"), "FLIP");
+                .appendField(new Blockly.FieldCheckbox("TRUE"), "FLIP");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
             this.setColour("#61057e");
-            this.setTooltip("勾选 = 陀螺仪装反了（Z 轴反号）；不勾选 = 正装（默认，和屏幕「修改数据 → 陀螺仪」的默认一致）。会写入 /gyro_flip.txt，屏幕看到的就是这个设置；\n写完后立刻翻转方向，不重标零偏、不重置航向零点。");
+            this.setTooltip("勾选 = 陀螺仪倒置（默认，本车模块就是倒装的，等价 letu_enc.letu.gyro_invert(1)）；不勾选 = 正装。会写入 /gyro_flip.txt，屏幕「修改数据 → 陀螺仪」看到的就是这个设置；\n写完后立刻翻转方向，不重标零偏、不重置航向零点。");
             this.setHelpUrl("");
         }
     };
