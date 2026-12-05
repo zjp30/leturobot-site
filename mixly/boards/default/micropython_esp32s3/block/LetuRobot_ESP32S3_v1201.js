@@ -38,6 +38,31 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         for (let i = 0; i <= 48; i++) { out.push([String(i), String(i)]); }
         return out;
     })();
+    // SR09 可用 I2C 地址（7 位）。出厂 0x74（手册 8 位 0xE8）。
+    // 0x70/0x71/0x73/0x74 是降噪指令，不放进地址下拉，避免选错。
+    const SR09_ADDRS = [
+        ["0x74(默认)", "0x74"],
+        ["0x68", "0x68"],
+        ["0x69", "0x69"],
+        ["0x6A", "0x6A"],
+        ["0x6B", "0x6B"],
+        ["0x6C", "0x6C"],
+        ["0x6D", "0x6D"],
+        ["0x6E", "0x6E"],
+        ["0x6F", "0x6F"],
+        ["0x75", "0x75"],
+        ["0x76", "0x76"],
+        ["0x77", "0x77"],
+        ["0x78", "0x78"],
+        ["0x79", "0x79"],
+        ["0x7A", "0x7A"],
+        ["0x7B", "0x7B"],
+        ["0x7C", "0x7C"],
+        ["0x7D", "0x7D"],
+        ["0x7E", "0x7E"],
+        ["0x7F", "0x7F"]
+    ];
+
     Blockly.Blocks.Esp32s3Main_A1 = {
         init: function () {
             this.appendDummyInput()
@@ -3299,19 +3324,115 @@ Blockly.Blocks.mec_runDistanceLine = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/ultrasonic.png", 20, 20, "*"))
-                .appendField("IIC超声波测距")
+                .appendField("SR09 超声波测距")
                 .appendField(new Blockly.FieldDropdown([["cm", "cm"], ["mm", "mm"]]), "UNIT")
                 .appendField("地址")
-                .appendField(new Blockly.FieldDropdown([
-                    ["0x74", "0x74"],
-                    ["0x70", "0x70"],
-                    ["0x76", "0x76"],
-                    ["0x78", "0x78"]
-                ]), "ADDR");
+                .appendField(new Blockly.FieldDropdown(SR09_ADDRS), "ADDR");
             this.setInputsInline(true);
             this.setOutput(true, "Number");
             this.setColour("#909b31");
-            this.setTooltip("SR09 IIC 超声波，走板载 I2C（SDA=8 / SCL=9），出厂地址 0x74。\n量程 1~500cm，用带温度补偿的 0xB4 指令，单次约 90ms，失败返回 -1。\n逻辑都在固件 sr09 库里，生成的代码只有一行 sr09.dist_cm(0x74)。");
+            this.setTooltip("SR09 IIC 超声波，走板载 I2C（SDA=8 / SCL=9），出厂地址 0x74（手册写 8 位 0xE8）。\n量程 1~500cm，用 0xB4 带温度补偿指令，单次约 90ms，失败返回 -1。\n注意 0x70/0x71/0x73/0x74 是降噪指令、不是地址，改地址请用下面的「SR09 修改IIC地址」。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // SR09 温度探测
+    Blockly.Blocks['sr09_temp'] = {
+        init: function () {
+            this.appendDummyInput()
+                .setAlign(Blockly.ALIGN_LEFT)
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/ultrasonic.png", 20, 20, "*"))
+                .appendField("SR09 温度探测")
+                .appendField(new Blockly.FieldDropdown([
+                    ["12位", "12"], ["11位", "11"], ["10位", "10"], ["9位", "9"]
+                ]), "BITS")
+                .appendField("地址")
+                .appendField(new Blockly.FieldDropdown(SR09_ADDRS), "ADDR");
+            this.setInputsInline(true);
+            this.setOutput(true, "Number");
+            this.setColour("#909b31");
+            this.setTooltip("读 SR09 自己的温度（℃），16 位数据高 5 位是符号位，乘 0.0625。\n精度可选 9/10/11/12 位（指令 0xC9/0xCA/0xCB/0xCC），位数越高越慢。失败返回 -1。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // SR09 电源降噪
+    Blockly.Blocks['sr09_denoise'] = {
+        init: function () {
+            this.appendDummyInput()
+                .setAlign(Blockly.ALIGN_LEFT)
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/ultrasonic.png", 20, 20, "*"))
+                .appendField("SR09 设置降噪")
+                .appendField(new Blockly.FieldDropdown([
+                    ["电池 0x70", "0x70"],
+                    ["USB 0x71", "0x71"],
+                    ["开关电源 0x73", "0x73"],
+                    ["高噪音 0x74", "0x74"]
+                ]), "CODE")
+                .appendField("地址")
+                .appendField(new Blockly.FieldDropdown(SR09_ADDRS), "ADDR");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true, null);
+            this.setNextStatement(true, null);
+            this.setColour("#909b31");
+            this.setTooltip("电源降噪等级：0x70 电池（出厂默认）、0x71 USB、0x73 开关电源、0x74 噪音较大的开关电源。\n等级越高越抗干扰，但波束变窄、灵敏度下降，一般用 0x70。\n手册要求发完约 2 秒才完成配置，程序里最好自己留 2 秒再测距。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // SR09 板载 LED
+    Blockly.Blocks['sr09_led'] = {
+        init: function () {
+            this.appendDummyInput()
+                .setAlign(Blockly.ALIGN_LEFT)
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/ultrasonic.png", 20, 20, "*"))
+                .appendField("SR09 板载LED")
+                .appendField(new Blockly.FieldDropdown([["打开", "1"], ["关闭", "0"]]), "ON")
+                .appendField("地址")
+                .appendField(new Blockly.FieldDropdown(SR09_ADDRS), "ADDR");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true, null);
+            this.setNextStatement(true, null);
+            this.setColour("#909b31");
+            this.setTooltip("SR09 背面 LED：0xC0 打开（默认，用二进制闪烁显示自己的 I2C 地址）、0xC1 关闭。\n关闭后电流从 10.6mA 降到 2mA 左右。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // SR09 休眠时间
+    Blockly.Blocks['sr09_sleep'] = {
+        init: function () {
+            this.appendDummyInput()
+                .setAlign(Blockly.ALIGN_LEFT)
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/ultrasonic.png", 20, 20, "*"))
+                .appendField("SR09 设置休眠")
+                .appendField(new Blockly.FieldDropdown([["5秒", "0"], ["1秒", "1"]]), "SHORT")
+                .appendField("地址")
+                .appendField(new Blockly.FieldDropdown(SR09_ADDRS), "ADDR");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true, null);
+            this.setNextStatement(true, null);
+            this.setColour("#909b31");
+            this.setTooltip("多少时间没收到指令就进入休眠：0xC4 = 5 秒（默认）、0xC5 = 1 秒。\n休眠后收到有效指令会自动唤醒。");
+            this.setHelpUrl("");
+        }
+    };
+
+    // SR09 修改 IIC 地址
+    Blockly.Blocks['sr09_setaddr'] = {
+        init: function () {
+            this.appendDummyInput()
+                .setAlign(Blockly.ALIGN_LEFT)
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/ultrasonic.png", 20, 20, "*"))
+                .appendField("SR09 修改IIC地址 从")
+                .appendField(new Blockly.FieldDropdown(SR09_ADDRS), "OLD")
+                .appendField("到")
+                .appendField(new Blockly.FieldDropdown(SR09_ADDRS), "NEW");
+            this.setInputsInline(true);
+            this.setPreviousStatement(true, null);
+            this.setNextStatement(true, null);
+            this.setColour("#909b31");
+            this.setTooltip("按手册序列 0x9A → 0x92 → 0x9E → 新地址 改写模块地址，改完要重新上电才生效。\n一条 I2C 总线最多挂 20 个 SR09，地址不能重复。改完记得把其它 SR09 积木的地址也换成新地址。");
             this.setHelpUrl("");
         }
     };

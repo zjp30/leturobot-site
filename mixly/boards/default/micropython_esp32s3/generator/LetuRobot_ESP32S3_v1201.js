@@ -1119,6 +1119,41 @@ Blockly.Python.forBlock['ultra_sr09_dist'] = function (block) {
     return ['sr09.dist_' + g + '(' + addr + ')', Blockly.Python.ORDER_ATOMIC];
 };
 
+Blockly.Python.forBlock['sr09_temp'] = function (block) {
+    var bits = block.getFieldValue('BITS') || '12';
+    var addr = block.getFieldValue('ADDR') || '0x74';
+    letu_prelude(['sr09']);
+    return ['sr09.temp(' + addr + ', ' + bits + ')', Blockly.Python.ORDER_ATOMIC];
+};
+
+Blockly.Python.forBlock['sr09_denoise'] = function (block) {
+    var code = block.getFieldValue('CODE') || '0x70';
+    var addr = block.getFieldValue('ADDR') || '0x74';
+    letu_prelude(['sr09']);
+    return 'sr09.denoise(' + addr + ', ' + code + ')\n';
+};
+
+Blockly.Python.forBlock['sr09_led'] = function (block) {
+    var on = block.getFieldValue('ON') || '1';
+    var addr = block.getFieldValue('ADDR') || '0x74';
+    letu_prelude(['sr09']);
+    return 'sr09.led(' + addr + ', ' + on + ')\n';
+};
+
+Blockly.Python.forBlock['sr09_sleep'] = function (block) {
+    var short = block.getFieldValue('SHORT') || '0';
+    var addr = block.getFieldValue('ADDR') || '0x74';
+    letu_prelude(['sr09']);
+    return 'sr09.sleep_mode(' + addr + ', ' + short + ')\n';
+};
+
+Blockly.Python.forBlock['sr09_setaddr'] = function (block) {
+    var oldA = block.getFieldValue('OLD') || '0x74';
+    var newA = block.getFieldValue('NEW') || '0x68';
+    letu_prelude(['sr09']);
+    return 'sr09.set_addr(' + oldA + ', ' + newA + ')\n';
+};
+
 // ============================== 超声波 ==============================
 // 和测距块用同一个库（letu_sensor.sonar_cnt），底层是固件 letu.sonar_cnt，代码区只有一行。
 Blockly.Python.forBlock['ultra_obstacle_cnt_reset'] = function () {
