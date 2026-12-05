@@ -37,12 +37,13 @@ var LETU_IMPORT_MAP = {
     menutask: 'import menutask as letu_menu',
     onebutton: 'import onebutton as letu_btn',
     letu4: 'import letu4',
-    letu_ui: 'import letu_ui'
+    letu_ui: 'import letu_ui',
+    sr09: 'import sr09'
 };
 
 var LETU_ORDER = ['letu', 'time', 'machine', 'motorrun', 'follower', 'encoder', 'mecanum',
     'servo', 'zlservo', 'tcs34725', 'smd', 'codexpad', 'u8g2', 'menutask',
-    'onebutton', 'letu4', 'letu_ui'];
+    'onebutton', 'letu4', 'letu_ui', 'sr09'];
 
 var LETU_USED = {};
 var LETU_ALL = false;
@@ -1088,16 +1089,110 @@ Blockly.Python.forBlock['codexpad_remote_update'] = function () {
     return 'codexpad.remote_control(' + mec + ')\n';
 };
 
+// ============================== 传感器读取（陀螺仪 / IIC 超声波） ==============================
+// 两个辅助函数只输出一次；陀螺仪首次读取会自动做一次初始化（和“陀螺仪初始化”块共用 _gyro_ok）
+var LETU_SENSOR_DEF = [
+    'def _letu_gyro_ok():',
+    '    try:',
+    '        import letu',
+    '        if not globals().get(\'_gyro_ok\'):',
+    '            try:',
+    '                _fl = open(\'/gyro_flip.txt\').read().strip() == \'1\'',
+    '            except Exception:',
+    '                _fl = False',
+    '            if letu.gyro_init(_fl) != 0:',
+    '                return False',
+    '            letu.yaw_reset(0)',
+    '            globals()[\'_gyro_ok\'] = True',
+    '        return True',
+    '    except Exception:',
+    '        return False',
+    '',
+    'def _letu_gyro_yaw():',
+    '    import letu',
+    '    return letu.yaw() if _letu_gyro_ok() else 0.0',
+    '',
+    'def _letu_gyro_gz():',
+    '    import letu',
+    '    return letu.gyro_z() if _letu_gyro_ok() else 0.0',
+    '',
+    'def _letu_gyro_ax():',
+    '    import letu',
+    '    return letu.acc()[0] if _letu_gyro_ok() else 0.0',
+    '',
+    'def _letu_gyro_ay():',
+    '    import letu',
+    '    return letu.acc()[1] if _letu_gyro_ok() else 0.0',
+    '',
+    'def _letu_gyro_az():',
+    '    import letu',
+    '    return letu.acc()[2] if _letu_gyro_ok() else 0.0',
+    '',
+    'def _letu_gyro_temp():',
+    '    import letu',
+    '    return letu.temp() if _letu_gyro_ok() else 0.0',
+    '',
+    '_SR09_OBJ = {}',
+    '',
+    'def _letu_sr09(addr=0x74):',
+    '    try:',
+    '        import sr09',
+    '        m = _SR09_OBJ.get(addr)',
+    '        if m is None:',
+    '            m = sr09.SR09(addr)',
+    '            _SR09_OBJ[addr] = m',
+    '        return m',
+    '    except Exception:',
+    '        return None',
+    '',
+    'def _letu_sr09_cm(addr=0x74):',
+    '    m = _letu_sr09(addr)',
+    '    return m.dist_cm() if m else -1',
+    '',
+    'def _letu_sr09_mm(addr=0x74):',
+    '    m = _letu_sr09(addr)',
+    '    return m.dist_mm() if m else -1'
+].join('\n');
+
+function letu_sensor_def(g) {
+    var gen = g || Blockly.Python;
+    try { gen.definitions_['letu_sensor'] = LETU_SENSOR_DEF; } catch (e) { }
+    try {
+        if (gen.codeMapping && gen.codeMapping.definitions_) {
+            gen.codeMapping.definitions_['letu_sensor'] = LETU_SENSOR_DEF;
+        }
+    } catch (e) { }
+}
+
+Blockly.Python.forBlock['letuGyro_Read'] = function (block, generator) {
+    var g = generator || this;
+    letu_prelude(['letu', 'time']);
+    letu_sensor_def(g);
+    var t = block.getFieldValue('GYRO_TYPE') || 'yaw';
+    return ['_letu_gyro_' + t + '()', Blockly.Python.ORDER_ATOMIC];
+};
+
+Blockly.Python.forBlock['ultra_sr09_dist'] = function (block, generator) {
+    var g = generator || this;
+    letu_prelude(['sr09']);
+    letu_sensor_def(g);
+    var addr = block.getFieldValue('ADDR') || '0x74';
+    var unit = block.getFieldValue('UNIT') || 'cm';
+    return ['_letu_sr09_' + unit + '(' + addr + ')', Blockly.Python.ORDER_ATOMIC];
+};
+
 // ============================== 超声波 ==============================
 Blockly.Python.forBlock['ultra_obstacle_cnt_reset'] = function () {
     var trig = letu_f(this, 'TRIG_PIN', '4');
     var echo = letu_f(this, 'ECHO_PIN', '5');
     var dist = letu_f(this, 'DIST_THRESH', '20');
     var interval = letu_f(this, 'INTERVAL_MS', '50');
+    letu_prelude(['encoder']);
     return 'encoder.ultraObstacleCnt(' + trig + ', ' + echo + ', ' + dist + ', ' + interval + ')\n';
 };
 
 Blockly.Python.forBlock['ultra_obstacle_cnt_read'] = function () {
+    letu_prelude(['encoder']);
     return ['encoder.ultraObstacleCnt(0, 0, 0, 0)', Blockly.Python.ORDER_ATOMIC];
 };
 
