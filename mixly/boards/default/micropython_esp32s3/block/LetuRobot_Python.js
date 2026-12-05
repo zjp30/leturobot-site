@@ -185,24 +185,27 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
         }
     };
 
-    // 屏幕居中显示文字（第 N 行）
+    // 屏幕显示文字（坐标 + 字号）
     Blockly.Blocks['letu_py_screen_text_center'] = {
         init: function () {
             this.appendDummyInput()
                 .appendField(new Blockly.FieldImage(mediaDirPath + "OLED.png", 20, 20, "*"))
-                .appendField("屏幕居中显示文字");
+                .appendField("屏幕显示文字");
             this.appendValueInput("TEXT")
                 .setCheck(String)
                 .appendField("内容");
             this.appendDummyInput()
-                .appendField("第")
-                .appendField(new Blockly.FieldDropdown(LINE_LIST), "LINE")
-                .appendField("行");
+                .appendField("x")
+                .appendField(new Blockly.FieldNumber(0, 0, 127, 1), "X")
+                .appendField("y")
+                .appendField(new Blockly.FieldNumber(0, 0, 63, 1), "Y")
+                .appendField("字号")
+                .appendField(new Blockly.FieldDropdown([["12", "12"], ["14", "14"], ["16", "16"]]), "SIZE");
             this.setInputsInline(true);
             this.setPreviousStatement(true);
             this.setNextStatement(true);
             this.setColour(HUE_SCREEN);
-            this.setTooltip("在 OLED 屏幕上居中显示一段文字（字符串），可指定显示在第几行。");
+            this.setTooltip("在坐标 (x,y) 显示一段文字：x 是左边缘，y 是文字顶边；字号 12/14/16 只影响汉字点阵。可放在任意位置，也能和线条、图标叠着显示。");
             this.setHelpUrl("");
         }
     };

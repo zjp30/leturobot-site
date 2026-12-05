@@ -1408,8 +1408,10 @@ Blockly.Python.forBlock['letu_py_screen_text'] = function (block) {
 
 Blockly.Python.forBlock['letu_py_screen_text_center'] = function (block) {
     var txt = letu_v(block, 'TEXT', "''");
-    var line = letu_f(block, 'LINE', '1');
-    return 'letu_ui.text_center(' + txt + ', ' + line + ')\n';
+    var x = block.getFieldValue('X') || '0';
+    var y = block.getFieldValue('Y') || '0';
+    var sz = block.getFieldValue('SIZE') || '12';
+    return 'letu_ui.ctext(' + txt + ', ' + x + ', ' + y + ', ' + sz + ')\n';
 };
 
 Blockly.Python.forBlock['letu_py_screen_clear'] = function (block) {
