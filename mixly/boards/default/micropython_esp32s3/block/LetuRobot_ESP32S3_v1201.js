@@ -803,7 +803,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/letu_logo.png", 28, 28, "*"))
-                .appendField("LetuRobot_s3_v20261205n  作者wx：Letu_2022  QQ:245346191");
+                .appendField("LetuRobot_s3_v20261205o  作者wx：Letu_2022  QQ:245346191");
             this.setColour('#A61B29');
             this.setTooltip("");
             this.setHelpUrl("");
@@ -3273,25 +3273,22 @@ Blockly.Blocks.mec_runDistanceLine = {
         }
     }
 
-    // 传感器-陀螺仪读取（返回数值）
-    Blockly.Blocks['letuGyro_Read'] = {
+    // 传感器-超声波测距（Trig/Echo 引脚，HC-SR04）
+    Blockly.Blocks['ultra_ping_dist'] = {
         init: function () {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField(new Blockly.FieldImage(mediaDirPath + "/MPU6050.png", 20, 20, "*"))
-                .appendField("陀螺仪读取")
-                .appendField(new Blockly.FieldDropdown([
-                    ["偏航角Yaw(°)", "yaw"],
-                    ["Z轴角速度(°/s)", "gz"],
-                    ["X轴加速度(g)", "ax"],
-                    ["Y轴加速度(g)", "ay"],
-                    ["Z轴加速度(g)", "az"],
-                    ["温度(℃)", "temp"]
-                ]), "GYRO_TYPE");
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/ultrasonic.png", 20, 20, "*"))
+                .appendField("超声波测距")
+                .appendField(new Blockly.FieldDropdown([["cm", "cm"], ["mm", "mm"]]), "UNIT")
+                .appendField("Trig#")
+                .appendField(new Blockly.FieldDropdown(DIGITAL_PINS), "TRIG_PIN")
+                .appendField("Echo#")
+                .appendField(new Blockly.FieldDropdown(DIGITAL_PINS), "ECHO_PIN");
             this.setInputsInline(true);
             this.setOutput(true, "Number");
-            this.setColour("#df8c10");
-            this.setTooltip("直接读固件 letu 模块的陀螺仪数据，和屏幕「看Yaw」、米思齐陀螺仪初始化用同一份零偏与方向。\n第一次读会自动做一次初始化（约 0.5 秒，板子要静止），之后不再重复。\n偏航角单位是度(°)：向右转 Yaw 增大，正装/倒置都一样，切换方向后屏幕和积木读的是同一份 /gyro_flip.txt。");
+            this.setColour("#909b31");
+            this.setTooltip("HC-SR04 这类 Trig/Echo 引脚超声波，量程约 2~400cm，单次最多等 11ms，失败返回 -1。\n引脚复用：同一对 Trig/Echo 只建一次 Pin 对象。\nIIC 的 SR09 用下面那条「IIC超声波测距」。");
             this.setHelpUrl("");
         }
     };
@@ -3313,12 +3310,11 @@ Blockly.Blocks.mec_runDistanceLine = {
                 ]), "ADDR");
             this.setInputsInline(true);
             this.setOutput(true, "Number");
-            this.setColour("#df8c10");
-            this.setTooltip("SR09 IIC 超声波，走板载 I2C（SDA=8 / SCL=9），出厂地址 0x74。\n量程 1~500cm，用带温度补偿的 0xB4 指令，单次耗时约 90ms，失败返回 -1。\n要按 Trig/Echo 接 HC-SR04 的，请用下面的「重置超声波障碍物计数」。");
+            this.setColour("#909b31");
+            this.setTooltip("SR09 IIC 超声波，走板载 I2C（SDA=8 / SCL=9），出厂地址 0x74。\n量程 1~500cm，用带温度补偿的 0xB4 指令，单次约 90ms，失败返回 -1。\n逻辑都在固件 sr09 库里，生成的代码只有一行 sr09.dist_cm(0x74)。");
             this.setHelpUrl("");
         }
     };
-
     Blockly.Blocks['ultra_obstacle_cnt_reset'] = {
         init: function () {
             this.appendDummyInput()

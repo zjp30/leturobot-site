@@ -38,12 +38,13 @@ var LETU_IMPORT_MAP = {
     onebutton: 'import onebutton as letu_btn',
     letu4: 'import letu4',
     letu_ui: 'import letu_ui',
-    sr09: 'import sr09'
+    sr09: 'import sr09',
+    letu_sensor: 'import letu_sensor'
 };
 
 var LETU_ORDER = ['letu', 'time', 'machine', 'motorrun', 'follower', 'encoder', 'mecanum',
     'servo', 'zlservo', 'tcs34725', 'smd', 'codexpad', 'u8g2', 'menutask',
-    'onebutton', 'letu4', 'letu_ui', 'sr09'];
+    'onebutton', 'letu4', 'letu_ui', 'sr09', 'letu_sensor'];
 
 var LETU_USED = {};
 var LETU_ALL = false;
@@ -533,23 +534,26 @@ Blockly.Python.forBlock['letuGyro_YawReset'] = function () {
 };
 
 Blockly.Python.forBlock['letuRobotnano_mpu6050_update'] = function () {
-    return 'encoder.updateGyro()\n';
+    letu_prelude(['letu_sensor']);
+    return 'letu_sensor.update()\n';
 };
 
+// 老键名保留（旧工程 XML 里存的是这些值），统一转成 letu_sensor.mpu('accx') 一行
 var MPU_MAP = {
-    'mpu.getAccX()': 'encoder.getAccX()',
-    'mpu.getAccY()': 'encoder.getAccY()',
-    'mpu.getAccZ()': 'encoder.getAccZ()',
-    'encoder.getGyroRateZ()': 'encoder.getGyroRateZ()',
-    'mpu.getAngleX()': 'encoder.getGyroAngleX()',
-    'mpu.getAngleY()': 'encoder.getGyroAngleY()',
-    'encoder.getGyroAngleZ()': 'encoder.getGyroAngleZ()',
-    'mpu.getTemp()': 'encoder.getTemperature()'
+    'mpu.getAccX()': "letu_sensor.mpu('accx')",
+    'mpu.getAccY()': "letu_sensor.mpu('accy')",
+    'mpu.getAccZ()': "letu_sensor.mpu('accz')",
+    'encoder.getGyroRateZ()': "letu_sensor.mpu('gyroz')",
+    'mpu.getAngleX()': "letu_sensor.mpu('anglex')",
+    'mpu.getAngleY()': "letu_sensor.mpu('angley')",
+    'encoder.getGyroAngleZ()': "letu_sensor.mpu('anglez')",
+    'mpu.getTemp()': "letu_sensor.mpu('temp')"
 };
 
 Blockly.Python.forBlock['letuRobot_GetMPU6050'] = function () {
     var t = letu_f(this, 'MPU6050_TYPE', 'mpu.getAccX()');
-    return [MPU_MAP[t] || 'encoder.getGyroAngleZ()', Blockly.Python.ORDER_ATOMIC];
+    letu_prelude(['letu_sensor']);
+    return [MPU_MAP[t] || "letu_sensor.mpu('anglez')", Blockly.Python.ORDER_ATOMIC];
 };
 
 // ============================== 两驱巡线 / 陀螺仪 ==============================
@@ -1089,96 +1093,21 @@ Blockly.Python.forBlock['codexpad_remote_update'] = function () {
     return 'codexpad.remote_control(' + mec + ')\n';
 };
 
-// ============================== 传感器读取（陀螺仪 / IIC 超声波） ==============================
-// 两个辅助函数只输出一次；陀螺仪首次读取会自动做一次初始化（和“陀螺仪初始化”块共用 _gyro_ok）
-var LETU_SENSOR_DEF = [
-    'def _letu_gyro_ok():',
-    '    try:',
-    '        import letu',
-    '        if not globals().get(\'_gyro_ok\'):',
-    '            try:',
-    '                _fl = open(\'/gyro_flip.txt\').read().strip() == \'1\'',
-    '            except Exception:',
-    '                _fl = False',
-    '            if letu.gyro_init(_fl) != 0:',
-    '                return False',
-    '            letu.yaw_reset(0)',
-    '            globals()[\'_gyro_ok\'] = True',
-    '        return True',
-    '    except Exception:',
-    '        return False',
-    '',
-    'def _letu_gyro_yaw():',
-    '    import letu',
-    '    return letu.yaw() if _letu_gyro_ok() else 0.0',
-    '',
-    'def _letu_gyro_gz():',
-    '    import letu',
-    '    return letu.gyro_z() if _letu_gyro_ok() else 0.0',
-    '',
-    'def _letu_gyro_ax():',
-    '    import letu',
-    '    return letu.acc()[0] if _letu_gyro_ok() else 0.0',
-    '',
-    'def _letu_gyro_ay():',
-    '    import letu',
-    '    return letu.acc()[1] if _letu_gyro_ok() else 0.0',
-    '',
-    'def _letu_gyro_az():',
-    '    import letu',
-    '    return letu.acc()[2] if _letu_gyro_ok() else 0.0',
-    '',
-    'def _letu_gyro_temp():',
-    '    import letu',
-    '    return letu.temp() if _letu_gyro_ok() else 0.0',
-    '',
-    '_SR09_OBJ = {}',
-    '',
-    'def _letu_sr09(addr=0x74):',
-    '    try:',
-    '        import sr09',
-    '        m = _SR09_OBJ.get(addr)',
-    '        if m is None:',
-    '            m = sr09.SR09(addr)',
-    '            _SR09_OBJ[addr] = m',
-    '        return m',
-    '    except Exception:',
-    '        return None',
-    '',
-    'def _letu_sr09_cm(addr=0x74):',
-    '    m = _letu_sr09(addr)',
-    '    return m.dist_cm() if m else -1',
-    '',
-    'def _letu_sr09_mm(addr=0x74):',
-    '    m = _letu_sr09(addr)',
-    '    return m.dist_mm() if m else -1'
-].join('\n');
-
-function letu_sensor_def(g) {
-    var gen = g || Blockly.Python;
-    try { gen.definitions_['letu_sensor'] = LETU_SENSOR_DEF; } catch (e) { }
-    try {
-        if (gen.codeMapping && gen.codeMapping.definitions_) {
-            gen.codeMapping.definitions_['letu_sensor'] = LETU_SENSOR_DEF;
-        }
-    } catch (e) { }
-}
-
-Blockly.Python.forBlock['letuGyro_Read'] = function (block, generator) {
-    var g = generator || this;
-    letu_prelude(['letu', 'time']);
-    letu_sensor_def(g);
-    var t = block.getFieldValue('GYRO_TYPE') || 'yaw';
-    return ['_letu_gyro_' + t + '()', Blockly.Python.ORDER_ATOMIC];
+// ============================== 传感器读取（超声波 / IIC 超声波） ==============================
+// 全部逻辑都在固件冻结的库里（letu_sensor / sr09），这里只输出一行调用，代码区不出现 def。
+Blockly.Python.forBlock['ultra_ping_dist'] = function (block) {
+    var g = block.getFieldValue('UNIT') || 'cm';
+    var trig = block.getFieldValue('TRIG_PIN') || '4';
+    var echo = block.getFieldValue('ECHO_PIN') || '5';
+    letu_prelude(['letu_sensor']);
+    return ['letu_sensor.sonar_' + g + '(' + trig + ', ' + echo + ')', Blockly.Python.ORDER_ATOMIC];
 };
 
-Blockly.Python.forBlock['ultra_sr09_dist'] = function (block, generator) {
-    var g = generator || this;
-    letu_prelude(['sr09']);
-    letu_sensor_def(g);
+Blockly.Python.forBlock['ultra_sr09_dist'] = function (block) {
+    var g = block.getFieldValue('UNIT') || 'cm';
     var addr = block.getFieldValue('ADDR') || '0x74';
-    var unit = block.getFieldValue('UNIT') || 'cm';
-    return ['_letu_sr09_' + unit + '(' + addr + ')', Blockly.Python.ORDER_ATOMIC];
+    letu_prelude(['sr09']);
+    return ['sr09.dist_' + g + '(' + addr + ')', Blockly.Python.ORDER_ATOMIC];
 };
 
 // ============================== 超声波 ==============================
