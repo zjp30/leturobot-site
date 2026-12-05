@@ -150,9 +150,11 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
                 .appendField("开始")
                 .appendField(new Blockly.FieldDropdown(TASK_LIST), "TASK")
                 .appendField(noteField, "LABEL");
-            // 平顶块：不加帽（this.hat='cap'），左右等高，顶部一条直线，下面一个接口接程序
+            // 保留“帽子”，但用方帽（矮帽）：凸起只有几像素高，左右看起来基本等高；
+            // 之前用 this.hat = 'cap' 的圆帽，左侧会明显高出一截。
             this.setPreviousStatement(false);
             this.setNextStatement(true);
+            this.hat = 'block';
             this.setColour(HUE_TASK);
             this.setTooltip("用法：一个『开始』块＝板子『选择任务』菜单里的一个位置。下拉选任务一~任务十二；下面接的积木就是这个任务的程序。后面的『备注』最多 4 个汉字（例如 循迹、避障），会显示在该任务图标下方，不填就空着。\n注意：单次上传只能带一个任务，程序里只放这一个『开始』块。要写别的任务，就把这里的任务号改掉、换掉下面的积木后再上传一次，不要在一个程序里叠两个『开始』块。");
             this.setHelpUrl("");
