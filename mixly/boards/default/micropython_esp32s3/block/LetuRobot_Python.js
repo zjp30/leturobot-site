@@ -150,13 +150,20 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
                 .appendField("开始")
                 .appendField(new Blockly.FieldDropdown(TASK_LIST), "TASK")
                 .appendField(noteField, "LABEL");
-            // 保留“帽子”，但用方帽（矮帽）：凸起只有几像素高，左右看起来基本等高；
-            // 之前用 this.hat = 'cap' 的圆帽，左侧会明显高出一截。
+            // 帽形事件块：上面圆帽、下面一个接口，程序直接接在下面（不再有内嵌“执行”框）
             this.setPreviousStatement(false);
             this.setNextStatement(true);
-            this.hat = 'block';
+            this.hat = 'cap';
             this.setColour(HUE_TASK);
-            this.setTooltip("用法：一个『开始』块＝板子『选择任务』菜单里的一个位置。下拉选任务一~任务十二；下面接的积木就是这个任务的程序。后面的『备注』最多 4 个汉字（例如 循迹、避障），会显示在该任务图标下方，不填就空着。\n注意：单次上传只能带一个任务，程序里只放这一个『开始』块。要写别的任务，就把这里的任务号改掉、换掉下面的积木后再上传一次，不要在一个程序里叠两个『开始』块。");
+            this.setTooltip("用法\n"
+                + "· 一个「开始」块 = 板子「选择任务」里的一个位置\n"
+                + "· 下拉选 任务一 ~ 任务十二\n"
+                + "· 下面接的积木就是这个任务的程序\n"
+                + "· 后面「备注」最多 4 个汉字（如 循迹、避障），显示在该任务图标下方；不填就空着\n"
+                + "\n"
+                + "注意\n"
+                + "单次上传只能带一个任务：程序里只放这一个「开始」块。\n"
+                + "要写别的任务，改这里的任务号、换掉下面的积木，再上传一次。");
             this.setHelpUrl("");
             this.setDeletable(true);
             this.setMovable(true);
