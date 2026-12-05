@@ -301,8 +301,8 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/dot.png", 20, 20, "*"))
                 .appendField("按钮")
                 .appendField(new Blockly.FieldDropdown([
-                    ["D48", "48"],
-                    ["D46", "46"]
+                    ["L_D48", "48"],
+                    ["R_D46", "46"]
                 ]), "PIN")
                 .appendField(new Blockly.FieldDropdown([
                     ["单击", "click"],
@@ -312,7 +312,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
             this.setOutput(true, null);
             this.setInputsInline(true);
             this.setTooltip("布尔积木：插进「如果 …」的条件口，返回真/假。" +
-                "\nD48 = 菜单「下」键，D46 = 菜单「确定/返回」键。" +
+                "\nL_D48 = 菜单「下」键，R_D46 = 菜单「确定/返回」键。" +
                 "\n非阻塞：每判断一次只读一次引脚、比一次时间（几十微秒），不影响电机、编码器、巡线。" +
                 "\n必须放在「重复执行」里，每轮判断一次。");
             this.setHelpUrl("");
@@ -328,8 +328,8 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/dot.png", 20, 20, "*"))
                 .appendField("按钮")
                 .appendField(new Blockly.FieldDropdown([
-                    ["D48", "48"],
-                    ["D46", "46"]
+                    ["L_D48", "48"],
+                    ["R_D46", "46"]
                 ]), "PIN")
                 .appendField(new Blockly.FieldDropdown([
                     ["单击", "click"],
@@ -339,7 +339,7 @@ if (typeof goog === 'undefined') { window.goog = { require: function () {}, prov
             this.setOutput(true, null);
             this.setInputsInline(true);
             this.setTooltip("布尔积木：插进「如果 …」的条件口，返回真/假。" +
-                "\nD48 = 菜单「下」键，D46 = 菜单「确定/返回」键。" +
+                "\nL_D48 = 菜单「下」键，R_D46 = 菜单「确定/返回」键。" +
                 "\n非阻塞：每判断一次只读一次引脚、比一次时间（几十微秒），不影响电机、编码器、巡线。" +
                 "\n必须放在「重复执行」里，每轮判断一次。");
             this.setHelpUrl("");
@@ -853,7 +853,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/letu_logo.png", 28, 28, "*"))
-                .appendField("LetuRobot_s3_v20261205aj  作者wx：Letu_2022  QQ:245346191");
+                .appendField("LetuRobot_s3_v20261205ak  作者wx：Letu_2022  QQ:245346191");
             this.setColour('#A61B29');
             this.setTooltip("");
             this.setHelpUrl("");
