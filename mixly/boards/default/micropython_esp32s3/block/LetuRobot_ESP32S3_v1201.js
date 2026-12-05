@@ -853,7 +853,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendDummyInput()
                 .setAlign(Blockly.ALIGN_LEFT)
                 .appendField(new Blockly.FieldImage(mediaDirPath + "/letu_logo.png", 28, 28, "*"))
-                .appendField("LetuRobot_s3_v20261205z  作者wx：Letu_2022  QQ:245346191");
+                .appendField("LetuRobot_s3_v20261205aa  作者wx：Letu_2022  QQ:245346191");
             this.setColour('#A61B29');
             this.setTooltip("");
             this.setHelpUrl("");
@@ -1466,52 +1466,6 @@ Blockly.Blocks.servo_move_slow = {
 
 
 
-    //双模自适应双光巡线
-    Blockly.Blocks.linefollower_twolight_doubleMode = {
-        init: function () {
-            this.appendValueInput("iTime")
-                .appendField(new Blockly.FieldImage(mediaDirPath + "/xunxian1.png", 20, 20, "*"))
-                .setCheck(null)
-                .setAlign(Blockly.ALIGN_RIGHT)
-                .appendField("双模双光巡线   巡线时间(ms)");
-            this.appendValueInput("speedMin")
-                .setCheck(null)
-                .setAlign(Blockly.ALIGN_RIGHT)
-                .appendField("初速");
-            this.appendValueInput("speed")
-                .setCheck(null)
-                .setAlign(Blockly.ALIGN_RIGHT)
-                .appendField("巡速");
-            this.appendValueInput("Kp")
-                .setCheck(null)
-                .setAlign(Blockly.ALIGN_RIGHT)
-                .appendField("PID");
-            this.appendValueInput("Ki")
-                .setCheck(null)
-                .setAlign(Blockly.ALIGN_RIGHT)
-
-            this.appendValueInput("Kd")
-                .setCheck(null)
-                .setAlign(Blockly.ALIGN_RIGHT)
-
-
-            this.appendValueInput("responserate")
-                .setCheck(null)
-                .setAlign(Blockly.ALIGN_RIGHT)
-                .appendField("灵敏度");
-            this.appendValueInput("speedratio")
-                .setCheck(null)
-                .setAlign(Blockly.ALIGN_RIGHT)
-                .appendField("纠偏系数");
-            this.setInputsInline(true);
-            this.setPreviousStatement(true, null);
-            this.setNextStatement(true, null);
-            this.setColour("#05af5a");
-            this.setTooltip("PID控制，但在大转弯处会触发弯道阈值，修改左轮速两轮差速转弯，及时纠正车身自适应路线，双模控制。\n" +
-                "弯道阈值响应灵敏度为1-100，阈值越小越容易触发差速控制，越大越难触发。想弃用此功能就将阈值设大。纠偏差速系数建议0.1-0.5。");
-            this.setHelpUrl("");
-        }
-    };
 
 
     //双光按 条件巡线

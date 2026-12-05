@@ -693,9 +693,6 @@ Blockly.Python.forBlock['linefollower_twolight_bydistance'] = function () {
     return 'letu4.unsupported("linefollower_twolight_bydistance")\n';
 };
 
-Blockly.Python.forBlock['linefollower_twolight_doubleMode'] = function () {
-    return 'letu4.unsupported("linefollower_twolight_doubleMode")\n';
-};
 
 Blockly.Python.forBlock['linefollower_twolight_byEncoder'] = function () {
     var sMin = letu_v(this, 'speedMin', '20');
