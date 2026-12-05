@@ -1419,79 +1419,7 @@ Blockly.Python.forBlock['letu_py_screen_clear'] = function (block) {
 // ==================== 10.板载显示：绘图运行时 ====================
 // 直接往 letu_ui.screen() 拿到的 sh1106 画布上画，画完 show()；不经过 letu_ui 的行缓冲，
 // 所以不会把已有文字整屏擦掉（但下一次“屏幕显示文字”重绘时会把线条覆盖掉，这是预期行为）。
-var LETU_OLED_DEF = [
-    'def _letu_oled(fn, *a):',
-    '    s = letu_ui.screen()',
-    '    if s is None:',
-    '        return None',
-    '    try:',
-    '        r = getattr(s, fn)(*a)',
-    '        s.show()',
-    '        return r',
-    '    except Exception:',
-    '        return None',
-    '',
-    'def _letu_oled_pix(x, y):',
-    '    s = letu_ui.screen()',
-    '    if s is None:',
-    '        return False',
-    '    try:',
-    '        return bool(s.pixel(int(x), int(y)))',
-    '    except Exception:',
-    '        return False',
-    '',
-    '_LETU_ICONS = {',
-    "    'heart': b'\\x00\\xf8\\xfc\\xfe\\xfe\\xfc\\xf8\\xf0\\xf0\\xf8\\xfc\\xfe\\xfe\\xfc\\xf8\\x00\\x00\\x00\\x01\\x03\\x07\\x0f\\x1f\\x3f\\x3f\\x1f\\x0f\\x07\\x03\\x01\\x00\\x00',",
-    "    'smile': b'\\x00\\xf0\\xf8\\x3c\\x1c\\xde\\xde\\x1e\\x1e\\xde\\xde\\x1c\\x3c\\xf8\\xf0\\x00\\x00\\x07\\x0f\\x1e\\x1c\\x3e\\x3e\\x3e\\x3e\\x3e\\x3e\\x1c\\x1e\\x0f\\x07\\x00',",
-    "    'arrow': b'\\xc0\\xc0\\xc0\\xc0\\xc0\\xc0\\xc0\\xfe\\xfe\\xfc\\xf8\\xf0\\xe0\\xc0\\xc0\\x00\\x03\\x03\\x03\\x03\\x03\\x03\\x03\\x7f\\x7f\\x3f\\x1f\\x0f\\x07\\x03\\x03\\x00',",
-    '}',
-    '',
-    'def _letu_oled_icon(name, x, y, scale=1):',
-    '    import framebuf',
-    '    s = letu_ui.screen()',
-    '    if s is None:',
-    '        return',
-    '    bits = _LETU_ICONS.get(str(name))',
-    '    if not bits:',
-    '        return',
-    '    fb = framebuf.FrameBuffer(bytearray(bits), 16, 16, framebuf.MONO_VLSB)',
-    '    sc = int(scale)',
-    '    if sc <= 1:',
-    '        s.blit(fb, int(x), int(y))',
-    '    else:',
-    '        for yy in range(16):',
-    '            for xx in range(16):',
-    '                if fb.pixel(xx, yy):',
-    '                    s.fill_rect(int(x) + xx * sc, int(y) + yy * sc, sc, sc, 1)',
-    '    s.show()',
-    '',
-    'def _letu_oled_marquee(txt, y=50, size=12, gap=50):',
-    '    import time',
-    '    s = letu_ui.screen()',
-    '    if s is None:',
-    '        return',
-    '    t = str(txt)',
-    '    w = s.cwidth(t, int(size))',
-    '    x = s.w',
-    '    while x > -w:',
-    '        s.fill_rect(0, int(y), s.w, int(size) + 2, 0)',
-    '        s.ctext(t, x, int(y), 1, int(size))',
-    '        s.show()',
-    '        x -= 4',
-    '        time.sleep_ms(int(gap))',
-    '',
-    'def _letu_oled_type(txt, y=20, size=12, gap=200):',
-    '    import time',
-    '    s = letu_ui.screen()',
-    '    if s is None:',
-    '        return',
-    '    t = str(txt)',
-    '    for i in range(1, len(t) + 1):',
-    '        s.fill_rect(0, int(y), s.w, int(size) + 2, 0)',
-    '        s.ctext(t[:i], 0, int(y), 1, int(size))',
-    '        s.show()',
-    '        time.sleep_ms(int(gap))'
-].join('\n');
+var LETU_OLED_DEF = '';   // 已合并进 letu_ui.py;
 
 function letu_oled_prelude(g) {
     var d = LETU_OLED_DEF;
@@ -1505,79 +1433,71 @@ function letu_oled_prelude(g) {
 
 Blockly.Python.forBlock['letu_py_oled_str'] = function (block, generator) {
     var g = generator || this;
-    letu_oled_prelude(g);
     var txt = letu_v(block, 'TEXT', "''");
     var x = block.getFieldValue('X') || '0';
     var y = block.getFieldValue('Y') || '0';
     var sz = block.getFieldValue('SIZE') || '12';
-    return '_letu_oled("ctext", ' + txt + ', ' + x + ', ' + y + ', 1, ' + sz + ')\n';
+    return 'letu_ui.ctext(' + txt + ', ' + x + ', ' + y + ', ' + sz + ')\n';
 };
 
 Blockly.Python.forBlock['letu_py_oled_line'] = function (block, generator) {
     var g = generator || this;
-    letu_oled_prelude(g);
     var x1 = block.getFieldValue('X1') || '0';
     var y1 = block.getFieldValue('Y1') || '0';
     var x2 = block.getFieldValue('X2') || '0';
     var y2 = block.getFieldValue('Y2') || '0';
-    return '_letu_oled("line", ' + x1 + ', ' + y1 + ', ' + x2 + ', ' + y2 + ', 1)\n';
+    return 'letu_ui.line(' + x1 + ', ' + y1 + ', ' + x2 + ', ' + y2 + ')\n';
 };
 
 Blockly.Python.forBlock['letu_py_oled_rect'] = function (block, generator) {
     var g = generator || this;
-    letu_oled_prelude(g);
     var fn = (block.getFieldValue('FILL') === '1') ? 'fill_rect' : 'rect';
     var x = block.getFieldValue('X') || '0';
     var y = block.getFieldValue('Y') || '0';
     var w = block.getFieldValue('W') || '1';
     var h = block.getFieldValue('H') || '1';
-    return '_letu_oled("' + fn + '", ' + x + ', ' + y + ', ' + w + ', ' + h + ', 1)\n';
+    return 'letu_ui.' + fn + '(' + x + ', ' + y + ', ' + w + ', ' + h + ')\n';
 };
 
 Blockly.Python.forBlock['letu_py_oled_dot'] = function (block, generator) {
     var g = generator || this;
-    letu_oled_prelude(g);
     var x = block.getFieldValue('X') || '0';
     var y = block.getFieldValue('Y') || '0';
     var on = (block.getFieldValue('ON') === '1') ? '1' : '0';
-    return '_letu_oled("pixel", ' + x + ', ' + y + ', ' + on + ')\n';
+    return 'letu_ui.pixel(' + x + ', ' + y + ', ' + on + ')\n';
 };
 
 Blockly.Python.forBlock['letu_py_oled_pix'] = function (block, generator) {
     var g = generator || this;
-    letu_oled_prelude(g);
     var x = block.getFieldValue('X') || '0';
     var y = block.getFieldValue('Y') || '0';
-    return ['_letu_oled_pix(' + x + ', ' + y + ')', Blockly.Python.ORDER_ATOMIC];
+    return ['letu_ui.get_pixel(' + x + ', ' + y + ')', Blockly.Python.ORDER_ATOMIC];
 };
 
 Blockly.Python.forBlock['letu_py_oled_icon'] = function (block, generator) {
     var g = generator || this;
-    letu_oled_prelude(g);
     var ic = block.getFieldValue('ICON') || 'heart';
     var x = block.getFieldValue('X') || '0';
     var y = block.getFieldValue('Y') || '0';
     var sc = block.getFieldValue('SCALE') || '1';
-    return '_letu_oled_icon("' + ic + '", ' + x + ', ' + y + ', ' + sc + ')\n';
+    return 'letu_ui.icon("' + ic + '", ' + x + ', ' + y + ', ' + sc + ')\n';
 };
 
 Blockly.Python.forBlock['letu_py_oled_marquee'] = function (block, generator) {
     var g = generator || this;
-    letu_oled_prelude(g);
     var txt = letu_v(block, 'TEXT', "''");
     var y = block.getFieldValue('Y') || '50';
     var sz = block.getFieldValue('SIZE') || '12';
     var sp = block.getFieldValue('SPEED') || '50';
-    return '_letu_oled_marquee(' + txt + ', ' + y + ', ' + sz + ', ' + sp + ')\n';
+    return 'letu_ui.marquee(' + txt + ', ' + y + ', ' + sz + ', ' + sp + ')\n';
 };
 
 Blockly.Python.forBlock['letu_py_oled_type'] = function (block, generator) {
     var g = generator || this;
-    letu_oled_prelude(g);
     var txt = letu_v(block, 'TEXT', "''");
     var y = block.getFieldValue('Y') || '20';
     var sz = block.getFieldValue('SIZE') || '12';
     var gp = block.getFieldValue('GAP') || '200';
-    return '_letu_oled_type(' + txt + ', ' + y + ', ' + sz + ', ' + gp + ')\n';
+    return 'letu_ui.type(' + txt + ', ' + y + ', ' + sz + ', ' + gp + ')\n';
 };
 
