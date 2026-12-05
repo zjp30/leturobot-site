@@ -21,14 +21,21 @@
                而本页在 mixly/boards/，所以 fetch 前必须先补回 mixly/ 前缀 */
             var base = clean.replace(/index[^\/]*\.xml$/, '');
             var root = location.pathname.replace(/\/boards\/index\.html?$/, '/');
-            var abs = new URL(base, location.origin + root).href;
+            /* base 可能是 "./boards/x/" 也可能是 "/boards/x/" 或 "boards/x/"。
+               以 / 开头时 new URL() 会当成站点绝对路径，把 mixly/ 前缀整个丢掉，
+               version.txt 就 404，boardIndex 也停在错误路径上 → 整页白屏。
+               这里统一成相对 mixly 根的 "./boards/x/" 形式。 */
+            var rel = base.replace(/^\.?\/+/, '');
+            if (rel.indexOf('mixly/') === 0) rel = rel.slice(6);
+            var baseRel = './' + rel;
+            var abs = new URL(baseRel, location.origin + root).href;
             fetch(abs + 'version.txt?r=' + Date.now(), { cache: 'no-store' })
                 .then(function (r) { return r.ok ? r.text() : ''; })
                 .then(function (txt) {
                     var v = (txt || '').trim();
                     /* 只接受纯版本号；拿到的若不是（比如 404 页面）就直接放弃，绝不写进 URL */
                     if (!/^[0-9A-Za-z._-]{1,32}$/.test(v)) return;
-                    var want = base + 'index_v8.xml?t=' + v;
+                    var want = baseRel + 'index_v8.xml?t=' + v;
                     if (bi === want) return;
                     q.set('boardIndex', want);
                     location.replace(location.pathname + '?' + q.toString());
