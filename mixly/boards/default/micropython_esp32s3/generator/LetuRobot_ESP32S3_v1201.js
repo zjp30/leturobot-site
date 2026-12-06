@@ -511,7 +511,7 @@ Blockly.Python.forBlock['letuGyro_Init'] = function () {
         + '  try:\n'
         + "    _flip = open('/gyro_flip.txt').read().strip() == '1'\n"
         + '  except Exception:\n'
-        + '    _flip = False\n'
+        + '    _flip = True\n'
         + '  _r = letu_enc.InitGyro(_flip)\n'
         + '  try:\n'
         + '    letu_enc.letu.gyro_invert(1 if _flip else 0)\n'
@@ -749,6 +749,14 @@ Blockly.Python.forBlock['linefourLight_Ecoder_seeLine'] = function () {
     var guoxian = letu_v(this, 'guoxian', '0');
     return 'encoder.linefollower_twolight_byEncoder(' + sMin + ', ' + sMax + ', ' + kp + ', 0.3, 0.5, ' + juli + ')\n'
         + 'follower.linefollower_fourlight_byJunction(104, 1, ' + sMin + ', ' + sMin + ', 0.2, 0.01, 0.01, ' + yuzhi + ', ' + guoxian + ')\n';
+};
+
+Blockly.Python.forBlock['EncoderPID_TurnAngleWheel'] = function () {
+    var kp = letu_v(this, 'Kp', '0.5');
+    var sp = letu_v(this, 'mspeed', '45');
+    var ang = letu_v(this, 'Angle', '90');
+    var side = letu_f(this, 'WHEEL_SIDE', '0');
+    return 'encoder.EncoderPID_TurnAngleWheel(' + kp + ', ' + sp + ', ' + ang + ', ' + side + ')\n';
 };
 
 Blockly.Python.forBlock['gyroPidStraight'] = function () {

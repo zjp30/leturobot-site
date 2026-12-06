@@ -919,6 +919,37 @@ Blockly.Blocks.servo_move_slow = {
     };
 
    
+    Blockly.Blocks.EncoderPID_TurnAngleWheel = {
+        init: function () {
+            this.appendDummyInput()
+                .appendField(new Blockly.FieldImage(mediaDirPath + "/encode.png", 20, 20, "*"))
+                .setAlign(Blockly.ALIGN_LEFT)
+                .appendField("编码 定轮转角");
+            this.appendDummyInput()
+                .appendField("定轮")
+                .appendField(new Blockly.FieldDropdown([
+                    ["左轮", "0"],
+                    ["右轮", "1"]
+                ]), "WHEEL_SIDE");
+            this.appendValueInput("Kp")
+                .setCheck(null)
+                .appendField("kp");
+            this.appendValueInput("mspeed")
+                .setCheck(null)
+                .appendField("速度");
+            this.appendValueInput("Angle")
+                .setCheck(null)
+                .appendField("角度");
+
+            this.setInputsInline(true);
+            this.setPreviousStatement(true, null);
+            this.setNextStatement(true, null);
+            this.setColour("#1eb39a");
+            this.setTooltip("编码定轮转角：选中的轮子锁死当支点，另一个轮子驱动。角度正数顺时针，负数逆时针。");
+            this.setHelpUrl("");
+        }
+    };
+
     Blockly.Blocks.driveStraight = {
         init: function () {
             this.appendDummyInput()
