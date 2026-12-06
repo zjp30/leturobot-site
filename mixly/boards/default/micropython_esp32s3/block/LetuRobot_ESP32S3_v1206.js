@@ -1846,7 +1846,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendValueInput("maxTurnRate")
                 .setCheck(null)
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField("速度");
+                .appendField("角速度(°/s)");
             this.appendValueInput("Angle")
                 .setCheck(null)
                 .appendField("角度");
@@ -1883,7 +1883,7 @@ Blockly.Blocks.servo_move_slow = {
             this.appendValueInput("maxTurnRate")
                 .setCheck(null)
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField("速度");
+                .appendField("角速度(°/s)");
             this.appendValueInput("Angle")
                 .setCheck(null)
                 .appendField("角度");
