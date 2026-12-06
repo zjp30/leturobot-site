@@ -1922,7 +1922,8 @@ Blockly.Blocks.servo_move_slow = {
             this.appendValueInput("maxTurnRate")
                 .setCheck(null)
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField("角速度(°/s)");
+                .appendField(new Blockly.FieldLabel("角速度(°/s)", null,
+                    "100°/s 约合 23 PWM，200°/s 约合 32 PWM。电机 PWM = 死区 15 + 角速度×0.083，扣掉死区剩下的才是真正推车转的力。数值越大转得越快，太大容易冲过目标。"));
             this.appendValueInput("Angle")
                 .setCheck(null)
                 .appendField("角度");
@@ -1931,7 +1932,7 @@ Blockly.Blocks.servo_move_slow = {
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
             this.setColour("#7f3596");
-            this.setTooltip("角度正数顺时针转，负数逆时针转。如果车子惯性超角度了就减小KP，ki，可同时增大点kd，减小速度。");
+            this.setTooltip("角度正数顺时针转，负数逆时针转。如果车子惯性超角度了就减小KP，ki，可同时增大点kd，减小速度。角速度 100°/s 约合 23 PWM、200°/s 约合 32 PWM（PWM = 死区15 + 角速度×0.083）。");
             this.setHelpUrl("");
         }
     };
@@ -1959,7 +1960,8 @@ Blockly.Blocks.servo_move_slow = {
             this.appendValueInput("maxTurnRate")
                 .setCheck(null)
                 .setAlign(Blockly.ALIGN_LEFT)
-                .appendField("角速度(°/s)");
+                .appendField(new Blockly.FieldLabel("角速度(°/s)", null,
+                    "100°/s 约合 23 PWM，200°/s 约合 32 PWM。电机 PWM = 死区 15 + 角速度×0.083，扣掉死区剩下的才是真正推车转的力。数值越大转得越快，太大容易冲过目标。"));
             this.appendValueInput("Angle")
                 .setCheck(null)
                 .appendField("角度");
@@ -1970,7 +1972,7 @@ Blockly.Blocks.servo_move_slow = {
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
             this.setColour("#7f3596");
-            this.setTooltip("陀螺仪定轮转角：一个轮子锁死作为支点，另一个轮子驱动。角度正数顺时针，负数逆时针。");
+            this.setTooltip("陀螺仪定轮转角：一个轮子锁死作为支点，另一个轮子驱动。角度正数顺时针，负数逆时针。角速度 100°/s 约合 23 PWM、200°/s 约合 32 PWM（PWM = 死区15 + 角速度×0.083）。");
             this.setHelpUrl("");
         }
     };
